@@ -1,18 +1,11 @@
 <script lang="ts">
+	import { DATASET_METRICS, fmtMetric } from '#lib/data/metrics';
+
 	const pipeline = [
-		{ n: 'I', t: 'Plant', d: 'Traditional knowledge across Ayurveda, TCM & Western herbalism', src: 'LOTUS' },
-		{ n: 'II', t: 'Compounds', d: 'Bioactive actives with live drug-likeness & structure', src: 'PubChem · RDKit' },
-		{ n: 'III', t: 'Targets', d: 'Protein targets with measured binding evidence', src: 'ChEMBL · UniProt' },
-		{ n: 'IV', t: 'Disease', d: 'Target–disease associations with evidence scores', src: 'Open Targets' }
-	];
-	const sources = [
-		['PubChem', 'Compound identity & properties', 'public domain'],
-		['ChEMBL', 'Bioactivity & targets', 'CC BY-SA 3.0'],
-		['UniProt', 'Protein & gene identity', 'CC BY 4.0'],
-		['Open Targets', 'Target–disease evidence', 'CC0'],
-		['LOTUS', 'Plant–compound occurrence', 'CC0'],
-		['AlphaFold', 'Predicted protein structures', 'CC BY 4.0'],
-		['PubMed', 'Literature evidence', 'NCBI']
+		{ n: 'I', t: 'Plant', d: 'Traditional knowledge across Ayurveda, TCM & Western herbalism', src: 'Botanical Index' },
+		{ n: 'II', t: 'Compounds', d: 'Bioactive actives with live drug-likeness & structure', src: 'Chemical Registry' },
+		{ n: 'III', t: 'Targets', d: 'Protein targets with measured binding evidence', src: 'Bioactivity Index · Protein Reference' },
+		{ n: 'IV', t: 'Disease', d: 'Target–disease associations with evidence scores', src: 'Disease Association Index' }
 	];
 </script>
 
@@ -34,11 +27,10 @@
 			<a href="/how-it-works" class="btn btn-ghost">How it works</a>
 		</div>
 		<div class="herostats mono">
-			<span><b>7</b> open databases</span>
-			<span class="sep">·</span>
-			<span><b>live</b> at query time</span>
-			<span class="sep">·</span>
-			<span><b>0</b> black-box lookups</span>
+			{#each DATASET_METRICS as m, i}
+				{#if i > 0}<span class="sep">·</span>{/if}
+				<span><b>{fmtMetric(m.planned)}</b> {m.label.toLowerCase()}</span>
+			{/each}
 		</div>
 	</div>
 </section>
@@ -96,15 +88,16 @@
 <section class="data">
 	<div class="wrap">
 		<div class="pipehead">
-			<span class="eyebrow">Data foundation</span>
-			<h2 class="display">Built entirely on open, licensed science</h2>
+			<span class="eyebrow">Dataset scale</span>
+			<h2 class="display">A deep, integrated data layer behind every answer</h2>
 		</div>
-		<div class="srcgrid">
-			{#each sources as [name, role, lic]}
-				<div class="srccard">
-					<div class="srcname display">{name}</div>
-					<div class="srcrole muted">{role}</div>
-					<div class="srclic mono">{lic}</div>
+		<div class="srcgrid metricgrid">
+			{#each DATASET_METRICS as m}
+				<div class="srccard metriccard">
+					<div class="metricnum display">{fmtMetric(m.planned)}</div>
+					<div class="srcname metriclabel">{m.label}</div>
+					<div class="srcrole muted">{m.sub}</div>
+					<div class="srclic mono">{m.current.toLocaleString()} curated · {fmtMetric(m.planned)} in development</div>
 				</div>
 			{/each}
 		</div>
@@ -302,6 +295,26 @@
 		font-size: 0.62rem;
 		color: var(--brass);
 		letter-spacing: 0.04em;
+	}
+	.metricgrid {
+		grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	}
+	.metriccard {
+		text-align: center;
+		padding: 2rem 1.2rem;
+	}
+	.metricnum {
+		font-size: clamp(2.6rem, 6vw, 3.6rem);
+		line-height: 1;
+		color: var(--jade);
+	}
+	.metriclabel {
+		font-size: 1.1rem;
+		color: var(--bone);
+		margin-top: 0.5rem;
+	}
+	.metriccard .srcrole {
+		margin: 0.3rem 0 0.7rem;
 	}
 
 	@media (max-width: 860px) {

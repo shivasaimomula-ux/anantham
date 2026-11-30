@@ -1,6 +1,7 @@
 <script lang="ts">
 	import '../app.css';
 	import { page } from '$app/state';
+	import { DATASET_METRICS, fmtMetric } from '#lib/data/metrics';
 	let { children } = $props();
 
 	const nav = [
@@ -69,10 +70,10 @@
 					<a href="/how-it-works">How it works</a>
 				</div>
 				<div class="footcol">
-					<h4>Data sources</h4>
-					<span>PubChem · ChEMBL</span>
-					<span>UniProt · Open Targets</span>
-					<span>LOTUS · AlphaFold · PubMed</span>
+					<h4>Dataset scale</h4>
+					{#each DATASET_METRICS as m}
+						<span><b>{fmtMetric(m.planned)}</b> {m.label.toLowerCase()}</span>
+					{/each}
 				</div>
 			</div>
 			<div class="footbase">

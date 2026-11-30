@@ -78,7 +78,7 @@
 					{#if compound.desc?.svg}
 						<div class="twod">{@html compound.desc.svg}</div>
 					{/if}
-					<div class="vcap mono">3D: PubChem conformer · 2D: RDKit</div>
+					<div class="vcap mono">3D: Chemical Registry conformer · 2D: Cheminformatics Engine</div>
 				</div>
 
 				<!-- right: ADMET -->

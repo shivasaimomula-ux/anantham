@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { PLANT_INDEX } from '#lib/data/plants';
+	import { sourceLabel, abstractText } from '#lib/data/sources';
 
 	type GoalIdx = { id: string; label: string; claimClass: string; route: string; intent: string };
 	type Hit = { slug: string; scientific: string; common: string | null; source: string };
@@ -131,7 +132,7 @@
 		<p class="lede muted">
 			Pick a product goal and a plant. The engine runs a <b>target-directed</b> query — measuring the
 			plant's actives against the goal's protein targets — then shows the full reasoning chain across
-			every database, so you can defend exactly why the result holds.
+			the platform's data layer, so you can defend exactly why the result holds.
 		</p>
 	</div>
 </section>
@@ -167,7 +168,7 @@
 							<button class="r" onclick={() => pick(h)}>
 								<span class="rsci">{h.scientific}</span>
 								{#if h.common}<span class="rc mono">{h.common}</span>{/if}
-								<span class="rs mono" class:lotus={h.source === 'lotus'}>{h.source}</span>
+								<span class="rs mono" class:idx={h.source === 'lotus'}>{h.source === 'lotus' ? 'Botanical Index' : h.source === 'catalogue' ? 'Curated' : 'Indexed'}</span>
 							</button>
 						{/each}
 					</div>
@@ -183,7 +184,7 @@
 			<button class="gen btn-solid" onclick={generate} disabled={status === 'loading'}>
 				{status === 'loading' ? 'Measuring…' : 'Generate dossier'}
 			</button>
-			<label class="sbx mono" class:on={sandbox} title="Strip human-seeded compound lists and cache; derive everything live from LOTUS. The goal stays as a labelled hypothesis.">
+			<label class="sbx mono" class:on={sandbox} title="Strip human-seeded compound lists and cache; derive everything live from the Botanical Index. The goal stays as a labelled hypothesis.">
 				<input type="checkbox" bind:checked={sandbox} />
 				Sandbox (clean-room) — no seeding, no cache
 			</label>
@@ -193,7 +194,7 @@
 </div>
 
 {#if status === 'loading'}
-	<div class="wrap"><div class="loading mono"><span class="dot"></span> resolving actives · querying ChEMBL for directed binding · corroborating against PubMed…</div></div>
+	<div class="wrap"><div class="loading mono"><span class="dot"></span> resolving actives · measuring directed binding · corroborating against the literature…</div></div>
 {:else if status === 'error'}
 	<div class="wrap"><div class="errbox">Couldn't generate — the plant may have no resolvable actives, or an upstream was slow. Try again.</div></div>
 {:else if status === 'ready' && dossier}
@@ -218,7 +219,7 @@
 			<div class="provbar {dossier.provenance.mode}">
 				<div class="pbhead mono">
 					<span class="pbmode">{dossier.provenance.mode === 'sandbox' ? '🧪 Sandbox — clean-room' : '🎬 Demo'}</span>
-					<span class="pbdot">·</span>compounds: <b>{dossier.provenance.compoundSource === 'lotus-live' ? 'live LOTUS' : 'seeded catalogue'}</b>
+					<span class="pbdot">·</span>compounds: <b>{dossier.provenance.compoundSource === 'lotus-live' ? 'live Botanical Index' : 'curated library'}</b>
 					<span class="pbdot">·</span>{dossier.provenance.freshness === 'live-fresh' ? 'fresh (cache off)' : 'may be cached'}
 				</div>
 				<p class="pbnote mono">{dossier.provenance.note}</p>
@@ -242,17 +243,17 @@
 
 		<!-- REASONING CHAIN -->
 		<section class="sec">
-			<h3 class="shead display"><span class="sn">01</span> Reasoning chain — how the databases connect</h3>
-			<p class="scap">Each step names the database, the join that links it to the chain, the finding, and why it advances the claim.</p>
+			<h3 class="shead display"><span class="sn">01</span> Reasoning chain — how the evidence connects</h3>
+			<p class="scap">Each step names the data layer, the join that links it to the chain, the finding, and why it advances the claim.</p>
 			<div class="chain">
 				{#each dossier.reasoning as s, i}
 					<div class="step">
-						<div class="sbadge" style="--c:{dbColor[s.database] ?? 'var(--brass)'}">{s.database}</div>
+						<div class="sbadge" style="--c:{dbColor[s.database] ?? 'var(--brass)'}">{sourceLabel(s.database)}</div>
 						<div class="sbody">
-							<div class="sq">{s.question}</div>
-							<div class="sconnect mono"><span class="k">connects</span> {s.connects}</div>
-							<div class="sfind">{s.finding}</div>
-							<div class="swhy mono">{s.whyItMatters}</div>
+							<div class="sq">{abstractText(s.question)}</div>
+							<div class="sconnect mono"><span class="k">connects</span> {abstractText(s.connects)}</div>
+							<div class="sfind">{abstractText(s.finding)}</div>
+							<div class="swhy mono">{abstractText(s.whyItMatters)}</div>
 						</div>
 						{#if i < dossier.reasoning.length - 1}<div class="sline"></div>{/if}
 					</div>
@@ -272,7 +273,7 @@
 						<span class="an">{a.name}</span>
 						<span class="ah mono">
 							{#each a.hits.filter((h: any) => h.pchembl != null) as h}
-								<span class="tg" class:lc={h.lowConfidence}>{h.gene} <i>pChEMBL {fmtPc(h.pchembl)}</i>{#if h.lowConfidence}<em class="lcm" title="single cell-free record — weak evidence">⚠</em>{/if}</span>
+								<span class="tg" class:lc={h.lowConfidence}>{h.gene} <i>potency {fmtPc(h.pchembl)}</i>{#if h.lowConfidence}<em class="lcm" title="single cell-free record — weak evidence">⚠</em>{/if}</span>
 							{/each}
 							{#if !a.hits.some((h: any) => h.pchembl != null)}<span class="none">no measured binding</span>{/if}
 						</span>
@@ -352,8 +353,8 @@
 						<div class="excm">{e.mechanism}</div>
 						<div class="excb">
 							{#each e.addresses as a}<span class="excd mono">{a}</span>{/each}
-							{#if e.fdaLabelMentions != null}<span class="excf mono">openFDA label mentions: {e.fdaLabelMentions.toLocaleString()}</span>{/if}
-							{#if e.evidence != null}<span class="excp mono">PubMed: {e.evidence.toLocaleString()}</span>{/if}
+							{#if e.fdaLabelMentions != null}<span class="excf mono">regulatory label mentions: {e.fdaLabelMentions.toLocaleString()}</span>{/if}
+							{#if e.evidence != null}<span class="excp mono">literature: {e.evidence.toLocaleString()}</span>{/if}
 						</div>
 						{#if e.precedent}<div class="excpr mono">precedent · {e.precedent}{#if e.precedentCaveat} <span class="exccav">⚠ {e.precedentCaveat}</span>{/if}</div>{/if}
 					</div>
@@ -369,7 +370,7 @@
 				{#each dossier.literature as l}<span class="litchip mono">{l.term} <b>{l.count.toLocaleString()}</b></span>{/each}
 			</div>
 			<ul class="cav">{#each dossier.caveats as c}<li>{c}</li>{/each}</ul>
-			<p class="prov mono">Generated {new Date(dossier.generatedAt).toISOString().slice(0, 16).replace('T', ' ')} · {dossier.provenance?.mode === 'sandbox' ? 'clean-room (seeding + cache OFF)' : 'demo'} · PubChem · ChEMBL · UniProt · PubMed. Molecular identity, binding and literature are live-derived; the target bundle and mechanism are the human-defined hypothesis.</p>
+			<p class="prov mono">Generated {new Date(dossier.generatedAt).toISOString().slice(0, 16).replace('T', ' ')} · {dossier.provenance?.mode === 'sandbox' ? 'clean-room (seeding + cache OFF)' : 'demo'} · computed live across the platform's integrated data layer. Molecular identity, binding and literature are live-derived; the target bundle and mechanism are the human-defined hypothesis.</p>
 		</section>
 
 		<!-- SAVE & COMPARE -->
@@ -645,7 +646,7 @@
 		text-transform: uppercase;
 		color: var(--brass);
 	}
-	.rs.lotus {
+	.rs.idx {
 		color: var(--jade);
 	}
 	.quick {

@@ -106,8 +106,8 @@
 
 			<footer class="mono">
 				{item.kind === 'compound'
-					? 'Source: PubChem 3D conformer'
-					: 'Source: AlphaFold DB predicted model (' + item.accession + ')'}
+					? '3D conformer · Chemical Registry'
+					: 'Predicted 3D model · Structure Models (' + item.accession + ')'}
 			</footer>
 		</div>
 	</div>

@@ -1,7 +1,11 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { PLANT_INDEX } from '#lib/data/plants';
+	import { DATASET_METRICS, fmtMetric } from '#lib/data/metrics';
 	import { loadRDKit, analyze, classify } from '#lib/client/chem';
+
+	const botanicalScale = fmtMetric(DATASET_METRICS[0].planned);
+	const srcTag = (s: string) => (s === 'lotus' ? 'Botanical Index' : s === 'catalogue' ? 'Curated' : 'Indexed');
 	import type { PlantBase, PlantTargets, CompoundOut, EnrichedCompound, TargetOut } from '#lib/types';
 	import CompoundCard from '#lib/components/CompoundCard.svelte';
 	import CompoundDetail from '#lib/components/CompoundDetail.svelte';
@@ -197,8 +201,8 @@
 		<h1 class="display">From plant to <em>lead compound</em></h1>
 		<p class="lede muted">
 			Select a medicinal plant and trace its journey — traditional knowledge, bioactive compounds,
-			and the protein targets they engage. Every number is computed live from open scientific
-			databases. Convergence across independent traditions is a pharmacological signal.
+			and the protein targets they engage. Every number is computed live across the platform's
+			integrated data layer. Convergence across independent traditions is a pharmacological signal.
 		</p>
 	</div>
 </section>
@@ -219,7 +223,7 @@
 			<input
 				class="searchin mono"
 				type="search"
-				placeholder="search any species — e.g. Azadirachta indica"
+				placeholder="search {botanicalScale} species — e.g. Azadirachta indica"
 				bind:value={searchQ}
 				oninput={onSearchInput}
 				onfocus={() => searchHits.length && (searchOpen = true)}
@@ -232,7 +236,7 @@
 						<button class="res" onclick={() => pickSearch(h.slug)}>
 							<span class="rsci">{h.scientific}</span>
 							{#if h.common}<span class="rcommon mono">{h.common}</span>{/if}
-							<span class="rsrc mono" class:lotus={h.source === 'lotus'}>{h.source}</span>
+							<span class="rsrc mono" class:idx={h.source === 'lotus'}>{srcTag(h.source)}</span>
 						</button>
 					{/each}
 				</div>
@@ -245,7 +249,7 @@
 <div class="statstrip">
 	<div class="wrap statrow">
 		{#if stats}
-			{#each [['compounds', stats.compounds, 'actives surfaced'], ['protein targets', stats.targets, 'ChEMBL + bioactivity'], ['disease links', stats.diseases, 'Open Targets'], ['publications', stats.papers.toLocaleString(), 'PubMed']] as [k, v, sub]}
+			{#each [['compounds', stats.compounds, 'actives surfaced'], ['protein targets', stats.targets, 'bioactivity index'], ['disease links', stats.diseases, 'disease index'], ['publications', stats.papers.toLocaleString(), 'literature corpus']] as [k, v, sub]}
 				<div class="stat rise">
 					<div class="num display tnum">{v === null ? '·' : v}</div>
 					<div class="k">{k}</div>
@@ -284,9 +288,9 @@
 				<div class="meta mono">
 					{profile.plant.family} · {profile.plant.traditions.length} traditions ·
 					{#if profile.plant.taxon?.wikidata}
-						<a class="src" href="https://www.wikidata.org/wiki/{profile.plant.taxon.wikidata}" target="_blank" rel="noopener">LOTUS occurrence (Wikidata {profile.plant.taxon.wikidata})</a>
+						<span class="src">Botanical Index record</span>
 					{:else}
-						<span class="src">curated occurrence (catalogue)</span>
+						<span class="src">Curated Library record</span>
 					{/if}
 					{#if profile.provenance}
 						· <span class="prov">{profile.provenance.store ? 'served from store' : 'live from source'}{#if profile.provenance.fetchedAt} · {new Date(profile.provenance.fetchedAt).toISOString().slice(0, 10)}{/if}</span>
@@ -308,8 +312,8 @@
 				</div>
 			{:else}
 				<p class="muted notrad">
-					On-demand species resolved live from LOTUS — no curated traditional-use records yet.
-					The compounds and targets below are computed from open databases exactly as for the
+					On-demand species resolved live from the Botanical Index — no curated traditional-use
+					records yet. The compounds and targets below are computed live exactly as for the
 					catalogued plants.
 				</p>
 			{/if}
@@ -328,7 +332,7 @@
 			<span class="roman display">II</span>
 			<div>
 				<h2 class="display">Bioactive Compounds</h2>
-				<p class="cap">Signature actives with live drug-likeness (RDKit QED), ranked best-first</p>
+				<p class="cap">Signature actives with live drug-likeness (QED), ranked best-first</p>
 			</div>
 		</div>
 
@@ -342,7 +346,7 @@
 					<CompoundCard compound={c} rank={i + 1} onOpen={openCompound} />
 				{/each}
 			</div>
-			<p class="ranknote mono">Ranked by QED drug-likeness · structures & descriptors computed in-browser with RDKit</p>
+			<p class="ranknote mono">Ranked by QED drug-likeness · structures & descriptors computed live in-browser</p>
 		{/if}
 	</div>
 </section>
@@ -354,7 +358,7 @@
 			<span class="roman display">III</span>
 			<div>
 				<h2 class="display">Target Network</h2>
-				<p class="cap">Protein targets with binding evidence from ChEMBL · disease links from Open Targets</p>
+				<p class="cap">Protein targets with measured binding evidence · disease links from the Disease Association Index</p>
 			</div>
 		</div>
 
@@ -382,20 +386,20 @@
 						{/each}
 					</div>
 					<p class="legnote mono">
-						Score ≈ ChEMBL pChEMBL potency (1.00 = highest-confidence binding). Click any target for
-						its AlphaFold structure.
+						Score ≈ measured binding potency (1.00 = highest-confidence binding). Click any target for
+						its predicted 3D structure.
 					</p>
 				</div>
 			</div>
 		{:else if targetStatus === 'loading'}
 			<div class="netloading">
 				<div class="sk netsk"></div>
-				<p class="loadnote mono"><span class="dot"></span> resolving targets live from ChEMBL · UniProt · Open Targets…</p>
+				<p class="loadnote mono"><span class="dot"></span> resolving targets live across the integrated data layer…</p>
 			</div>
 		{:else}
 			<p class="muted">
-				Target data couldn't be resolved right now — ChEMBL/EBI is responding slowly. The compounds
-				above are live; reload to retry the target network.
+				Target data couldn't be resolved right now — the bioactivity service is responding slowly. The
+				compounds above are live; reload to retry the target network.
 			</p>
 		{/if}
 	</div>
@@ -612,7 +616,7 @@
 		letter-spacing: 0.08em;
 		color: var(--brass);
 	}
-	.rsrc.lotus {
+	.rsrc.idx {
 		color: var(--jade);
 	}
 

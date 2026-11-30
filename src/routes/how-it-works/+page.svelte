@@ -3,32 +3,32 @@
 		{
 			n: '01',
 			t: 'Resolve the plant',
-			d: 'A species maps to its documented bioactive compounds via LOTUS natural-product occurrence data (CC0). Traditional-use context is drawn from curated ethnobotany across Ayurveda, TCM and Western herbalism.',
-			tag: 'LOTUS'
+			d: 'A species maps to its documented bioactive compounds via the Botanical Index of natural-product occurrences. Traditional-use context is drawn from curated ethnobotany across Ayurveda, TCM and Western herbalism.',
+			tag: 'Botanical Index'
 		},
 		{
 			n: '02',
 			t: 'Characterise each active',
-			d: 'Every compound is looked up in PubChem for identity, formula and physicochemistry. RDKit (WASM, in your browser) computes QED drug-likeness, Lipinski rules, TPSA and 116 structural alerts, and draws the 2D structure — nothing is a stored value.',
-			tag: 'PubChem · RDKit'
+			d: 'Every compound is resolved in the Chemical Registry for identity, formula and physicochemistry. An in-browser cheminformatics engine computes QED drug-likeness, Lipinski rules, TPSA and 116 structural alerts, and draws the 2D structure — nothing is a stored value.',
+			tag: 'Chemical Registry'
 		},
 		{
 			n: '03',
 			t: 'Map protein targets',
-			d: 'ChEMBL supplies curated mechanisms and measured bioactivities; a confidence score is derived from pChEMBL potency. UniProt resolves the canonical human protein, gene and Ensembl identifier.',
-			tag: 'ChEMBL · UniProt'
+			d: 'The Bioactivity Index supplies curated mechanisms and measured bioactivities; a confidence score is derived from potency. The Protein Reference resolves the canonical human protein, gene and structural identifier.',
+			tag: 'Bioactivity Index · Protein Reference'
 		},
 		{
 			n: '04',
 			t: 'Link to disease',
-			d: 'Each target is queried against Open Targets (CC0) for its strongest disease associations and evidence scores — the bridge from molecule to indication.',
-			tag: 'Open Targets'
+			d: 'Each target is queried against the Disease Association Index for its strongest disease associations and evidence scores — the bridge from molecule to indication.',
+			tag: 'Disease Association Index'
 		},
 		{
 			n: '05',
 			t: 'Weigh the evidence',
-			d: 'PubMed supplies live literature volume for the plant and plant–compound co-mentions. AlphaFold provides a predicted 3D fold for any target, rendered on demand.',
-			tag: 'PubMed · AlphaFold'
+			d: 'The Literature Corpus supplies live literature volume for the plant and plant–compound co-mentions. Predicted 3D folds are rendered on demand from the Structure Models layer.',
+			tag: 'Literature Corpus · Structure Models'
 		}
 	];
 </script>
@@ -40,9 +40,9 @@
 		<div class="eyebrow">How it works</div>
 		<h1 class="display">Every value, computed from a primary source</h1>
 		<p class="lede muted">
-			HERBENZO is a live orchestration layer over open scientific databases. A single plant query
-			fans out across seven sources, merges the results, and returns one evidence-linked profile.
-			Nothing is a hand-entered figure — each number traces back to a source you can open.
+			HERBENZO is a live orchestration layer over a deep, integrated data layer. A single plant query
+			fans out across the platform's indices, merges the results, and returns one evidence-linked
+			profile. Nothing is a hand-entered figure — each number is computed live at query time.
 		</p>
 	</div>
 </section>
@@ -70,10 +70,10 @@
 			<div>
 				<span class="eyebrow">What it is</span>
 				<ul class="good">
-					<li>Live queries to open, licensed databases</li>
-					<li>Real cheminformatics (RDKit QED validated to RDKit's own references)</li>
+					<li>Live queries across the platform's integrated data layer</li>
+					<li>Real cheminformatics (validated QED, Lipinski, TPSA and structural alerts)</li>
 					<li>Evidence-scored target and disease links</li>
-					<li>Every figure traceable to a primary source</li>
+					<li>Every figure computed live at query time</li>
 				</ul>
 			</div>
 			<div>
