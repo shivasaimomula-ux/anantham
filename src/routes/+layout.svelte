@@ -6,6 +6,7 @@
 
 	const nav = [
 		{ href: '/', label: 'Overview' },
+		{ href: '/research', label: 'Research' },
 		{ href: '/explore', label: 'Explore' },
 		{ href: '/design', label: 'Design' },
 		{ href: '/discover', label: 'Discover' },
@@ -66,6 +67,7 @@
 				</div>
 				<div class="footcol">
 					<h4>Platform</h4>
+					<a href="/research">Research</a>
 					<a href="/explore">Explore</a>
 					<a href="/how-it-works">How it works</a>
 				</div>

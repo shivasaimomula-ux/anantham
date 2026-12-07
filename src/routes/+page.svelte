@@ -13,7 +13,7 @@
 
 <section class="hero">
 	<div class="wrap">
-		<div class="eyebrow">Medicinal plant informatics</div>
+		<div class="eyebrow">AI-native R&amp;D platform · computational natural-product discovery</div>
 		<h1 class="display">
 			Where traditional medicine<br />meets <em>modern drug discovery</em>
 		</h1>
