@@ -119,6 +119,7 @@
 		<div class="teamcard">
 			<div class="tc-h mono">Founding team</div>
 			<div class="ph mono">⟶ Add real founder &amp; advisor names + credentials here. For a DPIIT AI/NLP startup this is the top credibility signal reviewers weigh.</div>
+			<a class="hiring" href="/careers">We're hiring — see careers →</a>
 		</div>
 	</div>
 </section>
@@ -328,6 +329,15 @@
 		border-radius: var(--radius);
 		padding: 0.9rem;
 		background: var(--ink-1);
+	}
+	.hiring {
+		display: inline-block;
+		margin-top: 1rem;
+		font-size: 0.78rem;
+		color: var(--jade);
+	}
+	.hiring:hover {
+		color: var(--brass);
 	}
 
 	@media (max-width: 860px) {

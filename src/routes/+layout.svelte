@@ -70,6 +70,7 @@
 					<h4>Platform</h4>
 					<a href="/research">Research</a>
 					<a href="/company">Company</a>
+					<a href="/careers">Careers</a>
 					<a href="/explore">Explore</a>
 					<a href="/how-it-works">How it works</a>
 				</div>
