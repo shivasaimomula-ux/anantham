@@ -2,25 +2,26 @@
 	import { DATASET_METRICS, fmtMetric } from '#lib/data/metrics';
 
 	const pipeline = [
-		{ n: 'I', t: 'Plant', d: 'Traditional knowledge across Ayurveda, TCM & Western herbalism', src: 'Botanical Index' },
+		{ n: 'I', t: 'Source', d: 'Natural source (plant-derived today) — traditional knowledge across Ayurveda, TCM & Western herbalism', src: 'Botanical Index' },
 		{ n: 'II', t: 'Compounds', d: 'Bioactive actives with live drug-likeness & structure', src: 'Chemical Registry' },
 		{ n: 'III', t: 'Targets', d: 'Protein targets with measured binding evidence', src: 'Bioactivity Index · Protein Reference' },
 		{ n: 'IV', t: 'Disease', d: 'Target–disease associations with evidence scores', src: 'Disease Association Index' }
 	];
 </script>
 
-<svelte:head><title>HERBENZO — Nature-Inspired Drug Discovery</title></svelte:head>
+<svelte:head><title>HERBENZO — AI-Native Natural-Product Discovery</title></svelte:head>
 
 <section class="hero">
 	<div class="wrap">
 		<div class="eyebrow">AI-native R&amp;D platform · computational natural-product discovery</div>
 		<h1 class="display">
-			Where traditional medicine<br />meets <em>modern drug discovery</em>
+			Natural evidence, resolved by AI<br />into <em>validated molecular leads</em>
 		</h1>
 		<p class="lede muted">
-			Centuries of ethnobotanical knowledge, resolved into molecules, protein targets and disease
-			biology — computed live on open scientific data. A systematic bridge from the plants people
-			have always used to the leads a pipeline can act on.
+			HERBENZO's AI/NLP engine reads the scientific record and maps natural bio-actives — plant-derived
+			today, broader by design — to their molecules, protein targets, disease biology and formulations.
+			Computed live, with every claim traced to its source: a reproducible bridge from natural evidence
+			to the leads a pipeline can act on.
 		</p>
 		<div class="herocta">
 			<a href="/explore" class="btn btn-solid">Launch the explorer →</a>
@@ -47,7 +48,7 @@
 	<div class="wrap">
 		<div class="pipehead">
 			<span class="eyebrow">The pipeline</span>
-			<h2 class="display">Plant → lead compound, traced end to end</h2>
+			<h2 class="display">Natural source → lead compound, traced end to end</h2>
 		</div>
 		<div class="steps">
 			{#each pipeline as s, i}

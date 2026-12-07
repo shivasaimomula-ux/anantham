@@ -7,23 +7,20 @@
 	const nav = [
 		{ href: '/', label: 'Overview' },
 		{ href: '/research', label: 'Research' },
+		{ href: '/technology', label: 'Technology' },
 		{ href: '/company', label: 'Company' },
-		{ href: '/explore', label: 'Explore' },
-		{ href: '/design', label: 'Design' },
-		{ href: '/discover', label: 'Discover' },
-		{ href: '/formulate', label: 'Formulate' },
-		{ href: '/formula', label: 'Formula' },
-		{ href: '/how-it-works', label: 'How It Works' }
+		{ href: '/careers', label: 'Careers' },
+		{ href: '/explore', label: 'Explore' }
 	];
 	const isActive = (href: string) =>
 		href === '/' ? page.url.pathname === '/' : page.url.pathname.startsWith(href);
 </script>
 
 <svelte:head>
-	<title>HERBENZO — Nature-Inspired Drug Discovery</title>
+	<title>HERBENZO — AI-Native Natural-Product Discovery</title>
 	<meta
 		name="description"
-		content="HERBENZO traces medicinal plants from traditional knowledge through bioactive compounds to protein targets and formulations — on live open scientific data."
+		content="HERBENZO is a DPIIT-recognised AI & NLP deep-tech company. Its AI-native platform resolves natural bio-actives into molecules, protein targets, disease biology and formulations — computed live on open scientific data with full provenance."
 	/>
 	<link rel="icon" type="image/png" href="/herbenzo-mark.png" />
 </svelte:head>
@@ -62,16 +59,24 @@
 						<span class="b2 display">HERBENZO</span>
 					</div>
 					<p class="muted footblurb">
-						Nature-inspired drug discovery — tracing medicinal plants from traditional knowledge to
-						bioactive compounds, protein targets and formulations, on open scientific data.
+						An AI/NLP deep-tech company — resolving natural bio-actives into molecules, protein
+						targets and formulations, computed live on open scientific data with full provenance.
 					</p>
 				</div>
 				<div class="footcol">
-					<h4>Platform</h4>
+					<h4>Company</h4>
 					<a href="/research">Research</a>
+					<a href="/technology">Technology</a>
 					<a href="/company">Company</a>
 					<a href="/careers">Careers</a>
+				</div>
+				<div class="footcol">
+					<h4>Platform</h4>
 					<a href="/explore">Explore</a>
+					<a href="/discover">Discover</a>
+					<a href="/design">Design</a>
+					<a href="/formulate">Formulate</a>
+					<a href="/formula">Formula</a>
 					<a href="/how-it-works">How it works</a>
 				</div>
 				<div class="footcol">
@@ -179,7 +184,7 @@
 	}
 	.footgrid {
 		display: grid;
-		grid-template-columns: 1.6fr 1fr 1fr;
+		grid-template-columns: 1.6fr 1fr 1fr 1fr;
 		gap: 2rem;
 	}
 	.footblurb {
