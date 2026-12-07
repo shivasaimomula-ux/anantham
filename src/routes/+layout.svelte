@@ -79,8 +79,13 @@
 				</div>
 			</div>
 			<div class="footbase">
-				<span class="muted">© 2026 HERBENZO — Nature-Inspired Drug Discovery.</span>
-				<span class="muted mono">v0.1</span>
+				<span class="muted"
+					>© 2026 HERBENZO Ayurvedic and Herbal Private Limited · <a
+						class="footlink"
+						href="mailto:shiva@herbenzo.com">shiva@herbenzo.com</a
+					></span
+				>
+				<span class="muted mono">herbenzo.com · v0.1</span>
 			</div>
 		</div>
 	</footer>
@@ -211,6 +216,12 @@
 		font-size: 0.72rem;
 		flex-wrap: wrap;
 		gap: 0.5rem;
+	}
+	.footlink {
+		color: var(--bone-dim);
+	}
+	.footlink:hover {
+		color: var(--jade);
 	}
 
 	@media (max-width: 820px) {

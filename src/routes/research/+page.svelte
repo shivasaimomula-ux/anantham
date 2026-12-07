@@ -204,7 +204,7 @@
 		</p>
 		<div class="ccta">
 			<a href="/explore" class="btn btn-solid">See the platform live →</a>
-			<a href="mailto:[research@yourdomain]" class="btn btn-ghost">[research@yourdomain]</a>
+			<a href="mailto:shiva@herbenzo.com" class="btn btn-ghost">shiva@herbenzo.com</a>
 		</div>
 	</div>
 </section>
