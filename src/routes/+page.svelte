@@ -32,6 +32,14 @@
 				<span><b>{fmtMetric(m.planned)}</b> {m.label.toLowerCase()}</span>
 			{/each}
 		</div>
+		<div class="recog mono">
+			<span class="rbadge">DPIIT recognised</span>
+			<span>AI &amp; NLP sector</span>
+			<span class="sep">·</span>
+			<span>Incorporated 2025</span>
+			<span class="sep">·</span>
+			<span>Cert. DIPP242006</span>
+		</div>
 	</div>
 </section>
 
@@ -145,6 +153,28 @@
 		color: var(--jade);
 	}
 	.herostats .sep {
+		color: var(--bone-faint);
+	}
+	.recog {
+		margin-top: 1.1rem;
+		display: flex;
+		gap: 0.6rem;
+		justify-content: center;
+		align-items: center;
+		flex-wrap: wrap;
+		font-size: 0.66rem;
+		letter-spacing: 0.04em;
+		color: var(--bone-dim);
+	}
+	.recog .rbadge {
+		color: var(--ink);
+		background: var(--jade);
+		border-radius: 999px;
+		padding: 0.22rem 0.6rem;
+		font-weight: 600;
+		letter-spacing: 0.06em;
+	}
+	.recog .sep {
 		color: var(--bone-faint);
 	}
 

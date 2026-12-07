@@ -7,6 +7,7 @@
 	const nav = [
 		{ href: '/', label: 'Overview' },
 		{ href: '/research', label: 'Research' },
+		{ href: '/company', label: 'Company' },
 		{ href: '/explore', label: 'Explore' },
 		{ href: '/design', label: 'Design' },
 		{ href: '/discover', label: 'Discover' },
@@ -68,6 +69,7 @@
 				<div class="footcol">
 					<h4>Platform</h4>
 					<a href="/research">Research</a>
+					<a href="/company">Company</a>
 					<a href="/explore">Explore</a>
 					<a href="/how-it-works">How it works</a>
 				</div>
@@ -85,7 +87,7 @@
 						href="mailto:shiva@herbenzo.com">shiva@herbenzo.com</a
 					></span
 				>
-				<span class="muted mono">herbenzo.com · v0.1</span>
+				<span class="muted mono">DPIIT · DIPP242006 · herbenzo.com</span>
 			</div>
 		</div>
 	</footer>
