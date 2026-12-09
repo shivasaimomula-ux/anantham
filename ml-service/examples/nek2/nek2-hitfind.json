@@ -1,0 +1,62 @@
+{
+  "workflow": "6 \u00b7 Hit-finding end to end (pocket \u2192 Vina \u2192 ADMET branch)",
+  "generated_at": "2026-12-09T07:23:36.638058+00:00",
+  "target": {
+    "name": "NEK2 (NIMA-related kinase 2)",
+    "uniprot": "P51955",
+    "pdb_id": "2W5A",
+    "chain": "A",
+    "structure_source": "local 2W5A"
+  },
+  "pocket": {
+    "method": "co-crystal-ligand",
+    "detail": "box on ADP (27 atoms)"
+  },
+  "engine": {
+    "docking": "AutoDock-Vina (vina 1.2.7)",
+    "seed": 42,
+    "exhaustiveness": 8
+  },
+  "honesty": {
+    "scores": "predicted docking affinity, not measured",
+    "routing": "ADMET branch from workflow #1 (computed physchem + ESOL/TPSA estimates)"
+  },
+  "phase_two": {
+    "formulation_ready": [
+      "quercetin",
+      "curcumin"
+    ],
+    "needs_excipient": [
+      "rutin"
+    ]
+  },
+  "hits": [
+    {
+      "name": "rutin",
+      "affinity_kcal_mol": -8.98,
+      "admet_decision": "needs_excipient",
+      "esol_logS": -2.16,
+      "pct_absorption": 16.1,
+      "qed": 0.14,
+      "rank": 1
+    },
+    {
+      "name": "quercetin",
+      "affinity_kcal_mol": -8.69,
+      "admet_decision": "pass",
+      "esol_logS": -2.9,
+      "pct_absorption": 63.7,
+      "qed": 0.434,
+      "rank": 2
+    },
+    {
+      "name": "curcumin",
+      "affinity_kcal_mol": -8.49,
+      "admet_decision": "pass",
+      "esol_logS": -3.72,
+      "pct_absorption": 76.9,
+      "qed": 0.548,
+      "rank": 3
+    }
+  ]
+}

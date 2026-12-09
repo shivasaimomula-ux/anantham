@@ -1,0 +1,100 @@
+{
+  "workflow": "5 \u00b7 Screen & rescore (Vina + Vinardo consensus)",
+  "generated_at": "2026-12-09T07:21:49.777531+00:00",
+  "target": {
+    "name": "NEK2 (NIMA-related kinase 2)",
+    "uniprot": "P51955",
+    "pdb_id": "2W5A",
+    "chain": "A",
+    "structure_source": "local 2W5A"
+  },
+  "pocket": {
+    "method": "co-crystal-ligand",
+    "detail": "box on ADP (27 atoms)",
+    "center": [
+      -26.09,
+      11.03,
+      16.49
+    ],
+    "size": [
+      18.0,
+      18.0,
+      18.0
+    ]
+  },
+  "engine": {
+    "docking": "AutoDock-Vina (vina 1.2.7)",
+    "rescore": "Vinardo",
+    "seed": 42,
+    "exhaustiveness": 8
+  },
+  "honesty": {
+    "scores": "BOTH Vina and Vinardo are predicted docking scores (kcal/mol), not measured",
+    "consensus": "rank = sum of the two per-score ranks; agreement is the signal",
+    "cnn_rescore": "GNINA/DiffDock CNN rescoring needs a GPU \u2014 the upgrade, not faked"
+  },
+  "positive_control": {
+    "name": "ADP (native, control)",
+    "docked": true,
+    "vina_kcal_mol": -7.89,
+    "vinardo_kcal_mol": -4.71,
+    "method": "docking:Vina + rescore:Vinardo (both predicted)"
+  },
+  "ranked": [
+    {
+      "name": "demethoxycurcumin",
+      "docked": true,
+      "vina_kcal_mol": -8.95,
+      "vinardo_kcal_mol": -5.9,
+      "method": "docking:Vina + rescore:Vinardo (both predicted)",
+      "rank_vina": 1,
+      "rank_vinardo": 2,
+      "consensus_score": 3,
+      "consensus_rank": 1
+    },
+    {
+      "name": "bisdemethoxycurcumin",
+      "docked": true,
+      "vina_kcal_mol": -8.7,
+      "vinardo_kcal_mol": -6.0,
+      "method": "docking:Vina + rescore:Vinardo (both predicted)",
+      "rank_vina": 2,
+      "rank_vinardo": 1,
+      "consensus_score": 3,
+      "consensus_rank": 2
+    },
+    {
+      "name": "curcumin",
+      "docked": true,
+      "vina_kcal_mol": -8.49,
+      "vinardo_kcal_mol": -5.45,
+      "method": "docking:Vina + rescore:Vinardo (both predicted)",
+      "rank_vina": 3,
+      "rank_vinardo": 3,
+      "consensus_score": 6,
+      "consensus_rank": 3
+    },
+    {
+      "name": "turmerone",
+      "docked": true,
+      "vina_kcal_mol": -7.13,
+      "vinardo_kcal_mol": -5.18,
+      "method": "docking:Vina + rescore:Vinardo (both predicted)",
+      "rank_vina": 4,
+      "rank_vinardo": 5,
+      "consensus_score": 9,
+      "consensus_rank": 4
+    },
+    {
+      "name": "ar-turmerone",
+      "docked": true,
+      "vina_kcal_mol": -7.09,
+      "vinardo_kcal_mol": -5.21,
+      "method": "docking:Vina + rescore:Vinardo (both predicted)",
+      "rank_vina": 5,
+      "rank_vinardo": 4,
+      "consensus_score": 9,
+      "consensus_rank": 5
+    }
+  ]
+}

@@ -16,14 +16,14 @@ build order). Critical path:
 | **1** | **Compound Library + ADMET filtering** | **built** | `pipeline/` — real RDKit chemistry |
 | **2** | **NEK2 structure-based virtual screen** | **built** | `pipeline/dock/` — real AutoDock Vina docking |
 | **3** | **Generic target-in → ranked-actives-out screen** | **built** | `pipeline/dock/engine.py` — any target, acquired live |
-| 4 | Safety-first screening | pending | predicted-tox gate ahead of docking |
-| 5 | Screen & rescore | pending | Vina + GNINA/DiffDock consensus |
-| 6 | Hit-finding end-to-end | pending | fpocket → Vina → ADMET |
+| **4** | **Safety-first screening** | **built** | `pipeline/dock/safescreen.py` — tox gate before docking |
+| **5** | **Screen & rescore** | **built** | `pipeline/dock/rescore_screen.py` — Vina + Vinardo |
+| **6** | **Hit-finding end-to-end** | **built** | `pipeline/dock/hitfind.py` — Vina + ADMET branch |
 | 7 | Lead optimisation (delivery) | partial | consumes the ml-service PK ranker |
 | 8 | Dock, simulate, rank | pending | short MD (GROMACS / ALCHEMI) |
 
-Docking/MD workflows (#2, #3, #5, #6, #8) need heavy binaries and GPU; they will be
-built as a compute service, **not faked** with placeholder scores.
+MD (#8) and the CNN rescorers (GNINA/DiffDock in #5) need a GPU; they will be a separate
+compute service, **not faked** with placeholder scores.
 
 ## Workflow #1 — what it does
 
@@ -153,6 +153,26 @@ modest COX-2 inhibition. A new target, docked by the same engine, acquired autom
 > Auto ligand-detection (`--ligand auto`) is a convenience and can be fooled by a
 > cofactor/glycan larger than the real ligand (e.g. heme/NAG in COX-2) — pass the ligand
 > CCD explicitly for rigour, as this example does (`--ligand RCX`).
+
+## Workflows #4 / #5 / #6 (built on the #3 engine)
+
+**#4 Safety-first** (`dock/safescreen.py`) — a transparent genotoxic/reactive structural-alert
+gate (`pipeline/safety.py`) runs BEFORE docking; unsafe actives are dropped and logged with
+the reason, only survivors are docked. Worked example (`examples/nek2/nek2-safescreen.json`):
+the turmeric library spiked with **aristolochic acid** (a real carcinogen) — the gate
+**excludes it on its aromatic-nitro alert**, docks the 5 curcuminoids/sesquiterpenes.
+
+**#5 Screen & rescore** (`dock/rescore_screen.py`) — docks with Vina, then rescores each top
+pose with the **Vinardo** scoring function; every hit carries two predicted scores and a
+consensus rank (the fix for "unlabelled scores"). Worked example
+(`examples/nek2/nek2-rescore.json`). GNINA/DiffDock CNN rescoring needs a GPU — the upgrade,
+flagged not faked.
+
+**#6 Hit-finding end to end** (`dock/hitfind.py`) — pocket → Vina → the #1 ADMET gate, routing
+each docked hit into phase two: good absorption → formulation-ready; poor absorption →
+excipient queue. Worked example (`examples/nek2/nek2-hitfind.json`): curcumin, quercetin,
+**rutin** vs NEK2 — rutin docks strongest (−8.98) but is routed to **needs-excipient**
+(%abs ~16), the exact delivery case Anantham targets; curcumin/quercetin are formulation-ready.
 
 ## System dependencies (for #2)
 

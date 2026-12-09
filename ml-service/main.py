@@ -179,6 +179,48 @@ def screen_target(inp: TargetScreenIn) -> dict:
     )
 
 
+# ── workflows #4 / #5 / #6 — share the target spec ─────────────────────────────
+class TargetJob(BaseModel):
+    actives: list[dict]
+    target: str | None = None
+    pdb_id: str | None = None
+    uniprot: str | None = None
+    chain: str = "A"
+    ligand: str | None = None
+    residues: list[int] | None = None
+    name: str | None = None
+    exhaustiveness: int = 8
+
+
+def _target_kwargs(inp: "TargetJob") -> dict:
+    return dict(target_key=inp.target, pdb_id=inp.pdb_id, uniprot=inp.uniprot, chain=inp.chain,
+                ligand=inp.ligand, residues=inp.residues, name=inp.name)
+
+
+@app.post("/screen/safe")
+def screen_safe(inp: TargetJob) -> dict:
+    """Workflow #4 — toxicity gate before docking (long-running; queue in production)."""
+    from pipeline.dock.safescreen import run_safe_screen
+
+    return run_safe_screen(inp.actives, exhaustiveness=inp.exhaustiveness, **_target_kwargs(inp))
+
+
+@app.post("/screen/rescore")
+def screen_rescore(inp: TargetJob) -> dict:
+    """Workflow #5 — Vina dock + Vinardo rescore consensus (long-running)."""
+    from pipeline.dock.rescore_screen import run_rescore
+
+    return run_rescore(inp.actives, exhaustiveness=inp.exhaustiveness, **_target_kwargs(inp))
+
+
+@app.post("/screen/hitfind")
+def screen_hitfind(inp: TargetJob) -> dict:
+    """Workflow #6 — pocket → Vina → ADMET branch into the phase-two queues (long-running)."""
+    from pipeline.dock.hitfind import run_hitfind
+
+    return run_hitfind(inp.actives, exhaustiveness=inp.exhaustiveness, **_target_kwargs(inp))
+
+
 @app.get("/health")
 def health() -> dict:
     return {"ok": True, "rdkit": _RDKIT, "version": app.version}
