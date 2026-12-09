@@ -1,0 +1,22 @@
+# Render blueprint for the Anantam ML service (the Python compute microservice in
+# ml-service/). The SvelteKit site itself deploys on Vercel — Vercel ignores this file;
+# Render reads it. After the service is live, set ADMET_SERVICE_URL in Vercel to its URL.
+#
+# This deploys the LITE image (Dockerfile): RDKit-only, fast build, powers the live
+# site's prediction boundary. The heavy docking endpoints are not included (they are
+# not needed live — docking evidence is pre-computed and committed). To run docking
+# server-side, point dockerfilePath at ./Dockerfile.full on a paid plan with more RAM.
+services:
+  - type: web
+    name: anantam-ml
+    runtime: docker
+    rootDir: ml-service
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free            # note: free dynos sleep when idle → first request cold-starts
+    region: oregon
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: "8000"

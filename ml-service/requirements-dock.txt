@@ -1,0 +1,9 @@
+# ── Docking stack (the "full" image only) ─────────────────────────────────────
+# Adds the structure-based virtual-screening endpoints (/screen/*). These are slow
+# (minutes per ligand) and are NOT used by the live site — they regenerate the
+# committed docking evidence. Build with Dockerfile.full, which first apt-installs
+# the Vina build dependencies:  libboost-all-dev swig g++
+-r requirements.txt
+
+openbabel-wheel==3.1.1.23  # receptor/ligand PDBQT preparation
+vina==1.2.7                # AutoDock Vina (builds from source — needs Boost + SWIG + g++)

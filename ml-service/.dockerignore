@@ -1,0 +1,16 @@
+# Keep the build context small — none of this belongs in the image.
+.venv/
+venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+examples/            # committed worked-examples / fetched PDBs — not needed at runtime
+*.pdb
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.md
+Dockerfile*
+.dockerignore
+.env
+.env.*

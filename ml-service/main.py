@@ -10,10 +10,32 @@ Contract matches src/lib/server/predict.ts.
 """
 from __future__ import annotations
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
 app = FastAPI(title="Anantam ML service", version="0.1.0-scaffold")
+
+
+def _dock_fn(module: str, name: str):
+    """Import a docking entrypoint, or raise 503 if the heavy stack isn't in this image.
+
+    The lite deployment (Dockerfile) omits AutoDock Vina / OpenBabel / Boost, so the
+    /screen/* endpoints degrade to a clear 503 rather than a 500. The live site never
+    calls them — its docking evidence is pre-computed and committed."""
+    import importlib
+
+    try:
+        return getattr(importlib.import_module(module), name)
+    except ImportError as exc:
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                "Structure-based docking needs the full image (AutoDock Vina + OpenBabel + "
+                f"Boost); this deployment runs the lite image (missing: {exc.name}). Build "
+                "ml-service/Dockerfile.full to enable /screen/*. The live site does not "
+                "require it — its docking evidence is pre-computed (see DEPLOY.md)."
+            ),
+        )
 
 # RDKit is optional at scaffold time; the heuristic degrades to logP/MW-free if absent.
 try:
@@ -144,8 +166,7 @@ class ScreenIn(BaseModel):
 def screen_dock(inp: ScreenIn) -> dict:
     """Dock the workflow-#1 candidate library into a target pocket with AutoDock Vina.
     Long-running (seconds–minutes per ligand); run async/queued in production."""
-    from pipeline.dock.screen import run_screen
-
+    run_screen = _dock_fn("pipeline.dock.screen", "run_screen")
     return run_screen(inp.target, inp.actives, exhaustiveness=inp.exhaustiveness)
 
 
@@ -166,8 +187,7 @@ class TargetScreenIn(BaseModel):
 def screen_target(inp: TargetScreenIn) -> dict:
     """Dock the #1 library into ANY target (registered / PDB / UniProt→AlphaFold).
     Long-running; run async/queued in production."""
-    from pipeline.dock.engine import run
-
+    run = _dock_fn("pipeline.dock.engine", "run")
     return run(
         inp.actives,
         target_key=inp.target,
@@ -202,24 +222,21 @@ def _target_kwargs(inp: "TargetJob") -> dict:
 @app.post("/screen/safe")
 def screen_safe(inp: TargetJob) -> dict:
     """Workflow #4 — toxicity gate before docking (long-running; queue in production)."""
-    from pipeline.dock.safescreen import run_safe_screen
-
+    run_safe_screen = _dock_fn("pipeline.dock.safescreen", "run_safe_screen")
     return run_safe_screen(inp.actives, exhaustiveness=inp.exhaustiveness, **_target_kwargs(inp))
 
 
 @app.post("/screen/rescore")
 def screen_rescore(inp: TargetJob) -> dict:
     """Workflow #5 — Vina dock + Vinardo rescore consensus (long-running)."""
-    from pipeline.dock.rescore_screen import run_rescore
-
+    run_rescore = _dock_fn("pipeline.dock.rescore_screen", "run_rescore")
     return run_rescore(inp.actives, exhaustiveness=inp.exhaustiveness, **_target_kwargs(inp))
 
 
 @app.post("/screen/hitfind")
 def screen_hitfind(inp: TargetJob) -> dict:
     """Workflow #6 — pocket → Vina → ADMET branch into the phase-two queues (long-running)."""
-    from pipeline.dock.hitfind import run_hitfind
-
+    run_hitfind = _dock_fn("pipeline.dock.hitfind", "run_hitfind")
     return run_hitfind(inp.actives, exhaustiveness=inp.exhaustiveness, **_target_kwargs(inp))
 
 
@@ -227,8 +244,7 @@ def screen_hitfind(inp: TargetJob) -> dict:
 def screen_simrank(inp: TargetJob) -> dict:
     """Workflow #8 — dock, then rerank by predicted affinity + pose stability.
     Stability is a labelled proxy unless an MD backend is configured (long-running)."""
-    from pipeline.dock.simrank import run_simrank
-
+    run_simrank = _dock_fn("pipeline.dock.simrank", "run_simrank")
     return run_simrank(inp.actives, exhaustiveness=inp.exhaustiveness, **_target_kwargs(inp))
 
 
@@ -247,6 +263,27 @@ def leadopt_delivery(inp: LeadOptIn) -> dict:
     return optimize_delivery(inp.active, threshold=inp.threshold, max_records=inp.max_records, top=inp.top)
 
 
+def _docking_available() -> bool:
+    import importlib.util
+
+    return all(importlib.util.find_spec(m) is not None for m in ("vina", "openbabel"))
+
+
 @app.get("/health")
 def health() -> dict:
-    return {"ok": True, "rdkit": _RDKIT, "version": app.version}
+    """Liveness + which tier this deployment is running.
+
+    `docking=false` is the normal lite image (Dockerfile) that powers the live site's
+    ADMET_SERVICE_URL path; `docking=true` is the full image (Dockerfile.full)."""
+    return {
+        "ok": True,
+        "rdkit": _RDKIT,
+        "docking": _docking_available(),
+        "tier": "full" if _docking_available() else "lite",
+        "version": app.version,
+    }
+
+
+@app.get("/")
+def root() -> dict:
+    return {"service": app.title, "version": app.version, "health": "/health", "docs": "/docs"}

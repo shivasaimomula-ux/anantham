@@ -1,0 +1,31 @@
+# ── Anantam ML service — full image (adds the docking stack) ──────────────────
+# Everything in the lite image PLUS the structure-based virtual-screening endpoints
+# (/screen/*): AutoDock Vina + OpenBabel + Boost. Only needed to run docking
+# server-side (e.g. to regenerate evidence or offer on-demand screens). The live
+# site does not need this — its docking evidence is pre-computed and committed.
+#
+# Vina builds from source, so this image is larger and slower to build (several
+# minutes) and wants more RAM at build time than a free tier usually gives.
+FROM python:3.12-slim
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_NO_CACHE_DIR=1
+
+# Vina's Python bindings compile against Boost + SWIG with a C++ compiler.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libboost-all-dev swig g++ \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+COPY requirements.txt requirements-dock.txt ./
+RUN pip install --no-cache-dir -r requirements-dock.txt
+
+COPY main.py .
+COPY pipeline ./pipeline
+
+ENV PORT=8000
+EXPOSE 8000
+
+CMD uvicorn main:app --host 0.0.0.0 --port ${PORT}
