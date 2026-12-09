@@ -13,9 +13,9 @@ build order). Critical path:
 
 | # | Workflow | State | Notes |
 |---|----------|-------|-------|
-| **1** | **Compound Library + ADMET filtering** | **built** | this package — runs here, real RDKit chemistry |
-| 2 | NEK2 prototype (swap generation → NP library) | pending | needs docking (AutoDock Vina) |
-| 3 | Small-molecule virtual screening | pending | docking engine; GPU-friendly |
+| **1** | **Compound Library + ADMET filtering** | **built** | `pipeline/` — real RDKit chemistry |
+| **2** | **NEK2 structure-based virtual screen** | **built** | `pipeline/dock/` — real AutoDock Vina docking |
+| 3 | Small-molecule virtual screening | pending | generalise #2 to any target |
 | 4 | Safety-first screening | pending | predicted-tox gate ahead of docking |
 | 5 | Screen & rescore | pending | Vina + GNINA/DiffDock consensus |
 | 6 | Hit-finding end-to-end | pending | fpocket → Vina → ADMET |
@@ -86,3 +86,48 @@ uvicorn main:app --port 8000
 
 `examples/turmeric-library.json` is a committed worked example (the "published worked case"
 the protocol asks for).
+
+## Workflow #2 — NEK2 structure-based virtual screen
+
+Takes the #1 candidate library and docks it into a protein target's pocket with
+**AutoDock Vina** (`pipeline/dock/`). This is the "swap REINVENT4 generation →
+natural-product Candidate Library" node of the protocol, run end to end.
+
+1. **target** (`dock/targets.py`) — NEK2, UniProt P51955, PDB **2W5A** (ADP-bound).
+2. **prepare** (`dock/prepare.py`) — receptor chain A → protonated rigid PDBQT (OpenBabel);
+   ligands → deterministic RDKit ETKDGv3 (seed 42) + MMFF → PDBQT; docking **box from the
+   crystallographic ADP** (the real ATP site).
+3. **dock** (`dock/vina_dock.py`) — AutoDock Vina, fixed seed, affinities in kcal/mol.
+4. **screen** (`dock/screen.py`) — ranks the library + re-docks native ADP as a positive control.
+
+### Worked result (committed: `examples/nek2/nek2-docking.json`)
+
+| rank | compound | predicted affinity | #1 branch |
+|------|----------|--------------------|-----------|
+| control | ADP (native, re-docked) | −8.23 kcal/mol | — |
+| 1 | demethoxycurcumin | **−8.90** | pass |
+| 2 | bisdemethoxycurcumin | −8.65 | pass |
+| 3 | curcumin | −8.51 | pass |
+| 4 | ar-turmerone | −7.31 | pass |
+| 5 | turmerone | −7.11 | pass |
+
+The native ligand re-docks strongly (−8.23), validating the box/receptor; all three
+curcuminoids out-score it — predicted competitive ATP-pocket binders of NEK2.
+
+> **Honesty:** scores are **predicted** docking affinities (`docking:AutoDock-Vina`),
+> **not** measured Kd/IC50. Binding free energy (MM-GB/PBSA) is a further step — not
+> computed here and not faked. Results are reproducible (fixed seeds).
+
+## System dependencies (for #2)
+
+`vina` builds from source and needs Boost + SWIG + a C++ compiler. OpenBabel ships as a
+wheel. On Debian/Ubuntu:
+
+```bash
+apt-get install -y libboost-all-dev swig g++
+pip install -r requirements.txt
+```
+
+Docking is CPU-bound and slow per ligand; in production run `/screen/dock` as a queued
+job, not a synchronous request. GNINA/DiffDock rescoring (#5) and MD (#8) need GPU and
+will be a separate compute service — never placeholder scores.

@@ -6,6 +6,8 @@ pydantic==2.10.4
 # Cheminformatics / ML
 rdkit==2024.9.4
 dimorphite-dl==2.1.0       # physiological protonation for workflow #1
+openbabel-wheel==3.1.1.23  # receptor/ligand PDBQT prep for workflow #2
+vina==1.2.7                # AutoDock Vina docking — BUILD DEPS: libboost-all-dev swig g++
 numpy==2.2.1
 scikit-learn==1.6.0
 lightgbm==4.5.0

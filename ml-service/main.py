@@ -131,6 +131,22 @@ def library_build(inp: LibraryIn) -> dict:
     return build_library(inp.actives)
 
 
+# ── workflow #2: structure-based virtual screen (NEK2 prototype) ────────────────
+class ScreenIn(BaseModel):
+    target: str = "nek2"
+    actives: list[dict]  # [{name, smiles?}, ...]
+    exhaustiveness: int = 8
+
+
+@app.post("/screen/dock")
+def screen_dock(inp: ScreenIn) -> dict:
+    """Dock the workflow-#1 candidate library into a target pocket with AutoDock Vina.
+    Long-running (seconds–minutes per ligand); run async/queued in production."""
+    from pipeline.dock.screen import run_screen
+
+    return run_screen(inp.target, inp.actives, exhaustiveness=inp.exhaustiveness)
+
+
 @app.get("/health")
 def health() -> dict:
     return {"ok": True, "rdkit": _RDKIT, "version": app.version}

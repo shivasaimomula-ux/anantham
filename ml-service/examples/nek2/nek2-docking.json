@@ -1,0 +1,162 @@
+{
+  "workflow": "2 \u00b7 NEK2 structure-based virtual screen (prototype)",
+  "generated_at": "2026-12-09T07:01:04.229280+00:00",
+  "target": {
+    "name": "NEK2 (NIMA-related kinase 2)",
+    "uniprot": "P51955",
+    "pdb_id": "2W5A",
+    "chain": "A",
+    "pocket": "box on crystallographic ADP",
+    "note": "Human NEK2 kinase, ADP-bound (ATP pocket). Box = crystallographic ADP."
+  },
+  "box": {
+    "center": [
+      -26.09,
+      11.03,
+      16.49
+    ],
+    "size": [
+      18.0,
+      18.0,
+      18.0
+    ],
+    "ref_atoms": 27
+  },
+  "engine": {
+    "docking": "AutoDock-Vina (vina 1.2.7)",
+    "exhaustiveness": 8,
+    "seed": 42,
+    "ligand_3d": "RDKit ETKDGv3 seed 42 + MMFF",
+    "receptor": "OpenBabel, protonated pH 7.4, rigid"
+  },
+  "honesty": {
+    "scores": "predicted docking affinity (kcal/mol) \u2014 NOT measured Kd/IC50",
+    "free_energy": "MM-GB/PBSA rescoring is a further step; not computed here, not faked",
+    "control": "native ligand ADP re-docked as a positive control"
+  },
+  "positive_control": {
+    "name": "ADP (native, control)",
+    "docked": true,
+    "best_affinity_kcal_mol": -8.23,
+    "modes_kcal_mol": [
+      -8.23,
+      -8.18,
+      -7.94,
+      -7.91,
+      -7.74,
+      -7.69,
+      -7.68,
+      -7.46,
+      -7.4
+    ],
+    "method": "docking:AutoDock-Vina (vina 1.2.7)",
+    "label": "predicted binding affinity \u2014 NOT a measured Kd/IC50"
+  },
+  "ranked": [
+    {
+      "name": "curcumin",
+      "docked": true,
+      "best_affinity_kcal_mol": -8.51,
+      "modes_kcal_mol": [
+        -8.51,
+        -8.45,
+        -8.44,
+        -8.4,
+        -7.97,
+        -7.85,
+        -7.44,
+        -7.35,
+        -7.12
+      ],
+      "method": "docking:AutoDock-Vina (vina 1.2.7)",
+      "label": "predicted binding affinity \u2014 NOT a measured Kd/IC50",
+      "phase1_decision": "pass",
+      "qed": 0.548,
+      "rank": 3
+    },
+    {
+      "name": "demethoxycurcumin",
+      "docked": true,
+      "best_affinity_kcal_mol": -8.9,
+      "modes_kcal_mol": [
+        -8.9,
+        -8.52,
+        -8.47,
+        -8.36,
+        -8.34,
+        -8.12,
+        -7.82,
+        -7.63,
+        -7.61
+      ],
+      "method": "docking:AutoDock-Vina (vina 1.2.7)",
+      "label": "predicted binding affinity \u2014 NOT a measured Kd/IC50",
+      "phase1_decision": "pass",
+      "qed": 0.597,
+      "rank": 1
+    },
+    {
+      "name": "bisdemethoxycurcumin",
+      "docked": true,
+      "best_affinity_kcal_mol": -8.65,
+      "modes_kcal_mol": [
+        -8.65,
+        -8.58,
+        -8.55,
+        -8.13,
+        -8.03,
+        -7.98,
+        -7.86,
+        -7.47,
+        -7.44
+      ],
+      "method": "docking:AutoDock-Vina (vina 1.2.7)",
+      "label": "predicted binding affinity \u2014 NOT a measured Kd/IC50",
+      "phase1_decision": "pass",
+      "qed": 0.634,
+      "rank": 2
+    },
+    {
+      "name": "ar-turmerone",
+      "docked": true,
+      "best_affinity_kcal_mol": -7.31,
+      "modes_kcal_mol": [
+        -7.31,
+        -7.29,
+        -7.08,
+        -6.62,
+        -6.61,
+        -6.48,
+        -6.38,
+        -6.26,
+        -6.07
+      ],
+      "method": "docking:AutoDock-Vina (vina 1.2.7)",
+      "label": "predicted binding affinity \u2014 NOT a measured Kd/IC50",
+      "phase1_decision": "pass",
+      "qed": 0.695,
+      "rank": 4
+    },
+    {
+      "name": "turmerone",
+      "docked": true,
+      "best_affinity_kcal_mol": -7.11,
+      "modes_kcal_mol": [
+        -7.11,
+        -7.01,
+        -6.83,
+        -6.55,
+        -6.46,
+        -6.39,
+        -6.1,
+        -6.08,
+        -5.8
+      ],
+      "method": "docking:AutoDock-Vina (vina 1.2.7)",
+      "label": "predicted binding affinity \u2014 NOT a measured Kd/IC50",
+      "phase1_decision": "pass",
+      "qed": 0.51,
+      "rank": 5
+    }
+  ]
+}
