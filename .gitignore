@@ -27,3 +27,4 @@ vite.config.ts.timestamp-*
 ml-service/__pycache__/
 ml-service/.venv/
 *.pyc
+ml-service/pipeline/__pycache__/

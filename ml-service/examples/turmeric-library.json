@@ -1,0 +1,313 @@
+{
+  "workflow": "1 \u00b7 Compound Library Construction + ADMET Filtering",
+  "generated_at": "2026-12-09T06:34:00.333744+00:00",
+  "input_count": 5,
+  "resolved_count": 5,
+  "branch_counts": {
+    "pass": 5,
+    "needs_excipient": 0,
+    "excluded": 0,
+    "unresolved": 0
+  },
+  "honesty": {
+    "physchem": "computed:rdkit (exact)",
+    "solubility": "estimate:ESOL (published equation, not a trained model)",
+    "absorption": "estimate:TPSA-%ABS (published equation)",
+    "trained_models": "not wired yet \u2014 label stays 'estimate' until a model ships"
+  },
+  "to_formulation": [
+    "curcumin",
+    "demethoxycurcumin",
+    "bisdemethoxycurcumin",
+    "ar-turmerone",
+    "turmerone"
+  ],
+  "needs_excipient": [],
+  "excluded_flagged": [],
+  "liability_flagged": [
+    {
+      "name": "curcumin",
+      "liabilities": [
+        "Michael_acceptor_1",
+        "beta-keto/anhydride"
+      ]
+    },
+    {
+      "name": "demethoxycurcumin",
+      "liabilities": [
+        "Michael_acceptor_1",
+        "beta-keto/anhydride"
+      ]
+    },
+    {
+      "name": "bisdemethoxycurcumin",
+      "liabilities": [
+        "Michael_acceptor_1",
+        "beta-keto/anhydride"
+      ]
+    },
+    {
+      "name": "ar-turmerone",
+      "liabilities": [
+        "Michael_acceptor_1"
+      ]
+    },
+    {
+      "name": "turmerone",
+      "liabilities": [
+        "Michael_acceptor_1",
+        "isolated_alkene"
+      ]
+    }
+  ],
+  "compounds": [
+    {
+      "name": "curcumin",
+      "provenance": "pubchem",
+      "cid": 969516,
+      "status": "ok",
+      "parent_smiles": "COc1cc(/C=C/C(=O)CC(=O)/C=C/c2ccc(O)c(OC)c2)ccc1O",
+      "protonated_smiles": "COc1cc(/C=C/C(=O)CC(=O)/C=C/c2ccc([O-])c(OC)c2)ccc1[O-]",
+      "protonation": "dimorphite-dl @ pH 7.4",
+      "inchikey": "VFLDPWHFBUODDF-FCXRPNKRSA-N",
+      "descriptors": {
+        "mw": 368.39,
+        "logp": 3.37,
+        "hbd": 2,
+        "hba": 6,
+        "tpsa": 93.1,
+        "rotatable_bonds": 8,
+        "aromatic_rings": 2,
+        "fraction_csp3": 0.143,
+        "heavy_atoms": 27,
+        "rings": 2,
+        "qed": 0.548,
+        "molar_refractivity": 102.02,
+        "lipinski_violations": 0,
+        "passes_lipinski": true,
+        "passes_veber": true,
+        "passes_egan": true,
+        "alerts": [
+          "Michael_acceptor_1",
+          "beta-keto/anhydride"
+        ],
+        "method": "computed:rdkit"
+      },
+      "admet": {
+        "esol_logS": -3.72,
+        "esol_method": "estimate:ESOL",
+        "pct_absorption": 76.9,
+        "absorption_method": "estimate:TPSA-%ABS",
+        "solubility_class": "moderate",
+        "decision": "pass",
+        "reasons": [
+          "druglike physchem + predicted good absorption",
+          "structural caveat (read binding evidence with care): Michael_acceptor_1; beta-keto/anhydride"
+        ],
+        "liabilities": [
+          "Michael_acceptor_1",
+          "beta-keto/anhydride"
+        ]
+      },
+      "decision": "pass"
+    },
+    {
+      "name": "demethoxycurcumin",
+      "provenance": "pubchem",
+      "cid": 5469424,
+      "status": "ok",
+      "parent_smiles": "COc1cc(/C=C/C(=O)CC(=O)/C=C/c2ccc(O)cc2)ccc1O",
+      "protonated_smiles": "COc1cc(/C=C/C(=O)CC(=O)/C=C/c2ccc([O-])cc2)ccc1[O-]",
+      "protonation": "dimorphite-dl @ pH 7.4",
+      "inchikey": "HJTVQHVGMGKONQ-LUZURFALSA-N",
+      "descriptors": {
+        "mw": 338.36,
+        "logp": 3.36,
+        "hbd": 2,
+        "hba": 5,
+        "tpsa": 83.8,
+        "rotatable_bonds": 7,
+        "aromatic_rings": 2,
+        "fraction_csp3": 0.1,
+        "heavy_atoms": 25,
+        "rings": 2,
+        "qed": 0.597,
+        "molar_refractivity": 95.46,
+        "lipinski_violations": 0,
+        "passes_lipinski": true,
+        "passes_veber": true,
+        "passes_egan": true,
+        "alerts": [
+          "Michael_acceptor_1",
+          "beta-keto/anhydride"
+        ],
+        "method": "computed:rdkit"
+      },
+      "admet": {
+        "esol_logS": -3.59,
+        "esol_method": "estimate:ESOL",
+        "pct_absorption": 80.1,
+        "absorption_method": "estimate:TPSA-%ABS",
+        "solubility_class": "moderate",
+        "decision": "pass",
+        "reasons": [
+          "druglike physchem + predicted good absorption",
+          "structural caveat (read binding evidence with care): Michael_acceptor_1; beta-keto/anhydride"
+        ],
+        "liabilities": [
+          "Michael_acceptor_1",
+          "beta-keto/anhydride"
+        ]
+      },
+      "decision": "pass"
+    },
+    {
+      "name": "bisdemethoxycurcumin",
+      "provenance": "pubchem",
+      "cid": 5315472,
+      "status": "ok",
+      "parent_smiles": "O=C(/C=C/c1ccc(O)cc1)CC(=O)/C=C/c1ccc(O)cc1",
+      "protonated_smiles": "O=C(/C=C/c1ccc([O-])cc1)CC(=O)/C=C/c1ccc([O-])cc1",
+      "protonation": "dimorphite-dl @ pH 7.4",
+      "inchikey": "PREBVFJICNPEKM-YDWXAUTNSA-N",
+      "descriptors": {
+        "mw": 308.33,
+        "logp": 3.35,
+        "hbd": 2,
+        "hba": 4,
+        "tpsa": 74.6,
+        "rotatable_bonds": 6,
+        "aromatic_rings": 2,
+        "fraction_csp3": 0.053,
+        "heavy_atoms": 23,
+        "rings": 2,
+        "qed": 0.634,
+        "molar_refractivity": 88.91,
+        "lipinski_violations": 0,
+        "passes_lipinski": true,
+        "passes_veber": true,
+        "passes_egan": true,
+        "alerts": [
+          "Michael_acceptor_1",
+          "beta-keto/anhydride"
+        ],
+        "method": "computed:rdkit"
+      },
+      "admet": {
+        "esol_logS": -3.47,
+        "esol_method": "estimate:ESOL",
+        "pct_absorption": 83.3,
+        "absorption_method": "estimate:TPSA-%ABS",
+        "solubility_class": "moderate",
+        "decision": "pass",
+        "reasons": [
+          "druglike physchem + predicted good absorption",
+          "structural caveat (read binding evidence with care): Michael_acceptor_1; beta-keto/anhydride"
+        ],
+        "liabilities": [
+          "Michael_acceptor_1",
+          "beta-keto/anhydride"
+        ]
+      },
+      "decision": "pass"
+    },
+    {
+      "name": "ar-turmerone",
+      "provenance": "pubchem",
+      "cid": 160512,
+      "status": "ok",
+      "parent_smiles": "CC(C)=CC(=O)C[C@H](C)c1ccc(C)cc1",
+      "protonated_smiles": "CC(C)=CC(=O)C[C@H](C)c1ccc(C)cc1",
+      "protonation": "dimorphite-dl @ pH 7.4",
+      "inchikey": "NAAJVHHFAXWBOK-ZDUSSCGKSA-N",
+      "descriptors": {
+        "mw": 216.32,
+        "logp": 4.02,
+        "hbd": 0,
+        "hba": 1,
+        "tpsa": 17.1,
+        "rotatable_bonds": 4,
+        "aromatic_rings": 1,
+        "fraction_csp3": 0.4,
+        "heavy_atoms": 16,
+        "rings": 1,
+        "qed": 0.695,
+        "molar_refractivity": 68.65,
+        "lipinski_violations": 0,
+        "passes_lipinski": true,
+        "passes_veber": true,
+        "passes_egan": true,
+        "alerts": [
+          "Michael_acceptor_1"
+        ],
+        "method": "computed:rdkit"
+      },
+      "admet": {
+        "esol_logS": -3.45,
+        "esol_method": "estimate:ESOL",
+        "pct_absorption": 100.0,
+        "absorption_method": "estimate:TPSA-%ABS",
+        "solubility_class": "moderate",
+        "decision": "pass",
+        "reasons": [
+          "druglike physchem + predicted good absorption",
+          "structural caveat (read binding evidence with care): Michael_acceptor_1"
+        ],
+        "liabilities": [
+          "Michael_acceptor_1"
+        ]
+      },
+      "decision": "pass"
+    },
+    {
+      "name": "turmerone",
+      "provenance": "pubchem",
+      "cid": 14367555,
+      "status": "ok",
+      "parent_smiles": "CC(C)=CC(=O)C[C@H](C)C1=CCC(C)=CC1",
+      "protonated_smiles": "CC(C)=CC(=O)C[C@H](C)C1=CCC(C)=CC1",
+      "protonation": "dimorphite-dl @ pH 7.4",
+      "inchikey": "FZPYMZUVXJUAQA-ZDUSSCGKSA-N",
+      "descriptors": {
+        "mw": 218.34,
+        "logp": 4.21,
+        "hbd": 0,
+        "hba": 1,
+        "tpsa": 17.1,
+        "rotatable_bonds": 4,
+        "aromatic_rings": 0,
+        "fraction_csp3": 0.533,
+        "heavy_atoms": 16,
+        "rings": 1,
+        "qed": 0.51,
+        "molar_refractivity": 69.29,
+        "lipinski_violations": 0,
+        "passes_lipinski": true,
+        "passes_veber": true,
+        "passes_egan": true,
+        "alerts": [
+          "Michael_acceptor_1",
+          "isolated_alkene"
+        ],
+        "method": "computed:rdkit"
+      },
+      "admet": {
+        "esol_logS": -3.58,
+        "esol_method": "estimate:ESOL",
+        "pct_absorption": 100.0,
+        "absorption_method": "estimate:TPSA-%ABS",
+        "solubility_class": "moderate",
+        "decision": "pass",
+        "reasons": [
+          "druglike physchem + predicted good absorption",
+          "structural caveat (read binding evidence with care): Michael_acceptor_1; isolated_alkene"
+        ],
+        "liabilities": [
+          "Michael_acceptor_1",
+          "isolated_alkene"
+        ]
+      },
+      "decision": "pass"
+    }
+  ]
+}

@@ -117,6 +117,20 @@ def evidence_rerank(inp: EvidenceIn) -> dict:
     }
 
 
+# ── workflow #1: compound library construction + ADMET filtering ───────────────
+class LibraryIn(BaseModel):
+    actives: list[dict]  # [{name, smiles?}, ...] — smiles optional (resolved live if absent)
+
+
+@app.post("/library/build")
+def library_build(inp: LibraryIn) -> dict:
+    """Resolve → standardise/protonate → exact physchem → ADMET label → branch.
+    The root workflow (#1); its output feeds every downstream screen and phase two."""
+    from pipeline.library import build_library
+
+    return build_library(inp.actives)
+
+
 @app.get("/health")
 def health() -> dict:
     return {"ok": True, "rdkit": _RDKIT, "version": app.version}
