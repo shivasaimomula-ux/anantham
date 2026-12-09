@@ -27,10 +27,24 @@ export async function predictSolubility(smiles: string | null, xlogp: number | n
 		try {
 			const r = await postJSON<ServiceResp>(`${svc.replace(/\/$/, '')}/predict/solubility`, { smiles }, { timeoutMs: 8000, retries: 1 });
 			if (r && Number.isFinite(r.value)) {
-				return { property: 'logS', value: round(r.value), uncertainty: r.uncertainty ?? null, method: 'model', modelVersion: r.model_version ?? 'unknown', inDomain: r.in_domain ?? true };
+				const version = r.model_version ?? 'unknown';
+				// The service labels its own method in the version string. Only a trained
+				// model (`model:…`) may be surfaced as method:'model' with an interval; an
+				// `estimate:`/`heuristic` version stays method:'heuristic' no matter that it
+				// came over the wire — the service being connected does not upgrade an
+				// estimate into a learned prediction.
+				const isModel = /^model:/i.test(version);
+				return {
+					property: 'logS',
+					value: round(r.value),
+					uncertainty: isModel ? (r.uncertainty ?? null) : null,
+					method: isModel ? 'model' : 'heuristic',
+					modelVersion: version,
+					inDomain: r.in_domain ?? true
+				};
 			}
 		} catch {
-			/* fall through to heuristic */
+			/* fall through to the local heuristic */
 		}
 	}
 	if (xlogp == null || mw == null) return null;

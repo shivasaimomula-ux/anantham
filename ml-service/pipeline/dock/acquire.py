@@ -33,6 +33,10 @@ _NON_LIGAND = {
     "NH4", "CAC", "MLI", "TLA", "CIT", "BCT",
     # heme / porphyrin cofactors
     "HEM", "HEC", "HEA", "HEB", "COH", "HAS", "DHE", "SRM", "VER",
+    # flavin / nicotinamide / other redox cofactors (outsize the real inhibitor and
+    # sit in the catalytic—not the druggable—site; pass --ligand explicitly to dock
+    # one of these on purpose, e.g. ADP in a kinase, which is deliberately NOT listed)
+    "FAD", "FDA", "FMN", "FMA", "NAP", "NDP", "NAD", "NAI", "NAH", "NAX", "SAM", "SAH", "PLP", "TPP", "BTN",
     # common glycans
     "NAG", "MAN", "BMA", "FUC", "GAL", "GLC", "NDG", "A2G", "SIA", "XYS",
 }

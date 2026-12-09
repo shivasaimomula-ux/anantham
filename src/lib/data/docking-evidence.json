@@ -1,0 +1,387 @@
+{
+  "schema": "anantam.docking-evidence/1",
+  "exportedAt": "2026-12-09T07:59:38.522639+00:00",
+  "provenance": {
+    "kind": "pre-computed",
+    "live": false,
+    "measured": false,
+    "note": "Structure-based docking is a minutes-per-ligand computation, not a live per-request call. These are real AutoDock Vina runs committed as reproducible worked examples (fixed seed) and exported here as reference evidence \u2014 predicted affinities, never measured binding constants."
+  },
+  "targets": {
+    "P15121": {
+      "accession": "P15121",
+      "name": "Aldose reductase (AKR1B1, human)",
+      "pdbId": "1US0",
+      "chain": "A",
+      "engine": "AutoDock-Vina (vina 1.2.7)",
+      "exhaustiveness": 8,
+      "seed": 42,
+      "pocketSource": "co-crystal-ligand",
+      "control": {
+        "name": "LDT (native, control)",
+        "affinity": -9.66
+      },
+      "controlOutranked": true,
+      "best": {
+        "name": "bisdemethoxycurcumin",
+        "affinity": -11.23,
+        "modes": [
+          -11.23,
+          -11.12,
+          -10.39
+        ]
+      },
+      "ligands": [
+        {
+          "name": "curcumin",
+          "affinity": -10.3,
+          "modes": [
+            -10.3,
+            -9.96,
+            -9.73
+          ]
+        },
+        {
+          "name": "demethoxycurcumin",
+          "affinity": -11.07,
+          "modes": [
+            -11.07,
+            -10.55,
+            -10.2
+          ]
+        },
+        {
+          "name": "bisdemethoxycurcumin",
+          "affinity": -11.23,
+          "modes": [
+            -11.23,
+            -11.12,
+            -10.39
+          ]
+        },
+        {
+          "name": "ar-turmerone",
+          "affinity": -9.94,
+          "modes": [
+            -9.94,
+            -9.67,
+            -9.62
+          ]
+        },
+        {
+          "name": "turmerone",
+          "affinity": -9.92,
+          "modes": [
+            -9.92,
+            -9.71,
+            -9.36
+          ]
+        }
+      ],
+      "caveat": null,
+      "generatedAt": "2026-12-09T07:59:02.293444+00:00",
+      "label": "predicted docking affinity (kcal/mol) \u2014 NOT a measured Kd/IC50",
+      "source": "examples/akr1b1/akr1b1-docking.json"
+    },
+    "P00918": {
+      "accession": "P00918",
+      "name": "Carbonic anhydrase 2 (CA2, human)",
+      "pdbId": "3HS4",
+      "chain": "A",
+      "engine": "AutoDock-Vina (vina 1.2.7)",
+      "exhaustiveness": 8,
+      "seed": 42,
+      "pocketSource": "co-crystal-ligand",
+      "control": {
+        "name": "AZM (native, control)",
+        "affinity": -6.57
+      },
+      "controlOutranked": true,
+      "best": {
+        "name": "demethoxycurcumin",
+        "affinity": -8.53,
+        "modes": [
+          -8.53,
+          -7.41,
+          -7.33
+        ]
+      },
+      "ligands": [
+        {
+          "name": "curcumin",
+          "affinity": -7.8,
+          "modes": [
+            -7.8,
+            -7.68,
+            -7.67
+          ]
+        },
+        {
+          "name": "demethoxycurcumin",
+          "affinity": -8.53,
+          "modes": [
+            -8.53,
+            -7.41,
+            -7.33
+          ]
+        },
+        {
+          "name": "bisdemethoxycurcumin",
+          "affinity": -8.03,
+          "modes": [
+            -8.03,
+            -8.02,
+            -7.45
+          ]
+        },
+        {
+          "name": "ar-turmerone",
+          "affinity": -6.89,
+          "modes": [
+            -6.89,
+            -6.45,
+            -6.19
+          ]
+        },
+        {
+          "name": "turmerone",
+          "affinity": -6.88,
+          "modes": [
+            -6.88,
+            -6.48,
+            -6.45
+          ]
+        }
+      ],
+      "caveat": "Zinc metalloenzyme \u2014 AutoDock Vina does not model catalytic-Zn\u00b2\u207a coordination, so it underscores the sulfonamide control (acetazolamide) and the ranking here is indicative only, not a reliable ordering.",
+      "generatedAt": "2026-12-09T07:56:39.464860+00:00",
+      "label": "predicted docking affinity (kcal/mol) \u2014 NOT a measured Kd/IC50",
+      "source": "examples/ca2/ca2-docking.json"
+    },
+    "P35354": {
+      "accession": "P35354",
+      "name": "COX-2 (PTGS2, human)",
+      "pdbId": "5KIR",
+      "chain": "A",
+      "engine": "AutoDock-Vina (vina 1.2.7)",
+      "exhaustiveness": 8,
+      "seed": 42,
+      "pocketSource": "co-crystal-ligand",
+      "control": {
+        "name": "RCX (native, control)",
+        "affinity": -10.08
+      },
+      "controlOutranked": false,
+      "best": {
+        "name": "bisdemethoxycurcumin",
+        "affinity": -8.88,
+        "modes": [
+          -8.88,
+          -8.78,
+          -8.62
+        ]
+      },
+      "ligands": [
+        {
+          "name": "curcumin",
+          "affinity": -8.6,
+          "modes": [
+            -8.6,
+            -8.34,
+            -8.25
+          ]
+        },
+        {
+          "name": "demethoxycurcumin",
+          "affinity": -8.54,
+          "modes": [
+            -8.54,
+            -8.49,
+            -8.25
+          ]
+        },
+        {
+          "name": "bisdemethoxycurcumin",
+          "affinity": -8.88,
+          "modes": [
+            -8.88,
+            -8.78,
+            -8.62
+          ]
+        },
+        {
+          "name": "ar-turmerone",
+          "affinity": -8.01,
+          "modes": [
+            -8.01,
+            -7.96,
+            -7.82
+          ]
+        },
+        {
+          "name": "turmerone",
+          "affinity": -7.97,
+          "modes": [
+            -7.97,
+            -7.92,
+            -7.92
+          ]
+        }
+      ],
+      "caveat": null,
+      "generatedAt": "2026-12-09T07:13:37.854423+00:00",
+      "label": "predicted docking affinity (kcal/mol) \u2014 NOT a measured Kd/IC50",
+      "source": "examples/cox2/cox2-docking.json"
+    },
+    "P27338": {
+      "accession": "P27338",
+      "name": "Monoamine oxidase B (MAOB, human)",
+      "pdbId": "2V5Z",
+      "chain": "A",
+      "engine": "AutoDock-Vina (vina 1.2.7)",
+      "exhaustiveness": 8,
+      "seed": 42,
+      "pocketSource": "co-crystal-ligand",
+      "control": {
+        "name": "SAG (native, control)",
+        "affinity": -9.51
+      },
+      "controlOutranked": true,
+      "best": {
+        "name": "bisdemethoxycurcumin",
+        "affinity": -10.64,
+        "modes": [
+          -10.64,
+          -10.46,
+          -10.45
+        ]
+      },
+      "ligands": [
+        {
+          "name": "curcumin",
+          "affinity": -10.28,
+          "modes": [
+            -10.28,
+            -10.25,
+            -10.24
+          ]
+        },
+        {
+          "name": "demethoxycurcumin",
+          "affinity": -10.61,
+          "modes": [
+            -10.61,
+            -10.58,
+            -10.54
+          ]
+        },
+        {
+          "name": "bisdemethoxycurcumin",
+          "affinity": -10.64,
+          "modes": [
+            -10.64,
+            -10.46,
+            -10.45
+          ]
+        },
+        {
+          "name": "ar-turmerone",
+          "affinity": -8.41,
+          "modes": [
+            -8.41,
+            -8.17,
+            -8.04
+          ]
+        },
+        {
+          "name": "turmerone",
+          "affinity": -8.42,
+          "modes": [
+            -8.42,
+            -8.15,
+            -8.08
+          ]
+        }
+      ],
+      "caveat": null,
+      "generatedAt": "2026-12-09T07:58:09.099407+00:00",
+      "label": "predicted docking affinity (kcal/mol) \u2014 NOT a measured Kd/IC50",
+      "source": "examples/maob/maob-docking.json"
+    },
+    "P51955": {
+      "accession": "P51955",
+      "name": "NEK2 (NIMA-related kinase 2)",
+      "pdbId": "2W5A",
+      "chain": "A",
+      "engine": "AutoDock-Vina (vina 1.2.7)",
+      "exhaustiveness": 8,
+      "seed": 42,
+      "pocketSource": "co-crystal-ligand",
+      "control": {
+        "name": "ADP (native, control)",
+        "affinity": -8.23
+      },
+      "controlOutranked": true,
+      "best": {
+        "name": "demethoxycurcumin",
+        "affinity": -8.9,
+        "modes": [
+          -8.9,
+          -8.52,
+          -8.47
+        ]
+      },
+      "ligands": [
+        {
+          "name": "curcumin",
+          "affinity": -8.51,
+          "modes": [
+            -8.51,
+            -8.45,
+            -8.44
+          ]
+        },
+        {
+          "name": "demethoxycurcumin",
+          "affinity": -8.9,
+          "modes": [
+            -8.9,
+            -8.52,
+            -8.47
+          ]
+        },
+        {
+          "name": "bisdemethoxycurcumin",
+          "affinity": -8.65,
+          "modes": [
+            -8.65,
+            -8.58,
+            -8.55
+          ]
+        },
+        {
+          "name": "ar-turmerone",
+          "affinity": -7.31,
+          "modes": [
+            -7.31,
+            -7.29,
+            -7.08
+          ]
+        },
+        {
+          "name": "turmerone",
+          "affinity": -7.11,
+          "modes": [
+            -7.11,
+            -7.01,
+            -6.83
+          ]
+        }
+      ],
+      "caveat": null,
+      "generatedAt": "2026-12-09T07:01:04.229280+00:00",
+      "label": "predicted docking affinity (kcal/mol) \u2014 NOT a measured Kd/IC50",
+      "source": "examples/nek2/nek2-docking.json"
+    }
+  }
+}

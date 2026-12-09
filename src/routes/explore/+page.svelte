@@ -378,6 +378,15 @@
 								<div class="ltmain">
 									<div class="ltname display">{t.prefName}</div>
 									<div class="ltsub mono">{t.gene ?? t.accession}{#if t.diseases[0]} · {t.diseases[0].name}{/if}</div>
+									{#if t.docking?.best}
+										<div
+											class="dockchip mono"
+											title="Pre-computed AutoDock Vina docking of the plant actives into this target's pocket — predicted affinity, not a measured Kd. Native control {t.docking.control?.name}: {t.docking.control?.affinity} kcal/mol.{t.docking.caveat ? ' ⚠ ' + t.docking.caveat : ''}"
+										>
+											⬡ Vina {t.docking.best.affinity}<span class="docku"> kcal/mol</span>
+											<span class="docktag">{t.docking.caveat ? 'computed ⚠' : 'computed'}</span>
+										</div>
+									{/if}
 								</div>
 								<div class="ltscore tnum" style="color:{t.score >= 0.7 ? 'var(--good)' : t.score >= 0.4 ? 'var(--warn)' : 'var(--bone-dim)'}">
 									{t.score.toFixed(2)}
@@ -389,6 +398,13 @@
 						Score ≈ measured binding potency (1.00 = highest-confidence binding). Click any target for
 						its predicted 3D structure.
 					</p>
+					{#if targetsData.targets.some((t) => t.docking?.best)}
+						<p class="legnote docknote mono">
+							⬡ Computed binding = AutoDock Vina docking of the plant actives into the target pocket,
+							pre-computed and reproducible (fixed seed) — a <em>predicted</em> affinity, not a measured
+							constant and not resolved live.
+						</p>
+					{/if}
 				</div>
 			</div>
 		{:else if targetStatus === 'loading'}
@@ -861,6 +877,38 @@
 		color: var(--bone-faint);
 		margin-top: 0.8rem;
 		line-height: 1.5;
+	}
+	.docknote {
+		margin-top: 0.5rem;
+		padding-top: 0.5rem;
+		border-top: 1px solid var(--line);
+		color: var(--bone-dim);
+	}
+	.docknote em {
+		color: var(--teal);
+		font-style: normal;
+	}
+	.dockchip {
+		display: inline-flex;
+		align-items: baseline;
+		gap: 0.3rem;
+		margin-top: 0.3rem;
+		padding: 0.12rem 0.4rem;
+		font-size: 0.6rem;
+		color: var(--teal);
+		background: color-mix(in srgb, var(--teal) 12%, transparent);
+		border: 1px solid color-mix(in srgb, var(--teal) 35%, transparent);
+		border-radius: 999px;
+		white-space: nowrap;
+	}
+	.docku {
+		opacity: 0.7;
+	}
+	.docktag {
+		font-size: 0.5rem;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--bone-faint);
 	}
 
 	.synergy {

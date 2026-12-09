@@ -33,6 +33,30 @@ export type TargetOut = {
 	category: string | null;
 	score: number;
 	diseases: DiseaseLink[];
+	docking?: DockingEvidence | null; // pre-computed Vina evidence, when we hold it for this accession
+};
+
+// Computed (pre-computed, reproducible) structure-based docking evidence attached
+// to a protein target. PREDICTED affinity in kcal/mol — never a measured Kd/IC50,
+// and never a live per-request result.
+export type DockingLigand = { name: string | null; affinity: number; modes: number[] };
+export type DockingEvidence = {
+	accession: string;
+	name: string | null;
+	pdbId: string | null;
+	chain: string | null;
+	engine: string | null;
+	exhaustiveness: number | null;
+	seed: number | null;
+	pocketSource: string | null;
+	control: { name: string | null; affinity: number } | null;
+	controlOutranked: boolean; // best botanical scored stronger than the native control
+	best: DockingLigand | null;
+	ligands: DockingLigand[];
+	caveat: string | null; // known scoring limitation for this target (e.g. metalloenzyme)
+	generatedAt: string | null;
+	label: string;
+	source?: string;
 };
 
 export type Edge = { compound: string; target: string; score: number; evidence: string };

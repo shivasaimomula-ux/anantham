@@ -214,3 +214,34 @@ pip install -r requirements.txt
 Docking is CPU-bound and slow per ligand; in production run `/screen/dock` as a queued
 job, not a synchronous request. GNINA/DiffDock rescoring (#5) and MD (#8) need GPU and
 will be a separate compute service — never placeholder scores.
+
+## Wiring the docking evidence into the web app
+
+Docking is minutes-per-ligand — it is **not** a live per-request call, and the app has no
+database to queue results in. So the real, committed Vina worked-examples are exported into
+a small reference index the SvelteKit app reads directly:
+
+```bash
+python -m pipeline.export_evidence   # writes ../src/lib/data/docking-evidence.json
+```
+
+`export_evidence.py` distils every `examples/**/*-docking.json` into one record per target,
+keyed by **UniProt accession**, carrying the native-control affinity, the best botanical,
+per-ligand affinities, the engine/pocket provenance, a `controlOutranked` flag, and an
+honest per-target `caveat` (e.g. CA2 is a Zn metalloenzyme Vina mis-scores). The app's
+`/api/plant/[slug]/targets` endpoint overlays this onto any live target whose accession
+matches (`src/lib/data/docking.ts` → `dockingForAccession`), and the Explore **Target
+Network** shows a `⬡ Vina −X.X kcal/mol · computed` chip — always labelled **predicted,
+pre-computed, not measured, not live**. Re-run the exporter whenever a new target is docked.
+
+The current index covers targets that appear in the flagship plants' live graphs
+(MAOB P27338, AKR1B1 P15121, CA2 P00918) plus the NEK2/COX-2 prototypes.
+
+## ADMET prediction boundary (`ADMET_SERVICE_URL`)
+
+The app's `src/lib/server/predict.ts` calls `/predict/solubility` when `ADMET_SERVICE_URL`
+is set. The service labels its own method in `model_version`: a `model:…` version is a
+trained model (surfaced as `method:'model'` with an interval); an `estimate:…`/`heuristic`
+version stays `method:'heuristic'` — the service being connected never upgrades an estimate
+into a learned prediction. This service runs on a compute host (Render/Modal/HF Spaces),
+**not** Vercel, because of the Boost/Vina/RDKit stack.

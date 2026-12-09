@@ -1,0 +1,162 @@
+{
+  "workflow": "3 \u00b7 target-in \u2192 ranked-plant-actives-out virtual screen",
+  "generated_at": "2026-12-09T07:58:09.099407+00:00",
+  "target": {
+    "name": "Monoamine oxidase B (MAOB, human)",
+    "uniprot": null,
+    "pdb_id": "2V5Z",
+    "chain": "A",
+    "structure_source": "RCSB 2V5Z"
+  },
+  "pocket": {
+    "method": "co-crystal-ligand",
+    "detail": "box on SAG (22 atoms)",
+    "center": [
+      51.89,
+      156.45,
+      28.56
+    ],
+    "size": [
+      18.0,
+      18.93,
+      18.0
+    ]
+  },
+  "engine": {
+    "docking": "AutoDock-Vina (vina 1.2.7)",
+    "exhaustiveness": 8,
+    "seed": 42,
+    "ligand_3d": "RDKit ETKDGv3 seed 42 + MMFF",
+    "receptor": "OpenBabel, protonated pH 7.4, rigid"
+  },
+  "honesty": {
+    "scores": "predicted docking affinity (kcal/mol) \u2014 NOT measured Kd/IC50",
+    "free_energy": "MM-GB/PBSA rescoring not computed here, not faked",
+    "control": "native co-crystal ligand re-docked as a positive control, when present"
+  },
+  "positive_control": {
+    "name": "SAG (native, control)",
+    "docked": true,
+    "best_affinity_kcal_mol": -9.51,
+    "modes_kcal_mol": [
+      -9.51,
+      -9.45,
+      -9.43,
+      -9.35,
+      -9.14,
+      -8.77,
+      -8.14,
+      -8.07,
+      -7.93
+    ],
+    "method": "docking:AutoDock-Vina (vina 1.2.7)",
+    "label": "predicted binding affinity \u2014 NOT a measured Kd/IC50"
+  },
+  "ranked": [
+    {
+      "name": "curcumin",
+      "docked": true,
+      "best_affinity_kcal_mol": -10.28,
+      "modes_kcal_mol": [
+        -10.28,
+        -10.25,
+        -10.24,
+        -10.16,
+        -10.07,
+        -9.88,
+        -9.78,
+        -9.52,
+        -9.4
+      ],
+      "method": "docking:AutoDock-Vina (vina 1.2.7)",
+      "label": "predicted binding affinity \u2014 NOT a measured Kd/IC50",
+      "phase1_decision": "pass",
+      "qed": 0.548,
+      "rank": 3
+    },
+    {
+      "name": "demethoxycurcumin",
+      "docked": true,
+      "best_affinity_kcal_mol": -10.61,
+      "modes_kcal_mol": [
+        -10.61,
+        -10.58,
+        -10.54,
+        -10.44,
+        -10.25,
+        -10.19,
+        -9.81,
+        -9.08,
+        -8.96
+      ],
+      "method": "docking:AutoDock-Vina (vina 1.2.7)",
+      "label": "predicted binding affinity \u2014 NOT a measured Kd/IC50",
+      "phase1_decision": "pass",
+      "qed": 0.597,
+      "rank": 2
+    },
+    {
+      "name": "bisdemethoxycurcumin",
+      "docked": true,
+      "best_affinity_kcal_mol": -10.64,
+      "modes_kcal_mol": [
+        -10.64,
+        -10.46,
+        -10.45,
+        -10.44,
+        -10.26,
+        -10.12,
+        -9.34,
+        -8.02,
+        -7.86
+      ],
+      "method": "docking:AutoDock-Vina (vina 1.2.7)",
+      "label": "predicted binding affinity \u2014 NOT a measured Kd/IC50",
+      "phase1_decision": "pass",
+      "qed": 0.634,
+      "rank": 1
+    },
+    {
+      "name": "ar-turmerone",
+      "docked": true,
+      "best_affinity_kcal_mol": -8.41,
+      "modes_kcal_mol": [
+        -8.41,
+        -8.17,
+        -8.04,
+        -7.91,
+        -7.87,
+        -7.79,
+        -7.74,
+        -7.72,
+        -7.62
+      ],
+      "method": "docking:AutoDock-Vina (vina 1.2.7)",
+      "label": "predicted binding affinity \u2014 NOT a measured Kd/IC50",
+      "phase1_decision": "pass",
+      "qed": 0.695,
+      "rank": 5
+    },
+    {
+      "name": "turmerone",
+      "docked": true,
+      "best_affinity_kcal_mol": -8.42,
+      "modes_kcal_mol": [
+        -8.42,
+        -8.15,
+        -8.08,
+        -7.99,
+        -7.98,
+        -7.76,
+        -7.72,
+        -7.56,
+        -7.34
+      ],
+      "method": "docking:AutoDock-Vina (vina 1.2.7)",
+      "label": "predicted binding affinity \u2014 NOT a measured Kd/IC50",
+      "phase1_decision": "pass",
+      "qed": 0.51,
+      "rank": 4
+    }
+  ]
+}

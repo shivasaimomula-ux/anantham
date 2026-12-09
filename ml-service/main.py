@@ -65,12 +65,14 @@ def predict_solubility(inp: SmilesIn) -> Prediction:
     logp, mw = _logp_mw(inp.smiles)
     if logp is None or mw is None:
         # cannot parse — out of domain, neutral value
-        return Prediction(value=-3.0, uncertainty=None, model_version="heuristic-esol-0", in_domain=False)
+        return Prediction(value=-3.0, uncertainty=None, model_version="estimate:ESOL", in_domain=False)
     logS = 0.16 - 0.63 * logp - 0.0062 * mw  # reduced ESOL (Delaney)
+    # `estimate:` — a published equation on exact RDKit descriptors, NOT a trained
+    # model. The app keys off this prefix and keeps the label method:'heuristic'.
     return Prediction(
         value=round(logS, 2),
-        uncertainty=None,  # a heuristic has no calibrated interval
-        model_version="heuristic-esol-0",
+        uncertainty=None,  # an estimate has no calibrated interval
+        model_version="estimate:ESOL",
         in_domain=(-2 <= logp <= 7 and mw <= 900),
     )
 
