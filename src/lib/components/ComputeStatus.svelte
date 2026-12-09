@@ -1,6 +1,9 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 
+	// variant: 'badge' (compact, footer) | 'panel' (fuller, with explanation)
+	let { variant = 'badge' }: { variant?: 'badge' | 'panel' } = $props();
+
 	type Status = {
 		configured: boolean;
 		ok: boolean;
@@ -27,33 +30,47 @@
 	// its labeled local estimates. Only a configured-but-unreachable service is amber.
 	const view = $derived.by(() => {
 		if (!s) return null;
-		if (!s.configured) return { tone: 'idle', label: 'Heuristic mode', title: 'No compute service configured — predictions use the app’s labeled local heuristics (estimate:ESOL).' };
+		if (!s.configured)
+			return {
+				tone: 'idle',
+				label: 'Heuristic mode',
+				title: 'No compute service configured — predictions use the app’s labeled local heuristics (estimate:ESOL).',
+				detail: 'Predictions use the app’s labeled local heuristics (estimate:ESOL on exact RDKit descriptors). Connect the ml-service compute host to source them from the service.'
+			};
 		if (s.ok)
 			return {
 				tone: 'ok',
 				label: 'Compute service connected',
-				title: `ml-service reachable${s.tier ? ` · ${s.tier} image` : ''}${s.version ? ` · v${s.version}` : ''}${s.latencyMs != null ? ` · ${s.latencyMs} ms` : ''}`
+				title: `ml-service reachable${s.tier ? ` · ${s.tier} image` : ''}${s.version ? ` · v${s.version}` : ''}${s.latencyMs != null ? ` · ${s.latencyMs} ms` : ''}`,
+				detail: `ml-service reachable${s.tier ? ` · ${s.tier} image` : ''}${s.version ? ` · v${s.version}` : ''}${s.latencyMs != null ? ` · ${s.latencyMs} ms round-trip` : ''}. Solubility / ADMET predictions are sourced from the service.`
 			};
-		return { tone: 'warn', label: 'Compute service unreachable', title: 'ADMET_SERVICE_URL is set but /health did not respond (it may be cold-starting) — the app is falling back to its labeled heuristics.' };
+		return {
+			tone: 'warn',
+			label: 'Compute service unreachable',
+			title: 'ADMET_SERVICE_URL is set but /health did not respond (it may be cold-starting) — the app is falling back to its labeled heuristics.',
+			detail: 'ADMET_SERVICE_URL is set but /health did not respond (it may be cold-starting). The app is falling back to its labeled heuristics in the meantime.'
+		};
 	});
 </script>
 
 {#if done && view}
-	<span class="cs mono cs-{view.tone}" title={view.title}>
-		<span class="csdot"></span>{view.label}
-	</span>
+	{#if variant === 'panel'}
+		<div class="cspanel cs-{view.tone}">
+			<div class="csrow">
+				<span class="csdot"></span>
+				<span class="cslabel display">{view.label}</span>
+			</div>
+			<p class="csdetail muted">{view.detail}</p>
+		</div>
+	{:else}
+		<span class="cs mono cs-{view.tone}" title={view.title}>
+			<span class="csdot"></span>{view.label}
+		</span>
+	{/if}
 {/if}
 
 <style>
-	.cs {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.4rem;
-		font-size: 0.68rem;
-		color: var(--bone-dim);
-		letter-spacing: 0.04em;
-		cursor: default;
-	}
+	/* shared dot tones */
 	.csdot {
 		width: 0.5rem;
 		height: 0.5rem;
@@ -71,5 +88,45 @@
 	}
 	.cs-idle .csdot {
 		background: var(--bone-faint);
+	}
+
+	/* badge variant */
+	.cs {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		font-size: 0.68rem;
+		color: var(--bone-dim);
+		letter-spacing: 0.04em;
+		cursor: default;
+	}
+
+	/* panel variant */
+	.cspanel {
+		border: 1px solid var(--line);
+		border-radius: var(--radius, 12px);
+		padding: 1rem 1.1rem;
+		background: var(--ink-1);
+	}
+	.cspanel.cs-ok {
+		border-color: color-mix(in srgb, var(--good) 45%, var(--line));
+	}
+	.cspanel.cs-warn {
+		border-color: color-mix(in srgb, var(--warn) 45%, var(--line));
+	}
+	.csrow {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.55rem;
+	}
+	.cslabel {
+		font-size: 0.95rem;
+		color: var(--bone);
+		font-weight: 600;
+	}
+	.csdetail {
+		font-size: 0.8rem;
+		line-height: 1.55;
+		margin: 0.5rem 0 0;
 	}
 </style>

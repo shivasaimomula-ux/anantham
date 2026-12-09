@@ -32,6 +32,7 @@
 		'NPClassifier-style automated marker detection',
 		'Formulation optimisation learned from outcomes'
 	];
+	import ComputeStatus from '#lib/components/ComputeStatus.svelte';
 </script>
 
 <svelte:head>
@@ -92,6 +93,17 @@
 					<p class="muted">{s.p}</p>
 				</div>
 			{/each}
+		</div>
+
+		<div class="csblock">
+			<div class="cshead">
+				<span class="eyebrow">Compute service · live status</span>
+				<p class="muted csnote">
+					The prediction boundary runs either on the dedicated <code>ml-service</code> compute
+					host or on the app&rsquo;s labeled local heuristics — checked live, right now:
+				</p>
+			</div>
+			<ComputeStatus variant="panel" />
 		</div>
 	</div>
 </section>
@@ -256,6 +268,24 @@
 		font-size: 0.88rem;
 		line-height: 1.6;
 		margin: 0;
+	}
+
+	.csblock {
+		margin-top: 2rem;
+		max-width: 44rem;
+	}
+	.cshead {
+		margin-bottom: 0.9rem;
+	}
+	.csnote {
+		font-size: 0.86rem;
+		line-height: 1.6;
+		margin: 0.5rem 0 0;
+	}
+	.csnote code {
+		font-family: var(--font-mono);
+		font-size: 0.8em;
+		color: var(--brass);
 	}
 
 	.rm {
