@@ -1,6 +1,6 @@
 {
   "schema": "anantam.docking-evidence/1",
-  "exportedAt": "2026-12-09T07:59:38.522639+00:00",
+  "exportedAt": "2026-12-09T08:17:53.543851+00:00",
   "provenance": {
     "kind": "pre-computed",
     "live": false,
@@ -233,6 +233,102 @@
       "label": "predicted docking affinity (kcal/mol) \u2014 NOT a measured Kd/IC50",
       "source": "examples/cox2/cox2-docking.json"
     },
+    "P05177": {
+      "accession": "P05177",
+      "name": "Cytochrome P450 1A2 (CYP1A2, human)",
+      "pdbId": "2HI4",
+      "chain": "A",
+      "engine": "AutoDock-Vina (vina 1.2.7)",
+      "exhaustiveness": 8,
+      "seed": 42,
+      "pocketSource": "co-crystal-ligand",
+      "control": {
+        "name": "BHF (native, control)",
+        "affinity": -13.04
+      },
+      "controlOutranked": false,
+      "best": {
+        "name": "6-shogaol",
+        "affinity": -8.24,
+        "modes": [
+          -8.24,
+          -8.18,
+          -7.88
+        ]
+      },
+      "ligands": [
+        {
+          "name": "6-gingerol",
+          "affinity": -8.04,
+          "modes": [
+            -8.04,
+            -8.02,
+            -7.72
+          ]
+        },
+        {
+          "name": "6-shogaol",
+          "affinity": -8.24,
+          "modes": [
+            -8.24,
+            -8.18,
+            -7.88
+          ]
+        },
+        {
+          "name": "zingerone",
+          "affinity": -8.14,
+          "modes": [
+            -8.14,
+            -7.46,
+            -7.13
+          ]
+        }
+      ],
+      "caveat": "Heme-containing enzyme \u2014 AutoDock Vina does not model heme-iron coordination, so this is binding-pocket docking only (a metabolism/interaction signal) and indicative, not a reliable affinity ordering.",
+      "generatedAt": "2026-12-09T08:16:43.568774+00:00",
+      "label": "predicted docking affinity (kcal/mol) \u2014 NOT a measured Kd/IC50",
+      "source": "examples/cyp1a2/cyp1a2-docking.json"
+    },
+    "P20813": {
+      "accession": "P20813",
+      "name": "Cytochrome P450 2B6 (CYP2B6, human)",
+      "pdbId": "3IBD",
+      "chain": "A",
+      "engine": "AutoDock-Vina (vina 1.2.7)",
+      "exhaustiveness": 8,
+      "seed": 42,
+      "pocketSource": "co-crystal-ligand",
+      "control": {
+        "name": "CM5 (native, control)",
+        "affinity": -6.35
+      },
+      "controlOutranked": true,
+      "best": {
+        "name": "artemisinin",
+        "affinity": -6.5,
+        "modes": [
+          -6.5,
+          -6.19,
+          -6.18
+        ]
+      },
+      "ligands": [
+        {
+          "name": "artemisinin",
+          "affinity": -6.5,
+          "modes": [
+            -6.5,
+            -6.19,
+            -6.18
+          ]
+        }
+      ],
+      "caveat": "Heme-containing enzyme \u2014 AutoDock Vina does not model heme-iron coordination, so this is binding-pocket docking only (a metabolism/interaction signal) and indicative, not a reliable affinity ordering.",
+      "generatedAt": "2026-12-09T08:17:28.790783+00:00",
+      "label": "predicted docking affinity (kcal/mol) \u2014 NOT a measured Kd/IC50",
+      "source": "examples/cyp2b6/cyp2b6-docking.json"
+    },
     "P27338": {
       "accession": "P27338",
       "name": "Monoamine oxidase B (MAOB, human)",
@@ -382,6 +478,63 @@
       "generatedAt": "2026-12-09T07:01:04.229280+00:00",
       "label": "predicted docking affinity (kcal/mol) \u2014 NOT a measured Kd/IC50",
       "source": "examples/nek2/nek2-docking.json"
+    },
+    "P51449": {
+      "accession": "P51449",
+      "name": "RAR-related orphan receptor gamma (RORC, human)",
+      "pdbId": "5NTP",
+      "chain": "A",
+      "engine": "AutoDock-Vina (vina 1.2.7)",
+      "exhaustiveness": 8,
+      "seed": 42,
+      "pocketSource": "co-crystal-ligand",
+      "control": {
+        "name": "98E (native, control)",
+        "affinity": -10.96
+      },
+      "controlOutranked": false,
+      "best": {
+        "name": "rosmarinic acid",
+        "affinity": -9.51,
+        "modes": [
+          -9.51,
+          -8.68,
+          -8.53
+        ]
+      },
+      "ligands": [
+        {
+          "name": "eugenol",
+          "affinity": -6.45,
+          "modes": [
+            -6.45,
+            -6.41,
+            -6.24
+          ]
+        },
+        {
+          "name": "ursolic acid",
+          "affinity": -4.24,
+          "modes": [
+            -4.24,
+            -4.24,
+            -3.61
+          ]
+        },
+        {
+          "name": "rosmarinic acid",
+          "affinity": -9.51,
+          "modes": [
+            -9.51,
+            -8.68,
+            -8.53
+          ]
+        }
+      ],
+      "caveat": null,
+      "generatedAt": "2026-12-09T08:16:13.878682+00:00",
+      "label": "predicted docking affinity (kcal/mol) \u2014 NOT a measured Kd/IC50",
+      "source": "examples/rorc/rorc-docking.json"
     }
   }
 }

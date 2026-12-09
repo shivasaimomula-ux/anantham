@@ -234,8 +234,24 @@ matches (`src/lib/data/docking.ts` → `dockingForAccession`), and the Explore *
 Network** shows a `⬡ Vina −X.X kcal/mol · computed` chip — always labelled **predicted,
 pre-computed, not measured, not live**. Re-run the exporter whenever a new target is docked.
 
-The current index covers targets that appear in the flagship plants' live graphs
-(MAOB P27338, AKR1B1 P15121, CA2 P00918) plus the NEK2/COX-2 prototypes.
+The current index docks each plant's actives into the targets its own LIVE graph
+surfaces, so the chips appear on the real pages:
+
+| Plant(s) | Target (UniProt) | Native control re-dock | Note |
+|---|---|---|---|
+| turmeric, white turmeric | MAOB P27338 | safinamide −9.51 | |
+| turmeric, white turmeric | AKR1B1 P15121 | IDD594 −9.66 | |
+| turmeric, white turmeric | CA2 P00918 | acetazolamide −6.57 | ⚠ Zn metalloenzyme |
+| ginger | CYP1A2 P05177 | α-naphthoflavone −13.04 | ⚠ heme enzyme |
+| artemisia | CYP2B6 P20813 | 4-Cl-phenylimidazole −6.35 | ⚠ heme enzyme |
+| holy basil | RORC P51449 | inverse agonist −10.96 | rosmarinic acid −9.51 |
+| (prototypes) | NEK2 P51955, COX-2 P35354 | ADP −8.23, rofecoxib −10.08 | |
+
+Ashwagandha (live graph resolves only to the NF-κB complex — no reversible docking
+pocket; withaferin A acts covalently) and Picrorhiza (no measured ChEMBL targets for
+its iridoid glycosides) honestly get no chip. Targets whose pocket is defined by a
+small co-crystal ligand that a large botanical cannot fit (e.g. curcuminoids vs the
+MAO-A harmine cage) are dropped by the exporter rather than shown empty.
 
 ## ADMET prediction boundary (`ADMET_SERVICE_URL`)
 

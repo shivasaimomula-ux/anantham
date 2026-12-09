@@ -1,0 +1,117 @@
+{
+  "workflow": "3 \u00b7 target-in \u2192 ranked-plant-actives-out virtual screen",
+  "generated_at": "2026-12-09T08:16:43.568774+00:00",
+  "target": {
+    "name": "Cytochrome P450 1A2 (CYP1A2, human)",
+    "uniprot": null,
+    "pdb_id": "2HI4",
+    "chain": "A",
+    "structure_source": "RCSB 2HI4"
+  },
+  "pocket": {
+    "method": "co-crystal-ligand",
+    "detail": "box on BHF (21 atoms)",
+    "center": [
+      2.49,
+      17.83,
+      20.15
+    ],
+    "size": [
+      18.0,
+      18.0,
+      18.0
+    ]
+  },
+  "engine": {
+    "docking": "AutoDock-Vina (vina 1.2.7)",
+    "exhaustiveness": 8,
+    "seed": 42,
+    "ligand_3d": "RDKit ETKDGv3 seed 42 + MMFF",
+    "receptor": "OpenBabel, protonated pH 7.4, rigid"
+  },
+  "honesty": {
+    "scores": "predicted docking affinity (kcal/mol) \u2014 NOT measured Kd/IC50",
+    "free_energy": "MM-GB/PBSA rescoring not computed here, not faked",
+    "control": "native co-crystal ligand re-docked as a positive control, when present"
+  },
+  "positive_control": {
+    "name": "BHF (native, control)",
+    "docked": true,
+    "best_affinity_kcal_mol": -13.04,
+    "modes_kcal_mol": [
+      -13.04,
+      -12.84,
+      -11.4,
+      -10.79,
+      -10.59,
+      -10.32
+    ],
+    "method": "docking:AutoDock-Vina (vina 1.2.7)",
+    "label": "predicted binding affinity \u2014 NOT a measured Kd/IC50"
+  },
+  "ranked": [
+    {
+      "name": "6-gingerol",
+      "docked": true,
+      "best_affinity_kcal_mol": -8.04,
+      "modes_kcal_mol": [
+        -8.04,
+        -8.02,
+        -7.72,
+        -7.68,
+        -7.53,
+        -7.42,
+        -7.25,
+        -7.19,
+        -7.09
+      ],
+      "method": "docking:AutoDock-Vina (vina 1.2.7)",
+      "label": "predicted binding affinity \u2014 NOT a measured Kd/IC50",
+      "phase1_decision": "pass",
+      "qed": 0.65,
+      "rank": 3
+    },
+    {
+      "name": "6-shogaol",
+      "docked": true,
+      "best_affinity_kcal_mol": -8.24,
+      "modes_kcal_mol": [
+        -8.24,
+        -8.18,
+        -7.88,
+        -7.87,
+        -7.78,
+        -7.68,
+        -7.63,
+        -7.44,
+        -7.44
+      ],
+      "method": "docking:AutoDock-Vina (vina 1.2.7)",
+      "label": "predicted binding affinity \u2014 NOT a measured Kd/IC50",
+      "phase1_decision": "pass",
+      "qed": 0.547,
+      "rank": 1
+    },
+    {
+      "name": "zingerone",
+      "docked": true,
+      "best_affinity_kcal_mol": -8.14,
+      "modes_kcal_mol": [
+        -8.14,
+        -7.46,
+        -7.13,
+        -7.12,
+        -6.87,
+        -6.86,
+        -6.75,
+        -6.56,
+        -6.48
+      ],
+      "method": "docking:AutoDock-Vina (vina 1.2.7)",
+      "label": "predicted binding affinity \u2014 NOT a measured Kd/IC50",
+      "phase1_decision": "pass",
+      "qed": 0.796,
+      "rank": 2
+    }
+  ]
+}

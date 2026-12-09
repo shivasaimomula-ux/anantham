@@ -1,0 +1,78 @@
+{
+  "workflow": "3 \u00b7 target-in \u2192 ranked-plant-actives-out virtual screen",
+  "generated_at": "2026-12-09T08:17:28.790783+00:00",
+  "target": {
+    "name": "Cytochrome P450 2B6 (CYP2B6, human)",
+    "uniprot": null,
+    "pdb_id": "3IBD",
+    "chain": "A",
+    "structure_source": "RCSB 3IBD"
+  },
+  "pocket": {
+    "method": "co-crystal-ligand",
+    "detail": "box on CM5 (22 atoms)",
+    "center": [
+      31.26,
+      7.33,
+      29.8
+    ],
+    "size": [
+      21.02,
+      20.29,
+      47.48
+    ]
+  },
+  "engine": {
+    "docking": "AutoDock-Vina (vina 1.2.7)",
+    "exhaustiveness": 8,
+    "seed": 42,
+    "ligand_3d": "RDKit ETKDGv3 seed 42 + MMFF",
+    "receptor": "OpenBabel, protonated pH 7.4, rigid"
+  },
+  "honesty": {
+    "scores": "predicted docking affinity (kcal/mol) \u2014 NOT measured Kd/IC50",
+    "free_energy": "MM-GB/PBSA rescoring not computed here, not faked",
+    "control": "native co-crystal ligand re-docked as a positive control, when present"
+  },
+  "positive_control": {
+    "name": "CM5 (native, control)",
+    "docked": true,
+    "best_affinity_kcal_mol": -6.35,
+    "modes_kcal_mol": [
+      -6.35,
+      -6.04,
+      -5.7,
+      -5.64,
+      -5.48,
+      -5.36,
+      -5.21,
+      -5.14,
+      -5.1
+    ],
+    "method": "docking:AutoDock-Vina (vina 1.2.7)",
+    "label": "predicted binding affinity \u2014 NOT a measured Kd/IC50"
+  },
+  "ranked": [
+    {
+      "name": "artemisinin",
+      "docked": true,
+      "best_affinity_kcal_mol": -6.5,
+      "modes_kcal_mol": [
+        -6.5,
+        -6.19,
+        -6.18,
+        -5.69,
+        -5.27,
+        -5.2,
+        -5.0,
+        -4.99,
+        -4.98
+      ],
+      "method": "docking:AutoDock-Vina (vina 1.2.7)",
+      "label": "predicted binding affinity \u2014 NOT a measured Kd/IC50",
+      "phase1_decision": "pass",
+      "qed": 0.504,
+      "rank": 1
+    }
+  ]
+}

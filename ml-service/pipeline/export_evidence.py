@@ -33,7 +33,16 @@ _UNIPROT_BY_PDB = {
     "3HS4": "P00918",  # carbonic anhydrase 2 (human)
     "2V5Z": "P27338",  # monoamine oxidase B (human)
     "1US0": "P15121",  # aldose reductase / AKR1B1 (human)
+    "5NTP": "P51449",  # RORC / RORγt (human)
+    "2HI4": "P05177",  # cytochrome P450 1A2 (human)
+    "3IBD": "P20813",  # cytochrome P450 2B6 (human)
 }
+
+_HEME_CAVEAT = (
+    "Heme-containing enzyme — AutoDock Vina does not model heme-iron coordination, so this "
+    "is binding-pocket docking only (a metabolism/interaction signal) and indicative, not a "
+    "reliable affinity ordering."
+)
 
 # Honest, per-target method caveats. Keyed by accession. These travel to the UI so a
 # known scoring limitation is never hidden behind a tidy number.
@@ -46,6 +55,8 @@ _CAVEATS = {
         "it underscores the sulfonamide control (acetazolamide) and the ranking here is "
         "indicative only, not a reliable ordering."
     ),
+    "P05177": _HEME_CAVEAT,  # CYP1A2
+    "P20813": _HEME_CAVEAT,  # CYP2B6
 }
 
 
@@ -111,6 +122,11 @@ def build() -> dict:
             continue
         rec = _distil(doc)
         if not rec:
+            continue
+        if not rec["ligands"]:
+            # No botanical ligand produced a pose in this pocket (e.g. the query is too
+            # large to fit a box built on a small co-crystal ligand). Nothing honest to
+            # show — skip rather than emit an evidence record with no evidence.
             continue
         # If two runs cover the same target, keep the one with more ligands.
         prev = targets.get(rec["accession"])
