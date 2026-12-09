@@ -147,6 +147,38 @@ def screen_dock(inp: ScreenIn) -> dict:
     return run_screen(inp.target, inp.actives, exhaustiveness=inp.exhaustiveness)
 
 
+# ── workflow #3: generic target-in → ranked-actives-out virtual screen ──────────
+class TargetScreenIn(BaseModel):
+    actives: list[dict]
+    target: str | None = None  # registered key (e.g. "nek2")
+    pdb_id: str | None = None  # or fetch from RCSB
+    uniprot: str | None = None  # or AlphaFold model
+    chain: str = "A"
+    ligand: str | None = None  # CCD code of the pocket ligand, or "auto"
+    residues: list[int] | None = None
+    name: str | None = None
+    exhaustiveness: int = 8
+
+
+@app.post("/screen/target")
+def screen_target(inp: TargetScreenIn) -> dict:
+    """Dock the #1 library into ANY target (registered / PDB / UniProt→AlphaFold).
+    Long-running; run async/queued in production."""
+    from pipeline.dock.engine import run
+
+    return run(
+        inp.actives,
+        target_key=inp.target,
+        pdb_id=inp.pdb_id,
+        uniprot=inp.uniprot,
+        chain=inp.chain,
+        ligand=inp.ligand,
+        residues=inp.residues,
+        name=inp.name,
+        exhaustiveness=inp.exhaustiveness,
+    )
+
+
 @app.get("/health")
 def health() -> dict:
     return {"ok": True, "rdkit": _RDKIT, "version": app.version}

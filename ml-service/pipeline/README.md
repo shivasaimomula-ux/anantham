@@ -15,7 +15,7 @@ build order). Critical path:
 |---|----------|-------|-------|
 | **1** | **Compound Library + ADMET filtering** | **built** | `pipeline/` — real RDKit chemistry |
 | **2** | **NEK2 structure-based virtual screen** | **built** | `pipeline/dock/` — real AutoDock Vina docking |
-| 3 | Small-molecule virtual screening | pending | generalise #2 to any target |
+| **3** | **Generic target-in → ranked-actives-out screen** | **built** | `pipeline/dock/engine.py` — any target, acquired live |
 | 4 | Safety-first screening | pending | predicted-tox gate ahead of docking |
 | 5 | Screen & rescore | pending | Vina + GNINA/DiffDock consensus |
 | 6 | Hit-finding end-to-end | pending | fpocket → Vina → ADMET |
@@ -117,6 +117,42 @@ curcuminoids out-score it — predicted competitive ATP-pocket binders of NEK2.
 > **Honesty:** scores are **predicted** docking affinities (`docking:AutoDock-Vina`),
 > **not** measured Kd/IC50. Binding free energy (MM-GB/PBSA) is a further step — not
 > computed here and not faked. Results are reproducible (fixed seeds).
+
+## Workflow #3 — generic target-in → ranked-actives-out screen
+
+Generalises #2 so the pipeline runs against **any** target, acquired on demand
+(`pipeline/dock/engine.py`):
+
+1. **acquire** (`dock/acquire.py`) — PDB id → RCSB, or UniProt → AlphaFold model
+   (apo). Finds the bound ligand and resolves its SMILES (for the control) from the
+   RCSB chemical-component dictionary.
+2. **pocket** (`dock/pocket.py`) — three honest strategies: a **co-crystal ligand**
+   box (holo), an **active-site-residue** box (apo / AlphaFold), or **fpocket** (only
+   if installed). No guessed box — it errors if none applies.
+3. **engine** (`dock/engine.py`) — acquire → prep → pocket → #1 library → dock → rank,
+   with the native ligand re-docked as a control. `POST /screen/target` + CLI.
+
+### Worked result (committed: `examples/cox2/cox2-docking.json`)
+
+Human **COX-2 (PTGS2)**, structure **5KIR fetched live from RCSB**, pocket from the
+co-crystal **rofecoxib (RCX)**, turmeric library docked:
+
+| rank | compound | predicted affinity |
+|------|----------|--------------------|
+| control | rofecoxib (native, re-docked) | **−10.08 kcal/mol** |
+| 1 | bisdemethoxycurcumin | −8.88 |
+| 2 | curcumin | −8.60 |
+| 3 | demethoxycurcumin | −8.54 |
+| 4 | ar-turmerone | −8.01 |
+| 5 | turmerone | −7.97 |
+
+The potent COX-2 drug rofecoxib re-docks strongest (−10.08), validating the pocket;
+curcuminoids score as real but weaker binders — consistent with curcumin's known,
+modest COX-2 inhibition. A new target, docked by the same engine, acquired automatically.
+
+> Auto ligand-detection (`--ligand auto`) is a convenience and can be fooled by a
+> cofactor/glycan larger than the real ligand (e.g. heme/NAG in COX-2) — pass the ligand
+> CCD explicitly for rigour, as this example does (`--ligand RCX`).
 
 ## System dependencies (for #2)
 
