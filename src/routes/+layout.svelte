@@ -2,6 +2,7 @@
 	import '../app.css';
 	import { page } from '$app/state';
 	import { DATASET_METRICS, fmtMetric } from '#lib/data/metrics';
+	import ComputeStatus from '#lib/components/ComputeStatus.svelte';
 	let { children } = $props();
 
 	const nav = [
@@ -93,7 +94,10 @@
 						href="mailto:shiva@herbenzo.com">shiva@herbenzo.com</a
 					></span
 				>
-				<span class="muted mono">DPIIT · DIPP242006 · herbenzo.com</span>
+				<span class="footmeta">
+					<ComputeStatus />
+					<span class="muted mono">DPIIT · DIPP242006 · herbenzo.com</span>
+				</span>
 			</div>
 		</div>
 	</footer>
@@ -230,6 +234,12 @@
 	}
 	.footlink:hover {
 		color: var(--jade);
+	}
+	.footmeta {
+		display: inline-flex;
+		align-items: center;
+		gap: 1rem;
+		flex-wrap: wrap;
 	}
 
 	@media (max-width: 820px) {
