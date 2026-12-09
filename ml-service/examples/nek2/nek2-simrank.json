@@ -1,0 +1,112 @@
+{
+  "workflow": "8 \u00b7 Dock, simulate, rank (stability rerank)",
+  "generated_at": "2026-12-09T07:38:02.388362+00:00",
+  "target": {
+    "name": "NEK2 (NIMA-related kinase 2)",
+    "uniprot": "P51955",
+    "pdb_id": "2W5A",
+    "chain": "A",
+    "structure_source": "local 2W5A"
+  },
+  "pocket": {
+    "method": "co-crystal-ligand",
+    "detail": "box on ADP (27 atoms)"
+  },
+  "engine": {
+    "docking": "AutoDock-Vina (vina 1.2.7)",
+    "seed": 42,
+    "exhaustiveness": 8
+  },
+  "stability": {
+    "md_backend": "none (proxy used)",
+    "md": false,
+    "note": "transparent docking-derived proxy \u2014 NOT molecular dynamics; true MD (GROMACS/OpenMM, GPU) is the compute-service upgrade"
+  },
+  "honesty": {
+    "affinity": "predicted docking affinity, not measured",
+    "stability": "proxy indicator unless md_backend is real; never a faked trajectory",
+    "combined": "combined_score = affinity \u2212 0.5\u00b7stability_index (stability breaks ties)"
+  },
+  "ranked": [
+    {
+      "name": "demethoxycurcumin",
+      "docked": true,
+      "affinity_kcal_mol": -8.89,
+      "stability_index": 0.293,
+      "stability_md": false,
+      "stability_method": "proxy:dominance+rigidity",
+      "stability_components": {
+        "pose_dominance": 0.17,
+        "rigidity": 0.417,
+        "best_pose_gap_kcal": 0.34,
+        "rotatable_bonds": 7
+      },
+      "combined_score": -9.04,
+      "rank": 1
+    },
+    {
+      "name": "bisdemethoxycurcumin",
+      "docked": true,
+      "affinity_kcal_mol": -8.72,
+      "stability_index": 0.23,
+      "stability_md": false,
+      "stability_method": "proxy:dominance+rigidity",
+      "stability_components": {
+        "pose_dominance": 0.005,
+        "rigidity": 0.455,
+        "best_pose_gap_kcal": 0.01,
+        "rotatable_bonds": 6
+      },
+      "combined_score": -8.84,
+      "rank": 2
+    },
+    {
+      "name": "curcumin",
+      "docked": true,
+      "affinity_kcal_mol": -8.49,
+      "stability_index": 0.242,
+      "stability_md": false,
+      "stability_method": "proxy:dominance+rigidity",
+      "stability_components": {
+        "pose_dominance": 0.1,
+        "rigidity": 0.385,
+        "best_pose_gap_kcal": 0.2,
+        "rotatable_bonds": 8
+      },
+      "combined_score": -8.61,
+      "rank": 3
+    },
+    {
+      "name": "turmerone",
+      "docked": true,
+      "affinity_kcal_mol": -7.12,
+      "stability_index": 0.323,
+      "stability_md": false,
+      "stability_method": "proxy:dominance+rigidity",
+      "stability_components": {
+        "pose_dominance": 0.09,
+        "rigidity": 0.556,
+        "best_pose_gap_kcal": 0.18,
+        "rotatable_bonds": 4
+      },
+      "combined_score": -7.28,
+      "rank": 4
+    },
+    {
+      "name": "ar-turmerone",
+      "docked": true,
+      "affinity_kcal_mol": -7.1,
+      "stability_index": 0.288,
+      "stability_md": false,
+      "stability_method": "proxy:dominance+rigidity",
+      "stability_components": {
+        "pose_dominance": 0.02,
+        "rigidity": 0.556,
+        "best_pose_gap_kcal": 0.04,
+        "rotatable_bonds": 4
+      },
+      "combined_score": -7.24,
+      "rank": 5
+    }
+  ]
+}

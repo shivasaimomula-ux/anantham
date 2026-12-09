@@ -221,6 +221,30 @@ def screen_hitfind(inp: TargetJob) -> dict:
     return run_hitfind(inp.actives, exhaustiveness=inp.exhaustiveness, **_target_kwargs(inp))
 
 
+@app.post("/screen/simrank")
+def screen_simrank(inp: TargetJob) -> dict:
+    """Workflow #8 — dock, then rerank by predicted affinity + pose stability.
+    Stability is a labelled proxy unless an MD backend is configured (long-running)."""
+    from pipeline.dock.simrank import run_simrank
+
+    return run_simrank(inp.actives, exhaustiveness=inp.exhaustiveness, **_target_kwargs(inp))
+
+
+class LeadOptIn(BaseModel):
+    active: str  # known active name or SMILES
+    threshold: int = 60
+    max_records: int = 60
+    top: int = 12
+
+
+@app.post("/leadopt/delivery")
+def leadopt_delivery(inp: LeadOptIn) -> dict:
+    """Workflow #7 — rank real near-analogs of a known active by predicted delivery gain."""
+    from pipeline.leadopt import optimize_delivery
+
+    return optimize_delivery(inp.active, threshold=inp.threshold, max_records=inp.max_records, top=inp.top)
+
+
 @app.get("/health")
 def health() -> dict:
     return {"ok": True, "rdkit": _RDKIT, "version": app.version}

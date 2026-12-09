@@ -19,11 +19,11 @@ build order). Critical path:
 | **4** | **Safety-first screening** | **built** | `pipeline/dock/safescreen.py` — tox gate before docking |
 | **5** | **Screen & rescore** | **built** | `pipeline/dock/rescore_screen.py` — Vina + Vinardo |
 | **6** | **Hit-finding end-to-end** | **built** | `pipeline/dock/hitfind.py` — Vina + ADMET branch |
-| 7 | Lead optimisation (delivery) | partial | consumes the ml-service PK ranker |
-| 8 | Dock, simulate, rank | pending | short MD (GROMACS / ALCHEMI) |
+| **7** | **Lead optimisation (delivery)** | **built** | `pipeline/leadopt.py` — live analog search + ADMET |
+| **8** | **Dock, simulate, rank** | **built** | `pipeline/dock/simrank.py` — MD interface + proxy |
 
-MD (#8) and the CNN rescorers (GNINA/DiffDock in #5) need a GPU; they will be a separate
-compute service, **not faked** with placeholder scores.
+The CNN rescorers (GNINA/DiffDock in #5) and true MD (#8) need a GPU compute host; they are
+wired as interfaces and **not faked** with placeholder scores.
 
 ## Workflow #1 — what it does
 
@@ -173,6 +173,33 @@ each docked hit into phase two: good absorption → formulation-ready; poor abso
 excipient queue. Worked example (`examples/nek2/nek2-hitfind.json`): curcumin, quercetin,
 **rutin** vs NEK2 — rutin docks strongest (−8.98) but is routed to **needs-excipient**
 (%abs ~16), the exact delivery case Anantham targets; curcumin/quercetin are formulation-ready.
+
+## Workflow #7 — Lead optimisation for delivery
+
+`pipeline/leadopt.py` — for a known active, find REAL near-analogs (live ChEMBL + PubChem
+2-D similarity, merged/deduped) and rank them by predicted **delivery gain** (Δ absorption +
+Δ solubility from the #1 estimates), keeping Morgan r=2/2048 Tanimoto so they stay close
+tweaks. No de-novo generation (REINVENT4 omitted).
+
+Worked example (`examples/leadopt/curcumin-delivery.json`): 50 curcumin analogs ranked;
+top hit **dehydrozingerone** (a real simplified-curcumin analog), Δ%abs +16, ΔlogS +1.6,
+Tanimoto 0.74 — followed by ferulate derivatives.
+
+> Honesty: analogs are real compounds (`source: pubchem/chembl`); delivery is the #1
+> estimate; **activity retention is inferred from similarity, not measured**; MM-GB/PBSA
+> and learned physchem (KERMT/MegaMolBART) are the upgrade.
+
+## Workflow #8 — Dock, simulate, rank
+
+`pipeline/dock/simrank.py` — docks the #1 library, then reranks by predicted affinity +
+pose stability. `pipeline/dock/simulate.py` defines the **MD backend interface**
+(`md_available` / `run_md` / `excipient_interaction`, the reusable phase-two API–excipient
+leg) and a transparent **stability proxy** (pose dominance + rigidity) used when no backend
+is configured. Worked example: `examples/nek2/nek2-simrank.json`.
+
+> Honesty: true MD (GROMACS/OpenMM, GPU) is **not** run here — `run_md` raises rather than
+> fabricate a trajectory. The proxy is always labelled `md: false`, `method: "proxy:..."`,
+> and is an indicator from docking output, never a simulated stability.
 
 ## System dependencies (for #2)
 

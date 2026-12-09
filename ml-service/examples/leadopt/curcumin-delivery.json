@@ -1,0 +1,170 @@
+{
+  "workflow": "7 \u00b7 Lead optimisation for delivery (known-actives analoging)",
+  "active": {
+    "name": "curcumin",
+    "source": "pubchem",
+    "parent_smiles": "COc1cc(/C=C/C(=O)CC(=O)/C=C/c2ccc(O)c(OC)c2)ccc1O",
+    "inchikey": "VFLDPWHFBUODDF-FCXRPNKRSA-N",
+    "mw": 368.39,
+    "logp": 3.37,
+    "tpsa": 93.1,
+    "qed": 0.548,
+    "esol_logS": -3.72,
+    "pct_absorption": 76.9,
+    "decision": "pass"
+  },
+  "similarity": "Morgan r=2, 2048-bit Tanimoto",
+  "honesty": {
+    "analogs": "real PubChem compounds, not generated",
+    "delivery": "ESOL/TPSA estimates (workflow #1), not measured",
+    "activity_retention": "inferred from structural similarity, NOT measured",
+    "free_energy": "MM-GB/PBSA and learned physchem (KERMT/MegaMolBART) are the upgrade"
+  },
+  "analogs_considered": 50,
+  "ranked_analogs": [
+    {
+      "cid": null,
+      "name": "DEHYDROZINGERONE",
+      "similarity": 0.743,
+      "pct_absorption": 93.0,
+      "d_absorption": 16.1,
+      "esol_logS": -2.09,
+      "d_logS": 1.63,
+      "qed": 0.745,
+      "delivery_gain": 40.5,
+      "balanced_improvement": true
+    },
+    {
+      "cid": null,
+      "name": "METHYL CIS-FERULATE",
+      "similarity": 0.771,
+      "pct_absorption": 89.7,
+      "d_absorption": 12.8,
+      "esol_logS": -1.93,
+      "d_logS": 1.79,
+      "qed": 0.605,
+      "delivery_gain": 39.7,
+      "balanced_improvement": true
+    },
+    {
+      "cid": null,
+      "name": "SODIUM FERULATE",
+      "similarity": 0.743,
+      "pct_absorption": 86.0,
+      "d_absorption": 9.1,
+      "esol_logS": -1.79,
+      "d_logS": 1.93,
+      "qed": 0.715,
+      "delivery_gain": 38.0,
+      "balanced_improvement": true
+    },
+    {
+      "cid": null,
+      "name": "CHEMBL1762214",
+      "similarity": 0.886,
+      "pct_absorption": 87.1,
+      "d_absorption": 10.2,
+      "esol_logS": -2.2,
+      "d_logS": 1.52,
+      "qed": 0.625,
+      "delivery_gain": 33.0,
+      "balanced_improvement": true
+    },
+    {
+      "cid": null,
+      "name": "CHEMBL4638820",
+      "similarity": 0.744,
+      "pct_absorption": 93.0,
+      "d_absorption": 16.1,
+      "esol_logS": -3.16,
+      "d_logS": 0.56,
+      "qed": 0.592,
+      "delivery_gain": 24.5,
+      "balanced_improvement": true
+    },
+    {
+      "cid": null,
+      "name": "CHEMBL3889997",
+      "similarity": 0.738,
+      "pct_absorption": 82.6,
+      "d_absorption": 5.7,
+      "esol_logS": -3.3,
+      "d_logS": 0.42,
+      "qed": 0.626,
+      "delivery_gain": 12.0,
+      "balanced_improvement": true
+    },
+    {
+      "cid": null,
+      "name": "CHEMBL3981143",
+      "similarity": 0.738,
+      "pct_absorption": 82.5,
+      "d_absorption": 5.6,
+      "esol_logS": -3.36,
+      "d_logS": 0.36,
+      "qed": 0.627,
+      "delivery_gain": 11.0,
+      "balanced_improvement": true
+    },
+    {
+      "cid": null,
+      "name": "CHEMBL3892054",
+      "similarity": 0.861,
+      "pct_absorption": 87.1,
+      "d_absorption": 10.2,
+      "esol_logS": -3.68,
+      "d_logS": 0.04,
+      "qed": 0.624,
+      "delivery_gain": 10.8,
+      "balanced_improvement": true
+    },
+    {
+      "cid": null,
+      "name": "CHEMBL3787446",
+      "similarity": 0.765,
+      "pct_absorption": 82.8,
+      "d_absorption": 5.9,
+      "esol_logS": -3.62,
+      "d_logS": 0.1,
+      "qed": 0.796,
+      "delivery_gain": 7.4,
+      "balanced_improvement": true
+    },
+    {
+      "cid": null,
+      "name": "CHEMBL5873958",
+      "similarity": 0.775,
+      "pct_absorption": 82.9,
+      "d_absorption": 6.0,
+      "esol_logS": -3.64,
+      "d_logS": 0.08,
+      "qed": 0.526,
+      "delivery_gain": 7.2,
+      "balanced_improvement": true
+    },
+    {
+      "cid": null,
+      "name": "CHEMBL5775711",
+      "similarity": 0.795,
+      "pct_absorption": 86.0,
+      "d_absorption": 9.1,
+      "esol_logS": -3.92,
+      "d_logS": -0.2,
+      "qed": 0.57,
+      "delivery_gain": 6.1,
+      "balanced_improvement": false
+    },
+    {
+      "cid": null,
+      "name": "CHEMBL1088195",
+      "similarity": 0.861,
+      "pct_absorption": 83.9,
+      "d_absorption": 7.0,
+      "esol_logS": -3.8,
+      "d_logS": -0.08,
+      "qed": 0.58,
+      "delivery_gain": 5.8,
+      "balanced_improvement": false
+    }
+  ]
+}
