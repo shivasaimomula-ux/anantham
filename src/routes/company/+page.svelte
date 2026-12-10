@@ -72,25 +72,53 @@
 </section>
 
 <section class="platform">
-	<div class="wrap pgrid">
-		<div>
-			<span class="eyebrow">The platform</span>
-			<h2 class="display">Ananthsanjeevani — the discovery engine</h2>
-			<p class="muted">
-				Our AI/NLP platform computes, with full provenance, the path from natural sources to
-				molecules, protein targets, disease associations and testable formulations, producing
-				validated product dossiers.
-			</p>
-			<div class="pcta">
-				<a href="/research" class="btn btn-solid">Read the research →</a>
-				<a href="/explore" class="btn btn-ghost">Explore the platform</a>
-			</div>
+	<div class="wrap">
+		<span class="eyebrow">The platform</span>
+		<h2 class="display">Ananthsanjeevani — the discovery engine</h2>
+		<p class="muted pmax">
+			Our AI/NLP platform computes, with full provenance, the path from natural sources to
+			molecules, protein targets, disease associations and testable formulations, producing
+			validated product dossiers.
+		</p>
+		<div class="pcta">
+			<a href="/research" class="btn btn-solid">Read the research →</a>
+			<a href="/explore" class="btn btn-ghost">Explore the platform</a>
 		</div>
-		<div class="teamcard">
-			<div class="tc-h mono">Founding team</div>
-			<div class="ph mono">⟶ Add real founder &amp; advisor names + credentials here. For a DPIIT AI/NLP startup this is the top credibility signal reviewers weigh.</div>
-			<a class="hiring" href="/careers">We're hiring — see careers →</a>
+	</div>
+</section>
+
+<section class="team">
+	<div class="wrap">
+		<div class="shead">
+			<span class="eyebrow">Founding team</span>
+			<h2 class="display">The people behind HERBENZO</h2>
 		</div>
+		<div class="teamgrid">
+			<article class="pcard">
+				<div class="pavatar a1" aria-hidden="true">SM</div>
+				<div class="pbody">
+					<h3 class="display">Shiva Sai Momula</h3>
+					<div class="prole mono">Founder &amp; CEO</div>
+					<p class="muted">
+						A pharmacist with a love for connecting old wisdom and new science. Trained in
+						pharmacy and health science abroad, he started HERBENZO to make trusted Ayurveda
+						available to the world.
+					</p>
+				</div>
+			</article>
+			<article class="pcard">
+				<div class="pavatar a2" aria-hidden="true">SM</div>
+				<div class="pbody">
+					<h3 class="display">Sampath Momula</h3>
+					<div class="prole mono">Co-Founder &amp; Chief Medical Officer</div>
+					<p class="muted">
+						A practicing pediatrician who makes sure every formulation is safe and sound. He
+						brings the care of a doctor to everything HERBENZO creates, especially for families.
+					</p>
+				</div>
+			</article>
+		</div>
+		<a class="hiring" href="/careers">We're hiring — see careers →</a>
 	</div>
 </section>
 
@@ -117,6 +145,79 @@
 		margin: 0 auto;
 		font-size: 1.02rem;
 		line-height: 1.7;
+	}
+
+	.pmax {
+		max-width: 46rem;
+	}
+	.team {
+		padding-block: 2.5rem 4.5rem;
+	}
+	.shead {
+		margin-bottom: 1.8rem;
+	}
+	.teamgrid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.5rem;
+	}
+	.pcard {
+		border: 1px solid var(--ink-3);
+		border-radius: 18px;
+		overflow: hidden;
+		background: var(--ink-2);
+		display: flex;
+		flex-direction: column;
+	}
+	.pavatar {
+		height: 170px;
+		display: grid;
+		place-items: center;
+		font-family: var(--font-display);
+		font-size: 3.6rem;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		color: rgba(18, 58, 40, 0.34);
+	}
+	.pavatar.a1 {
+		background: linear-gradient(150deg, #bfe3c9, #eaf4de);
+	}
+	.pavatar.a2 {
+		background: linear-gradient(150deg, #efe0b0, #d0e8d0);
+	}
+	.pbody {
+		padding: 1.4rem 1.5rem 1.7rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+	.pbody h3 {
+		font-size: 1.5rem;
+	}
+	.prole {
+		color: var(--brass);
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		font-size: 0.72rem;
+		font-weight: 600;
+	}
+	.pbody p {
+		margin: 0.3rem 0 0;
+		line-height: 1.6;
+	}
+	.hiring {
+		display: inline-block;
+		margin-top: 1.7rem;
+		color: var(--jade);
+		font-weight: 600;
+	}
+	@media (max-width: 640px) {
+		.teamgrid {
+			grid-template-columns: 1fr;
+		}
+		.pavatar {
+			height: 150px;
+		}
 	}
 
 	.reg {

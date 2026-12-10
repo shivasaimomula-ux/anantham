@@ -189,9 +189,9 @@
 			<span class="eyebrow">Team &amp; affiliations</span>
 			<h2 class="display">Who builds it</h2>
 			<p class="muted">
-				Founding research team spanning traditional medicine, cheminformatics and software.
+				A founder-led team spanning pharmacy, clinical medicine and computational science.
 			</p>
-			<div class="ph mono">⟶ Add real founder &amp; advisor names, credentials and any institutional / incubator affiliations. This is the single strongest credibility signal for reviewers.</div>
+			<a href="/company" class="btn btn-ghost">Meet the founding team →</a>
 		</div>
 	</div>
 </section>
