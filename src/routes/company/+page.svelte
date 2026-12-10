@@ -24,7 +24,7 @@
 	];
 
 	const charter = [
-		{ h: 'Discovery', p: 'An AI/NLP platform that mines open scientific and literature corpora to map natural bio-actives to protein targets, disease biology and formulations.' },
+		{ h: 'Discovery', p: 'Applies the modern drug-discovery toolkit — literature and evidence mining, cheminformatics and target modeling — to map natural bio-actives to protein targets, disease biology and formulations.' },
 		{ h: 'Formulation', p: 'Route-aware design of evidence-backed formulations for human health — nutraceutical, cosmeceutical and Indian traditional medicine lanes.' },
 		{ h: 'Production & manufacturing', p: 'A vertically-integrated charter spanning plant- and animal-derived natural products for human consumption — from validated formulation to finished product.' }
 	];
@@ -34,14 +34,14 @@
 	<title>Company — HERBENZO</title>
 	<meta
 		name="description"
-		content="HERBENZO Ayurvedic and Herbal Private Limited is a DPIIT-recognised AI & NLP deep-tech startup (DIPP242006) building an AI-native platform for natural bio-active discovery, formulation and production."
+		content="HERBENZO Ayurvedic and Herbal Private Limited is a DPIIT-recognised startup (DIPP242006, AI & NLP sector) bringing the modern drug-discovery toolkit — evidence mining, cheminformatics and target modeling — to natural-product discovery, formulation and production."
 	/>
 </svelte:head>
 
 <section class="chero">
 	<div class="wrap">
 		<div class="eyebrow">Company</div>
-		<h1 class="display">An AI &amp; deep-tech R&amp;D company<br /><em>with a natural-products charter</em></h1>
+		<h1 class="display">Bringing modern drug discovery<br /><em>to natural products</em></h1>
 		<p class="lede muted">
 			HERBENZO is building a science-driven natural-product innovation company. We connect
 			India's traditional medicinal-plant knowledge with modern computational biology, AI and
@@ -56,8 +56,8 @@
 	<div class="wrap">
 		<div class="shead">
 			<span class="eyebrow">Charter</span>
-			<h2 class="display">A broad spectrum, one AI backbone</h2>
-			<p class="muted sub">The company's scope spans discovery through manufacturing of natural products for human consumption — unified by the AI/NLP platform at its core.</p>
+			<h2 class="display">A broad spectrum, one discovery backbone</h2>
+			<p class="muted sub">The company's scope spans discovery through manufacturing of natural products for human consumption — unified by one discovery platform at its core.</p>
 		</div>
 		<div class="cgrid">
 			{#each charter as c, i}
@@ -76,7 +76,7 @@
 		<span class="eyebrow">The platform</span>
 		<h2 class="display">Ananthsanjeevani — the discovery engine</h2>
 		<p class="muted pmax">
-			Our AI/NLP platform computes, with full provenance, the path from natural sources to
+			Our platform computes, with full provenance, the path from natural sources to
 			molecules, protein targets, disease associations and testable formulations, producing
 			validated product dossiers.
 		</p>

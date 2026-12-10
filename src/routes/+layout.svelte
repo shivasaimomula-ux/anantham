@@ -21,7 +21,7 @@
 	<title>HERBENZO — AI-Native Natural-Product Discovery</title>
 	<meta
 		name="description"
-		content="HERBENZO is a DPIIT-recognised AI & NLP deep-tech company. Its AI-native platform resolves natural bio-actives into molecules, protein targets, disease biology and formulations — computed on open scientific data with full provenance."
+		content="HERBENZO is a DPIIT-recognised R&D company (AI & NLP sector) bringing modern drug-discovery methods to natural products — resolving natural bio-actives into molecules, protein targets, disease biology and formulations, computed on open scientific data with full provenance."
 	/>
 	<link rel="icon" type="image/png" href="/herbenzo-mark.png" />
 </svelte:head>
@@ -59,8 +59,9 @@
 						<span class="b2 display">HERBENZO</span>
 					</div>
 					<p class="muted footblurb">
-						An AI/NLP deep-tech company — resolving natural bio-actives into molecules, protein
-						targets and formulations, computed on open scientific data with full provenance.
+						Bringing modern drug discovery to natural products — resolving natural bio-actives
+						into molecules, protein targets and formulations, computed on open scientific data with
+						full provenance.
 					</p>
 				</div>
 				<div class="footcol">

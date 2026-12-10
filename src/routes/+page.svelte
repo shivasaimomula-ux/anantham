@@ -38,12 +38,12 @@
 	<div class="herobg" aria-hidden="true"></div>
 	<div class="wrap herogrid">
 		<div class="herocopy">
-			<div class="eyebrow">AI-native R&amp;D platform · computational natural-product discovery</div>
+			<div class="eyebrow">Bringing modern drug discovery to natural products</div>
 			<h1 class="display">
 				Natural evidence,<br />resolved by AI into<br /><em>validated molecular leads</em>
 			</h1>
 			<p class="lede muted">
-				HERBENZO's AI/NLP engine reads the scientific record and maps natural bio-actives —
+				HERBENZO reads the scientific record and maps natural bio-actives —
 				plant-derived today, broader by design — to their molecules, protein targets, disease biology
 				and formulations. Every claim is traced to its source.
 			</p>

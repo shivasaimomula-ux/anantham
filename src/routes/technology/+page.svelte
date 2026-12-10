@@ -46,12 +46,13 @@
 <section class="thero">
 	<div class="wrap">
 		<div class="eyebrow">Technology</div>
-		<h1 class="display">An AI/NLP stack for<br /><em>scientific evidence at scale</em></h1>
+		<h1 class="display">The drug-discovery stack,<br /><em>applied to natural products</em></h1>
 		<p class="lede muted">
-			HERBENZO is built as an artificial-intelligence and natural-language-processing system: it reads
-			the scientific record, extracts structured evidence, and computes the path from natural
-			bio-actives to protein targets, disease biology and formulations — reproducibly and with
-			full provenance.
+			HERBENZO assembles the tools and pipelines of modern drug discovery — evidence mining from the
+			literature, cheminformatics, structure-based modeling and formulation science — and turns them
+			on natural products: reading the scientific record, extracting structured evidence, and computing
+			the path from bio-actives to protein targets, disease biology and formulations, reproducibly and
+			with full provenance.
 		</p>
 		<div class="tags mono">
 			<span>NLP</span><span>Machine learning</span><span>Cheminformatics</span><span>Real-time data integration</span><span>Molecular docking</span><span>Structure-based modeling</span><span>Formulation science</span>

@@ -56,7 +56,7 @@
 	<title>Research — HERBENZO</title>
 	<meta
 		name="description"
-		content="HERBENZO is an AI-native R&D platform for computational natural-product discovery: a reproducible, provenance-first pipeline from traditional-medicine priors to validated molecular mechanisms and formulations."
+		content="HERBENZO brings modern drug-discovery methods to natural products: a reproducible, provenance-first pipeline from traditional-medicine priors to validated molecular mechanisms and formulations."
 	/>
 </svelte:head>
 
@@ -64,11 +64,11 @@
 	<div class="wrap">
 		<div class="eyebrow">Research &amp; science</div>
 		<h1 class="display">
-			An AI-native R&amp;D platform for<br /><em>computational natural-product discovery</em>
+			An R&amp;D programme bringing<br /><em>modern drug discovery to natural products</em>
 		</h1>
 		<p class="lede muted">
-			HERBENZO is a deep-tech research programme, not a catalogue. We treat centuries of
-			traditional-medicine convergence as a scientific prior and resolve it — live, reproducibly,
+			HERBENZO is a research programme, not a catalogue. We treat centuries of
+			traditional-medicine convergence as a scientific prior and resolve it — reproducibly,
 			and with full provenance — into molecules, protein targets, disease biology and testable
 			formulations. The platform is the instrument; validated mechanisms are the output.
 		</p>
@@ -140,7 +140,7 @@
 <section class="mlsec">
 	<div class="wrap">
 		<div class="shead">
-			<span class="eyebrow">AI &amp; compute roadmap</span>
+			<span class="eyebrow">Models &amp; compute roadmap</span>
 			<h2 class="display">Where the research is compute-bound</h2>
 			<p class="muted sub">The programme below is where HERBENZO scales from live informatics to learned models — the work that needs cloud and accelerated compute.</p>
 		</div>

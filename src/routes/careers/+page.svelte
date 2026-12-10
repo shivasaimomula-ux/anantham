@@ -2,9 +2,9 @@
 	const CAREERS_EMAIL = 'careers@herbenzo.com';
 
 	const values = [
-		{ h: 'Research-led', p: 'We are a DPIIT-recognised deep-tech company. The work is genuine R&D — computational biology, cheminformatics and machine learning — not marketing dressed as science.' },
+		{ h: 'Research-led', p: 'We are a DPIIT-recognised R&D company. The work is genuine — computational biology, cheminformatics and machine learning — not marketing dressed as science.' },
 		{ h: 'Provenance over hype', p: 'Every claim is traceable and labelled hypothesis vs. measured. We would rather say "we don’t know yet" than invent a number. That honesty is the product.' },
-		{ h: 'Broad impact', p: 'Natural bio-actives for human health, from discovery through formulation to production — a wide spectrum with one AI/NLP backbone.' }
+		{ h: 'Broad impact', p: 'Natural bio-actives for human health, from discovery through formulation to production — a wide spectrum with one discovery backbone.' }
 	];
 
 	// Disciplines we grow in — honest areas of interest, not fabricated open reqs.
@@ -25,7 +25,7 @@
 	<title>Careers — HERBENZO</title>
 	<meta
 		name="description"
-		content="Join HERBENZO — a DPIIT-recognised AI & NLP deep-tech startup building an AI-native platform for natural bio-active discovery, formulation and production. Open applications: careers@herbenzo.com."
+		content="Join HERBENZO — a DPIIT-recognised startup (AI & NLP sector) bringing modern drug-discovery methods to natural-product discovery, formulation and production. Open applications: careers@herbenzo.com."
 	/>
 </svelte:head>
 
@@ -34,9 +34,10 @@
 		<div class="eyebrow">Careers</div>
 		<h1 class="display">Build the evidence layer for<br /><em>natural-product science</em></h1>
 		<p class="lede muted">
-			We are an early, research-led team building an AI/NLP platform that turns open scientific
-			evidence into validated bio-actives, targets and formulations. If you want deep-tech problems,
-			real ownership and a high bar for honesty, we would like to hear from you.
+			We are an early, research-led team bringing modern drug-discovery methods to natural products —
+			turning open scientific evidence into validated bio-actives, targets and formulations. If you
+			want hard scientific problems, real ownership and a high bar for honesty, we would like to hear
+			from you.
 		</p>
 		<div class="hcta">
 			<a href={mailto('General')} class="btn btn-solid">Apply — {CAREERS_EMAIL} →</a>
