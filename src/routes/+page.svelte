@@ -56,8 +56,6 @@
 				<span>AI &amp; NLP sector</span>
 				<span class="sep">·</span>
 				<span>Incorporated 2025</span>
-				<span class="sep">·</span>
-				<span>Cert. DIPP242006</span>
 			</div>
 		</div>
 

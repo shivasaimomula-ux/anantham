@@ -95,7 +95,7 @@
 				>
 				<span class="footmeta">
 					<ComputeStatus />
-					<span class="muted mono">DPIIT · DIPP242006 · herbenzo.com</span>
+					<span class="muted mono">herbenzo.com</span>
 				</span>
 			</div>
 		</div>
