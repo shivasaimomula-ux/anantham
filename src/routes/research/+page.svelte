@@ -20,7 +20,7 @@
 			tier: 'In vivo / clinical',
 			state: 'Planned',
 			trl: 'TRL 2–3 → up',
-			body: 'Pharmacology and, for product claims, human studies in the regulated nutraceutical / cosmeceutical / AYUSH-proprietary lanes — not drug trials.'
+			body: 'Pharmacology and, for product claims, human studies in the regulated nutraceutical / cosmeceutical / Indian traditional medicine lanes — not drug trials.'
 		}
 	];
 
@@ -93,7 +93,7 @@
 		</div>
 		<div class="tcard">
 			<div class="k mono">Domain</div>
-			<p>Computational drug &amp; formulation discovery across the <b class="hl">nutraceutical, cosmeceutical and AYUSH-proprietary</b> lanes — structure/function science, not drug claims.</p>
+			<p>Computational drug &amp; formulation discovery across the <b class="hl">nutraceutical, cosmeceutical and Indian traditional medicine</b> lanes — structure/function science, not drug claims.</p>
 		</div>
 	</div>
 </section>
@@ -203,8 +203,8 @@
 			Open to research partners, design partners and validation collaborators.
 		</p>
 		<div class="ccta">
-			<a href="/explore" class="btn btn-solid">See the platform live →</a>
-			<a href="mailto:shiva@herbenzo.com" class="btn btn-ghost">shiva@herbenzo.com</a>
+			<a href="/explore" class="btn btn-solid">Explore the platform →</a>
+			<a href="mailto:hello@herbenzo.com" class="btn btn-ghost">hello@herbenzo.com</a>
 		</div>
 	</div>
 </section>

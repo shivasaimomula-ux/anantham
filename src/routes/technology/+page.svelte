@@ -22,7 +22,7 @@
 	const stack = [
 		{ h: 'Cheminformatics', p: 'In-browser RDKit (WASM) for structure handling, molecular descriptors and drug-likeness — computed on the client, no round-trip.' },
 		{ h: 'Target reasoning', p: 'Goal-first discovery: curated protein-target bundles and mechanisms direct the pipeline toward a hypothesis and show their work.' },
-		{ h: 'Live data integration', p: 'A real-time fan-out across chemical, bioactivity, protein, disease and literature indices — recomputed every query, never served from a stored answer.' },
+		{ h: 'Real-time data integration', p: 'A real-time fan-out across chemical, bioactivity, protein, disease and literature indices — recomputed every query, never served from a stored answer.' },
 		{ h: 'Provenance & clean-room', p: 'Request-scoped context lets the platform strip curated priors and validate a prediction on retrieval alone — and it refuses to present a cached empty as a result.' }
 	];
 
@@ -50,11 +50,11 @@
 		<p class="lede muted">
 			HERBENZO is built as an artificial-intelligence and natural-language-processing system: it reads
 			the scientific record, extracts structured evidence, and computes the path from natural
-			bio-actives to protein targets, disease biology and formulations — live, reproducibly, and with
+			bio-actives to protein targets, disease biology and formulations — reproducibly and with
 			full provenance.
 		</p>
 		<div class="tags mono">
-			<span>NLP</span><span>Machine learning</span><span>Cheminformatics</span><span>Live data integration</span>
+			<span>NLP</span><span>Machine learning</span><span>Cheminformatics</span><span>Real-time data integration</span><span>Molecular docking</span><span>Structure-based modeling</span><span>Formulation science</span>
 		</div>
 	</div>
 </section>

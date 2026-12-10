@@ -197,11 +197,11 @@
 <!-- Hero -->
 <section class="hero">
 	<div class="wrap">
-		<div class="eyebrow">Platform demo · live data</div>
+		<div class="eyebrow">Worked example</div>
 		<h1 class="display">From plant to <em>lead compound</em></h1>
 		<p class="lede muted">
 			Select a medicinal plant and trace its journey — traditional knowledge, bioactive compounds,
-			and the protein targets they engage. Every number is computed live across the platform's
+			and the protein targets they engage. Every number is computed across the platform's
 			integrated data layer. Convergence across independent traditions is a pharmacological signal.
 		</p>
 	</div>
@@ -293,7 +293,7 @@
 						<span class="src">Curated Library record</span>
 					{/if}
 					{#if profile.provenance}
-						· <span class="prov">{profile.provenance.store ? 'served from store' : 'live from source'}{#if profile.provenance.fetchedAt} · {new Date(profile.provenance.fetchedAt).toISOString().slice(0, 10)}{/if}</span>
+						· <span class="prov">{profile.provenance.store ? 'served from store' : 'from source'}{#if profile.provenance.fetchedAt} · {new Date(profile.provenance.fetchedAt).toISOString().slice(0, 10)}{/if}</span>
 					{/if}
 				</div>
 				<p class="blurb muted">{profile.plant.blurb}</p>
@@ -313,7 +313,7 @@
 			{:else}
 				<p class="muted notrad">
 					On-demand species resolved live from the Botanical Index — no curated traditional-use
-					records yet. The compounds and targets below are computed live exactly as for the
+					records yet. The compounds and targets below are computed exactly as for the
 					catalogued plants.
 				</p>
 			{/if}
@@ -346,7 +346,7 @@
 					<CompoundCard compound={c} rank={i + 1} onOpen={openCompound} />
 				{/each}
 			</div>
-			<p class="ranknote mono">Ranked by QED drug-likeness · structures & descriptors computed live in-browser</p>
+			<p class="ranknote mono">Ranked by QED drug-likeness · structures & descriptors computed in-browser</p>
 		{/if}
 	</div>
 </section>

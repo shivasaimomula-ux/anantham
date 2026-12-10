@@ -45,7 +45,7 @@
 			<p class="lede muted">
 				HERBENZO's AI/NLP engine reads the scientific record and maps natural bio-actives —
 				plant-derived today, broader by design — to their molecules, protein targets, disease biology
-				and formulations. Computed live, every claim traced to its source.
+				and formulations. Every claim is traced to its source.
 			</p>
 			<div class="herocta">
 				<a href="/explore" class="btn btn-solid">Launch the explorer →</a>
@@ -64,11 +64,11 @@
 		<div class="heroviz">
 			<div class="vizcard">
 				<div class="vizhead mono">
-					<span class="pill"><span class="dot"></span> Live resolution</span>
+					<span class="pill"><span class="dot"></span> Resolution</span>
 					<span class="vizq">turmeric → lead</span>
 				</div>
 				<DiscoveryGraph />
-				<div class="vizfoot mono">computed live · path traced end to end · nothing stored</div>
+				<div class="vizfoot mono">computed · path traced end to end · nothing stored</div>
 			</div>
 		</div>
 	</div>
@@ -116,7 +116,7 @@
 				functional excipients to design formulations predicted to outperform the traditional
 				preparations they came from.
 			</p>
-			<a href="/explore" class="btn btn-ghost">See a live example →</a>
+			<a href="/explore" class="btn btn-ghost">See an example →</a>
 		</div>
 		<div class="whycard reveal" use:reveal={120}>
 			<div class="wc-h mono">example · turmeric</div>
@@ -125,7 +125,7 @@
 			<div class="wc-row"><span>Protein targets</span><b class="mono">11</b></div>
 			<div class="wc-row"><span>Top target</span><b class="mono">APP → Alzheimer's</b></div>
 			<div class="wc-row"><span>Literature</span><b class="mono">4,212 papers</b></div>
-			<div class="wc-foot mono">all values computed live · not stored</div>
+			<div class="wc-foot mono">all values computed · not stored</div>
 		</div>
 	</div>
 </section>

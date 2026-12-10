@@ -42,7 +42,7 @@
 		<p class="lede muted">
 			HERBENZO is a live orchestration layer over a deep, integrated data layer. A single plant query
 			fans out across the platform's indices, merges the results, and returns one evidence-linked
-			profile. Nothing is a hand-entered figure — each number is computed live at query time.
+			profile. Nothing is a hand-entered figure — each number is computed at query time.
 		</p>
 	</div>
 </section>
@@ -73,7 +73,7 @@
 					<li>Live queries across the platform's integrated data layer</li>
 					<li>Real cheminformatics (validated QED, Lipinski, TPSA and structural alerts)</li>
 					<li>Evidence-scored target and disease links</li>
-					<li>Every figure computed live at query time</li>
+					<li>Every figure computed at query time</li>
 				</ul>
 			</div>
 			<div>

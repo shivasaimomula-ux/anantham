@@ -21,7 +21,7 @@
 	<title>HERBENZO — AI-Native Natural-Product Discovery</title>
 	<meta
 		name="description"
-		content="HERBENZO is a DPIIT-recognised AI & NLP deep-tech company. Its AI-native platform resolves natural bio-actives into molecules, protein targets, disease biology and formulations — computed live on open scientific data with full provenance."
+		content="HERBENZO is a DPIIT-recognised AI & NLP deep-tech company. Its AI-native platform resolves natural bio-actives into molecules, protein targets, disease biology and formulations — computed on open scientific data with full provenance."
 	/>
 	<link rel="icon" type="image/png" href="/herbenzo-mark.png" />
 </svelte:head>
@@ -41,8 +41,7 @@
 			</nav>
 
 			<div class="navright">
-				<span class="pill"><span class="dot"></span> Live data</span>
-				<a href="/explore" class="btn btn-ghost desk">Launch tool</a>
+								<a href="/explore" class="btn btn-ghost desk">Launch tool</a>
 			</div>
 		</div>
 	</header>
@@ -61,7 +60,7 @@
 					</div>
 					<p class="muted footblurb">
 						An AI/NLP deep-tech company — resolving natural bio-actives into molecules, protein
-						targets and formulations, computed live on open scientific data with full provenance.
+						targets and formulations, computed on open scientific data with full provenance.
 					</p>
 				</div>
 				<div class="footcol">
@@ -91,7 +90,7 @@
 				<span class="muted"
 					>© 2026 HERBENZO Ayurvedic and Herbal Private Limited · <a
 						class="footlink"
-						href="mailto:shiva@herbenzo.com">shiva@herbenzo.com</a
+						href="mailto:hello@herbenzo.com">hello@herbenzo.com</a
 					></span
 				>
 				<span class="footmeta">

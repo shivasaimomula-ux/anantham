@@ -10,7 +10,7 @@
 		recognisedBy: 'DPIIT, Ministry of Commerce & Industry, Govt. of India',
 		validUpto: '09 Nov 2035',
 		domain: 'herbenzo.com',
-		email: 'shiva@herbenzo.com'
+		email: 'hello@herbenzo.com'
 	};
 
 	const facts = [
@@ -25,7 +25,7 @@
 
 	const charter = [
 		{ h: 'Discovery', p: 'An AI/NLP platform that mines open scientific and literature corpora to map natural bio-actives to protein targets, disease biology and formulations.' },
-		{ h: 'Formulation', p: 'Route-aware design of evidence-backed formulations for human health — nutraceutical, cosmeceutical and AYUSH-proprietary lanes.' },
+		{ h: 'Formulation', p: 'Route-aware design of evidence-backed formulations for human health — nutraceutical, cosmeceutical and Indian traditional medicine lanes.' },
 		{ h: 'Production & manufacturing', p: 'A vertically-integrated charter spanning plant- and animal-derived natural products for human consumption — from validated formulation to finished product.' }
 	];
 </script>
@@ -43,9 +43,11 @@
 		<div class="eyebrow">Company</div>
 		<h1 class="display">An AI &amp; deep-tech R&amp;D company<br /><em>with a natural-products charter</em></h1>
 		<p class="lede muted">
-			HERBENZO is a DPIIT-recognised deep-tech startup building an AI/NLP platform that turns open
-			scientific evidence into validated bio-actives, targets and formulations for human health —
-			then carries them toward production. Research-led, provenance-first, broad by design.
+			HERBENZO is building a science-driven natural-product innovation company. We connect
+			India's traditional medicinal-plant knowledge with modern computational biology, AI and
+			formulation sciences. Our aim is to identify promising botanical ingredients, evaluate the
+			scientific and regulatory evidence, develop differentiated products, validate them with
+			qualified research partners, and take suitable products to market.
 		</p>
 	</div>
 </section>
@@ -105,15 +107,15 @@
 	<div class="wrap pgrid">
 		<div>
 			<span class="eyebrow">The platform</span>
-			<h2 class="display">Anantam — the discovery engine</h2>
+			<h2 class="display">Ananthsanjeevani — the discovery engine</h2>
 			<p class="muted">
-				Our AI/NLP platform computes, live and with full provenance, the path from natural sources to
-				molecules, protein targets, disease associations and testable formulations. It is live today
-				and producing validated product dossiers.
+				Our AI/NLP platform computes, with full provenance, the path from natural sources to
+				molecules, protein targets, disease associations and testable formulations, producing
+				validated product dossiers.
 			</p>
 			<div class="pcta">
 				<a href="/research" class="btn btn-solid">Read the research →</a>
-				<a href="/explore" class="btn btn-ghost">See it live</a>
+				<a href="/explore" class="btn btn-ghost">Explore the platform</a>
 			</div>
 		</div>
 		<div class="teamcard">

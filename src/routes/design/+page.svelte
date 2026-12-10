@@ -218,7 +218,7 @@
 		{#if dossier.provenance}
 			<div class="provbar {dossier.provenance.mode}">
 				<div class="pbhead mono">
-					<span class="pbmode">{dossier.provenance.mode === 'sandbox' ? '🧪 Sandbox — clean-room' : '🎬 Demo'}</span>
+					<span class="pbmode">{dossier.provenance.mode === 'sandbox' ? '🧪 Sandbox — clean-room' : '🎬 Example'}</span>
 					<span class="pbdot">·</span>compounds: <b>{dossier.provenance.compoundSource === 'lotus-live' ? 'live Botanical Index' : 'curated library'}</b>
 					<span class="pbdot">·</span>{dossier.provenance.freshness === 'live-fresh' ? 'fresh (cache off)' : 'may be cached'}
 				</div>
@@ -370,7 +370,7 @@
 				{#each dossier.literature as l}<span class="litchip mono">{l.term} <b>{l.count.toLocaleString()}</b></span>{/each}
 			</div>
 			<ul class="cav">{#each dossier.caveats as c}<li>{c}</li>{/each}</ul>
-			<p class="prov mono">Generated {new Date(dossier.generatedAt).toISOString().slice(0, 16).replace('T', ' ')} · {dossier.provenance?.mode === 'sandbox' ? 'clean-room (seeding + cache OFF)' : 'demo'} · computed live across the platform's integrated data layer. Molecular identity, binding and literature are live-derived; the target bundle and mechanism are the human-defined hypothesis.</p>
+			<p class="prov mono">Generated {new Date(dossier.generatedAt).toISOString().slice(0, 16).replace('T', ' ')} · {dossier.provenance?.mode === 'sandbox' ? 'clean-room (seeding + cache OFF)' : 'example'} · computed across the platform's integrated data layer. Molecular identity, binding and literature are data-derived; the target bundle and mechanism are the human-defined hypothesis.</p>
 		</section>
 
 		<!-- SAVE & COMPARE -->

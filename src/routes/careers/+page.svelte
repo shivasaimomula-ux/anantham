@@ -12,8 +12,9 @@
 	const areas = [
 		{ t: 'AI / ML & NLP', d: 'Literature-corpus mining, evidence extraction, learned ADMET/PK and target-discovery models.' },
 		{ t: 'Computational biology & cheminformatics', d: 'Target reasoning, structure handling, molecular property prediction, pipeline science.' },
-		{ t: 'Platform & full-stack engineering', d: 'The live discovery platform — data integration, APIs, performance and reliability.' },
-		{ t: 'Formulation & natural-product science', d: 'Route-aware formulation design and the wet-lab validation programme.' }
+		{ t: 'Platform & full-stack engineering', d: 'The discovery platform — data integration, APIs, performance and reliability.' },
+		{ t: 'Formulation & natural-product science', d: 'Route-aware formulation design and the wet-lab validation programme.' },
+		{ t: 'Clinical & traditional-medicine expertise', d: 'Medical doctors (MD / MBBS), Pharm.D / clinical pharmacists and Ayurveda physicians (BAMS) — grounding evidence review, safety and formulation in clinical and classical practice.' }
 	];
 
 	const mailto = (role: string) =>
