@@ -52,38 +52,6 @@
 	</div>
 </section>
 
-<section class="reg">
-	<div class="wrap reggrid">
-		<div class="regcard">
-			<div class="regtop mono">
-				<span class="badge">DPIIT · Startup India</span>
-				<span class="cert">Cert. {entity.dpipp}</span>
-			</div>
-			<dl class="facts">
-				{#each facts as f}
-					<div class="frow">
-						<dt>{f.k}</dt>
-						<dd>{f.v}</dd>
-					</div>
-				{/each}
-			</dl>
-			<p class="verify mono">Recognised as a startup working in the AI Industry and NLP sector · verifiable on the Startup India registry.</p>
-		</div>
-		<div class="regside">
-			<h2 class="display">Registered, recognised, verifiable</h2>
-			<p class="muted">
-				Every legitimacy signal a reviewer checks is real and on record: an incorporated Indian
-				private limited company, a government startup recognition in the <b class="hl">AI &amp; NLP</b>
-				sector, a company domain, and a working domain email. No placeholders where it counts.
-			</p>
-			<div class="contacts mono">
-				<span><span class="cl">Domain</span> {entity.domain}</span>
-				<span><span class="cl">Contact</span> <a href="mailto:{entity.email}">{entity.email}</a></span>
-			</div>
-		</div>
-	</div>
-</section>
-
 <section class="charter">
 	<div class="wrap">
 		<div class="shead">
