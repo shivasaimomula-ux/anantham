@@ -142,7 +142,7 @@
 					<div class="metricnum display">{fmtMetric(m.planned)}</div>
 					<div class="srcname metriclabel">{m.label}</div>
 					<div class="srcrole muted">{m.sub}</div>
-					<div class="srclic mono">{m.current.toLocaleString()} curated · {fmtMetric(m.planned)} in development</div>
+					<div class="srclic mono">in development</div>
 				</div>
 			{/each}
 		</div>
