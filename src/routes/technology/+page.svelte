@@ -1,5 +1,5 @@
 <script lang="ts">
-	// NLP-forward technology page — maps to the DPIIT-recognised AI Industry / NLP sector.
+	// NLP-forward technology page, maps to the DPIIT-recognised AI Industry / NLP sector.
 	// Honest split: what is live today vs. what is on the roadmap.
 	const nlp = [
 		{
@@ -10,7 +10,7 @@
 		{
 			h: 'Evidence extraction & scoring',
 			state: 'Live',
-			p: 'Retrieved text and structured records are reconciled into a scored evidence graph — each edge labelled measured, hypothesis, catalogue or heuristic.'
+			p: 'Retrieved text and structured records are reconciled into a scored evidence graph, each edge labelled measured, hypothesis, catalogue or heuristic.'
 		},
 		{
 			h: 'Learned entity & relation extraction',
@@ -20,10 +20,10 @@
 	];
 
 	const stack = [
-		{ h: 'Cheminformatics', p: 'In-browser RDKit (WASM) for structure handling, molecular descriptors and drug-likeness — computed on the client, no round-trip.' },
+		{ h: 'Cheminformatics', p: 'In-browser RDKit (WASM) for structure handling, molecular descriptors and drug-likeness, computed on the client, no round-trip.' },
 		{ h: 'Target reasoning', p: 'Goal-first discovery: curated protein-target bundles and mechanisms direct the pipeline toward a hypothesis and show their work.' },
-		{ h: 'Real-time data integration', p: 'A real-time fan-out across chemical, bioactivity, protein, disease and literature indices — recomputed every query, never served from a stored answer.' },
-		{ h: 'Provenance & clean-room', p: 'Request-scoped context lets the platform strip curated priors and validate a prediction on retrieval alone — and it refuses to present a cached empty as a result.' }
+		{ h: 'Real-time data integration', p: 'A real-time fan-out across chemical, bioactivity, protein, disease and literature indices, recomputed every query, never served from a stored answer.' },
+		{ h: 'Provenance & clean-room', p: 'Request-scoped context lets the platform strip curated priors and validate a prediction on retrieval alone, and it refuses to present a cached empty as a result.' }
 	];
 
 	const roadmap = [
@@ -36,10 +36,10 @@
 </script>
 
 <svelte:head>
-	<title>Technology — HERBENZO</title>
+	<title>Technology, HERBENZO</title>
 	<meta
 		name="description"
-		content="HERBENZO's technology: an AI/NLP system that reads the scientific record, extracts structured evidence, and computes the path from natural bio-actives to targets, disease biology and formulations — live, reproducibly, with provenance."
+		content="HERBENZO's technology: an AI/NLP system that reads the scientific record, extracts structured evidence, and computes the path from natural bio-actives to targets, disease biology and formulations, live, reproducibly, with provenance."
 	/>
 </svelte:head>
 
@@ -48,8 +48,8 @@
 		<div class="eyebrow">Technology</div>
 		<h1 class="display">The drug-discovery stack,<br /><em>applied to natural products</em></h1>
 		<p class="lede muted">
-			HERBENZO assembles the tools and pipelines of modern drug discovery — evidence mining from the
-			literature, cheminformatics, structure-based modeling and formulation science — and turns them
+			HERBENZO assembles the tools and pipelines of modern drug discovery, evidence mining from the
+			literature, cheminformatics, structure-based modeling and formulation science, and turns them
 			on natural products: reading the scientific record, extracting structured evidence, and computing
 			the path from bio-actives to protein targets, disease biology and formulations, reproducibly and
 			with full provenance.
@@ -65,7 +65,7 @@
 		<div class="shead">
 			<span class="eyebrow">Natural-language processing</span>
 			<h2 class="display">Reading the scientific record</h2>
-			<p class="muted sub">Our DPIIT-recognised sector — the engine turns unstructured scientific text and open records into a scored, traceable evidence graph.</p>
+			<p class="muted sub">Our DPIIT-recognised sector, the engine turns unstructured scientific text and open records into a scored, traceable evidence graph.</p>
 		</div>
 		<div class="ngrid">
 			{#each nlp as n}
@@ -101,7 +101,7 @@
 				<span class="eyebrow">Compute service · live status</span>
 				<p class="muted csnote">
 					The prediction boundary runs either on the dedicated <code>ml-service</code> compute
-					host or on the app&rsquo;s labeled local heuristics — checked live, right now:
+					host or on the app&rsquo;s labeled local heuristics, checked live, right now:
 				</p>
 			</div>
 			<ComputeStatus variant="panel" />
@@ -115,7 +115,7 @@
 			<span class="eyebrow">AI / ML roadmap</span>
 			<h2 class="display">From live informatics to learned models</h2>
 			<p class="muted">
-				The programme below is where the platform scales from real-time retrieval to trained models —
+				The programme below is where the platform scales from real-time retrieval to trained models,
 				the compute-bound work at the core of our R&amp;D. Full method and validation on the research
 				page.
 			</p>

@@ -1,7 +1,7 @@
 // Formulation engine (Phase 2).
 // Diagnoses an API's developability deficiencies, matches functional excipients
 // to each, and scores the resulting formulation against the plain active.
-// Outputs are model estimates for prioritisation — not efficacy claims.
+// Outputs are model estimates for prioritisation, not efficacy claims.
 
 import type { Descriptors } from './chem';
 import type { Developability } from './admet';
@@ -15,7 +15,7 @@ export function diagnose(desc: Descriptors, dev: Developability): Diagnosis[] {
 	// rather than poisoning the severity (and everything downstream).
 	const clamp = (v: number, lo = 0.3, hi = 1) => (Number.isFinite(v) ? Math.max(lo, Math.min(hi, v)) : lo);
 
-	// Solubility — driven by ESOL logS and BCS.
+	// Solubility, driven by ESOL logS and BCS.
 	if (dev.logS < -3.5 || dev.bcs.class === 'II' || dev.bcs.class === 'IV') {
 		out.push({
 			deficiency: 'solubility',
@@ -24,7 +24,7 @@ export function diagnose(desc: Descriptors, dev: Developability): Diagnosis[] {
 			label: DEFICIENCY_LABEL.solubility
 		});
 	}
-	// Permeability — Egan / BCS permeability flag.
+	// Permeability, Egan / BCS permeability flag.
 	if (!dev.bcs.permeable) {
 		out.push({
 			deficiency: 'permeability',
@@ -33,21 +33,21 @@ export function diagnose(desc: Descriptors, dev: Developability): Diagnosis[] {
 			label: DEFICIENCY_LABEL.permeability
 		});
 	}
-	// First-pass metabolism — phenolic actives are glucuronidation-prone.
+	// First-pass metabolism, phenolic actives are glucuronidation-prone.
 	if (desc.hbd >= 2 && desc.aromaticProportion > 0.2) {
 		out.push({
 			deficiency: 'metabolism',
 			severity: clamp(0.4 + desc.hbd * 0.1, 0.4, 0.8),
-			reason: `${desc.hbd} H-bond donors on an aromatic scaffold — prone to intestinal glucuronidation.`,
+			reason: `${desc.hbd} H-bond donors on an aromatic scaffold, prone to intestinal glucuronidation.`,
 			label: DEFICIENCY_LABEL.metabolism
 		});
 	}
-	// Chemical stability — reactive/labile groups flagged by structural alerts.
+	// Chemical stability, reactive/labile groups flagged by structural alerts.
 	if (desc.alerts >= 2) {
 		out.push({
 			deficiency: 'stability',
 			severity: clamp(0.3 + desc.alerts * 0.08, 0.3, 0.7),
-			reason: `${desc.alerts} structural alerts — reactive groups liable to oxidative/chemical degradation.`,
+			reason: `${desc.alerts} structural alerts, reactive groups liable to oxidative/chemical degradation.`,
 			label: DEFICIENCY_LABEL.stability
 		});
 	}
@@ -111,7 +111,7 @@ export function scoreFormulation(diagnoses: Diagnosis[], selectedIds: string[]):
 
 	const baselineNote = diagnoses.length
 		? `Plain active is limited by: ${diagnoses.map((d) => d.label.toLowerCase()).join(', ')}.`
-		: 'This active is already well-behaved (BCS I) — formulation offers limited upside.';
+		: 'This active is already well-behaved (BCS I), formulation offers limited upside.';
 
 	return { coverage, relExposure: rel, perDeficiency, extras, baselineNote };
 }

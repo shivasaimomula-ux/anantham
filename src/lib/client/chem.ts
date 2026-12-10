@@ -120,7 +120,7 @@ function countAromaticAtoms(RDKit: RDKitModule, mol: JSMol): number {
 		if (!m || m === '[]') return 0;
 		{
 			const parsed = JSON.parse(m);
-			// RDKit can return '{}' (not '[]') for zero matches — .length would be
+			// RDKit can return '{}' (not '[]') for zero matches, .length would be
 			// undefined and poison every downstream number (logS, severity, exposure).
 			return Array.isArray(parsed) ? parsed.length : 0;
 		}

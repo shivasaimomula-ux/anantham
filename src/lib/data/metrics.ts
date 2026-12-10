@@ -2,7 +2,7 @@
 //
 // `current` is computed from the platform's own curated index (so it stays honest and
 // updates automatically as the catalogue grows). `planned` is the addressable scale of
-// the integrated data layer the platform expands toward — tune these three figures in
+// the integrated data layer the platform expands toward, tune these three figures in
 // ONE place here; nothing else hard-codes them.
 import { PLANTS } from './plants';
 import { GOALS } from './goals';

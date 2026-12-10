@@ -58,7 +58,7 @@ export type PlantProfile = PlantBase & {
 };
 
 // The platform's dataset roster. LOTUS is only listed when a species was actually
-// resolved live from LOTUS — a curated catalogue plant (e.g. turmeric) never ran a
+// resolved live from LOTUS, a curated catalogue plant (e.g. turmeric) never ran a
 // LOTUS SPARQL query, so claiming it as a source would be false provenance.
 const DATASETS = ['PubChem', 'ChEMBL', 'UniProt', 'Open Targets', 'AlphaFold', 'PubMed'];
 function sourcesFor(slug: string): string[] {
@@ -90,14 +90,14 @@ export function getPlantBase(slug: string): Promise<PlantBase | null> {
 		const plant = await resolvePlant(slug);
 		if (!plant) return null;
 
-		// Natural occurrences only — semi-synthetic derivatives (e.g. artesunate) are
+		// Natural occurrences only, semi-synthetic derivatives (e.g. artesunate) are
 		// excluded so they are never treated as plant constituents.
 		const picks = plant.compounds.filter((c) => !c.derivative).slice(0, 6);
 		const settled = await Promise.allSettled(picks.map((c) => getCompound(c)));
 		const resolved = settled
 			.map((s) => (s.status === 'fulfilled' && s.value ? s.value : null))
 			.filter((x): x is PubChemCompound => !!x);
-		// If NOTHING resolved, PubChem is busy — throw so this empty result is never
+		// If NOTHING resolved, PubChem is busy, throw so this empty result is never
 		// cached (it self-heals on the next request).
 		if (resolved.length === 0) throw new Error(`compound resolution failed for ${slug} (upstream busy)`);
 
@@ -131,7 +131,7 @@ export function getPlantTargets(slug: string): Promise<PlantTargets | null> {
 		const base = await getPlantBase(slug);
 		if (!base || base.compounds.length === 0) throw new Error(`no compounds for ${slug}`);
 
-		// Accumulators the deadline snapshot reads from — built incrementally so a
+		// Accumulators the deadline snapshot reads from, built incrementally so a
 		// timeout still returns everything resolved so far.
 		const edges: Edge[] = [];
 		const targetMap = new Map<string, { prefName: string; score: number; acc: string }>();
@@ -148,7 +148,7 @@ export function getPlantTargets(slug: string): Promise<PlantTargets | null> {
 		});
 
 		const work = (async () => {
-			// Phase A — ChEMBL targets per compound (bounded to 4, tolerant of failure).
+			// Phase A, ChEMBL targets per compound (bounded to 4, tolerant of failure).
 			const picks = base.compounds.slice(0, 4);
 			const chembl = await Promise.allSettled(picks.map((c) => getTargets(c.inchikey, c.name, 3)));
 			picks.forEach((c, i) => {
@@ -168,7 +168,7 @@ export function getPlantTargets(slug: string): Promise<PlantTargets | null> {
 				compoundTargets[c.cid] = refs;
 			});
 
-			// Phase B — enrich the top unique targets (UniProt identity + Open Targets
+			// Phase B, enrich the top unique targets (UniProt identity + Open Targets
 			// diseases). Each pushes as it resolves so the snapshot stays current.
 			const unique = [...targetMap.values()].sort((a, b) => b.score - a.score).slice(0, 10);
 			await Promise.allSettled(
@@ -201,7 +201,7 @@ export function getPlantTargets(slug: string): Promise<PlantTargets | null> {
 		]);
 
 		// If the budget expired with nothing resolved, throw so the empty result is
-		// not cached — the next request retries (ChEMBL slowness is usually transient).
+		// not cached, the next request retries (ChEMBL slowness is usually transient).
 		if (result.partial && result.targets.length === 0) {
 			throw new Error(`target resolution timed out for ${slug} (ChEMBL slow)`);
 		}

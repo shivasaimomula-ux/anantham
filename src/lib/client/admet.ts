@@ -1,9 +1,9 @@
 // Developability / ADMET from physicochemical descriptors.
-// Every model here is published and cited — nothing is invented:
-//   • ESOL aqueous solubility — Delaney, J. Chem. Inf. Comput. Sci. 2004
+// Every model here is published and cited, nothing is invented:
+//   • ESOL aqueous solubility, Delaney, J. Chem. Inf. Comput. Sci. 2004
 //   • Lipinski Ro5 (2001), Veber (2002), Ghose (1999), Egan (2000), Muegge (2001)
-//   • Abbott Bioavailability Score — Martin, J. Med. Chem. 2005 (simplified)
-//   • BCS class — estimated from solubility × passive permeability (physchem proxy)
+//   • Abbott Bioavailability Score, Martin, J. Med. Chem. 2005 (simplified)
+//   • BCS class, estimated from solubility × passive permeability (physchem proxy)
 // These are model estimates to prioritise, not measured values.
 
 import type { Descriptors } from './chem';
@@ -55,10 +55,10 @@ export function developability(d: Descriptors): Developability {
 		cls === 'I'
 			? 'well-behaved: dissolves and permeates'
 			: cls === 'II'
-				? 'solubility-limited — a solubilising formulation helps most'
+				? 'solubility-limited, a solubilising formulation helps most'
 				: cls === 'III'
-					? 'permeability-limited — a permeation enhancer helps most'
-					: 'solubility- and permeability-limited — the hardest case';
+					? 'permeability-limited, a permeation enhancer helps most'
+					: 'solubility- and permeability-limited, the hardest case';
 
 	const veberPass = d.rotb <= 10 && d.psa <= 140;
 	const bioavailabilityScore = veberPass && lipinskiViol <= 1 ? 0.55 : 0.11;

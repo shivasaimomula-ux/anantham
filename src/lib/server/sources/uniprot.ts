@@ -1,4 +1,4 @@
-// UniProt — CC BY 4.0. Canonical protein identity for a target, plus the
+// UniProt, CC BY 4.0. Canonical protein identity for a target, plus the
 // Ensembl gene id used to query Open Targets.
 import { getJSON } from '../http';
 import { cached } from '../cache';

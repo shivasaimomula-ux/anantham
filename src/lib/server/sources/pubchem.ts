@@ -1,10 +1,10 @@
-// PubChem PUG REST — public domain. Compound identity, physicochemical
+// PubChem PUG REST, public domain. Compound identity, physicochemical
 // properties, and 3D structures.
 import { getJSON, getText } from '../http';
 import { cached, createRateLimiter } from '../cache';
 
 const BASE = 'https://pubchem.ncbi.nlm.nih.gov/rest/pug';
-// PubChem caps at ~5 req/sec per IP with no API key — pace well under that.
+// PubChem caps at ~5 req/sec per IP with no API key, pace well under that.
 const pcLimit = createRateLimiter(230);
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const PROPS = 'MolecularFormula,MolecularWeight,XLogP,TPSA,InChIKey,IUPACName,SMILES,ConnectivitySMILES';
@@ -65,7 +65,7 @@ export function getCompound(c: { name: string; cid?: number }): Promise<PubChemC
 		}
 		if (!data || data.Fault) throw new Error(`PubChem ${data?.Fault?.Code ?? 'Fault'}`);
 		const row = data.PropertyTable?.Properties?.[0];
-		if (!row) return null; // genuine "not found" — safe to cache
+		if (!row) return null; // genuine "not found", safe to cache
 		return toCompound(c.name, row);
 	});
 }

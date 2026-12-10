@@ -41,9 +41,9 @@ export type FormulationPlan = {
 	deficiencies: Deficiency[];
 	excipients: ExcipientPick[];
 	coverage: number; // fraction of deficiencies addressed
-	exposureIndex: number; // relative uplift vs raw active — HEURISTIC estimate, directional
+	exposureIndex: number; // relative uplift vs raw active, HEURISTIC estimate, directional
 	exposureBasis: string;
-	priorityBand: 'low' | 'moderate' | 'high'; // qualitative — the honest headline
+	priorityBand: 'low' | 'moderate' | 'high'; // qualitative, the honest headline
 	method: string; // how exposureIndex was produced (heuristic vs learned model)
 	admetMethod: 'model' | 'heuristic' | 'none'; // how the solubility input was produced
 	targetActive: string | null; // the active the formulation is designed AROUND
@@ -59,7 +59,7 @@ type ActiveLike = {
 	xlogp: number | null;
 	tpsa: number | null;
 	formula: string | null;
-	literature: number; // goal-specific co-mentions — proxy for "carries this claim"
+	literature: number; // goal-specific co-mentions, proxy for "carries this claim"
 	hits: { gene: string; pchembl: number | null }[];
 };
 
@@ -71,7 +71,7 @@ const DEFICIENCY_LABEL: Record<DiagKind, string> = {
 	photostability: 'Photo-instability'
 };
 
-// Excipients that make sense for a topical (skin) product — the KB is otherwise
+// Excipients that make sense for a topical (skin) product, the KB is otherwise
 // oral-oriented. Oral uses the whole library.
 const TOPICAL_OK = new Set(['liposome', 'phospholipid', 'hpbcd', 'tocopherol', 'ph-buffer']);
 
@@ -79,15 +79,15 @@ export async function designFormulation(goal: Goal, actives: ActiveLike[]): Prom
 	const route = goal.route;
 	const scoreLead = actives[0] ?? null; // overall top-ranked active (drug-likeness/activity)
 
-	// Formulate around the CLAIM-CARRYING MARKER — the active most documented FOR THIS
-	// GOAL — which for a botanical is frequently NOT the most drug-like molecule. (For
+	// Formulate around the CLAIM-CARRYING MARKER, the active most documented FOR THIS
+	// GOAL, which for a botanical is frequently NOT the most drug-like molecule. (For
 	// Picrorhiza the efficacy markers are the picrosides; the top route-fit active is
 	// the small, permeable minor constituent apocynin, which needs no delivery help.)
 	// A formulation exists to deliver what carries the claim, so that is what we diagnose.
 	const marker = pickMarker(actives) ?? scoreLead;
 
 	// Solubility goes through the ML-ready boundary (trained model when configured,
-	// transparent heuristic otherwise — the result is labeled either way).
+	// transparent heuristic otherwise, the result is labeled either way).
 	const sol = marker ? await predictSolubility(marker.smiles, marker.xlogp, marker.mw) : null;
 	const deficiencies = marker ? diagnose(route, marker, sol) : [];
 
@@ -112,10 +112,10 @@ export async function designFormulation(goal: Goal, actives: ActiveLike[]): Prom
 					marker && evTerm ? coMentionCount(marker.name, evTerm).catch(() => null) : Promise.resolve(null)
 				]);
 				// An oral PK fold-change precedent (e.g. "Meriva ~29× bioavailability")
-				// must NOT be read as a topical claim — flag it when routes differ.
+				// must NOT be read as a topical claim, flag it when routes differ.
 				const precedent = e.precedent ?? null;
 				const oralClaim = precedent ? /bioavailab|×|fold|AUC/i.test(precedent) : false;
-				const precedentCaveat = precedent && oralClaim && route === 'topical' ? 'Oral PK precedent — not transferable to a topical (skin) product.' : null;
+				const precedentCaveat = precedent && oralClaim && route === 'topical' ? 'Oral PK precedent, not transferable to a topical (skin) product.' : null;
 				return {
 					id: e.id,
 					name: e.name,
@@ -154,7 +154,7 @@ export async function designFormulation(goal: Goal, actives: ActiveLike[]): Prom
 	const differs = marker && scoreLead && marker.name !== scoreLead.name;
 	const targetBasis = marker
 		? differs
-			? `Designed around ${marker.name} — the active most documented for this goal (${marker.literature.toLocaleString()} co-mentions) — rather than ${scoreLead?.name}, which ranks higher on drug-likeness but is not the claim-carrying marker. The product's job is to deliver what carries the claim.`
+			? `Designed around ${marker.name}, the active most documented for this goal (${marker.literature.toLocaleString()} co-mentions), rather than ${scoreLead?.name}, which ranks higher on drug-likeness but is not the claim-carrying marker. The product's job is to deliver what carries the claim.`
 			: `Designed around ${marker.name}, the lead active.`
 		: 'No resolvable active to formulate around.';
 
@@ -167,7 +167,7 @@ export async function designFormulation(goal: Goal, actives: ActiveLike[]): Prom
 		exposureIndex,
 		exposureBasis,
 		priorityBand,
-		method: 'Heuristic (potency × severity model) — directional priority only, not a measured or learned fold-change. A learned route-specific PK/skin-permeation model replaces this when ADMET_SERVICE_URL is configured.',
+		method: 'Heuristic (potency × severity model), directional priority only, not a measured or learned fold-change. A learned route-specific PK/skin-permeation model replaces this when ADMET_SERVICE_URL is configured.',
 		admetMethod: sol?.method ?? 'none',
 		targetActive: marker?.name ?? null,
 		targetBasis,
@@ -182,25 +182,25 @@ function diagnose(route: 'topical' | 'oral', a: ActiveLike, sol: Prediction | nu
 	const o = oxygens(a.formula);
 	const polyphenol = o >= 4; // oxygen-rich → likely polyphenolic / oxidation-prone
 
-	// Solubility — from the prediction boundary (model or heuristic, labeled).
+	// Solubility, from the prediction boundary (model or heuristic, labeled).
 	const logS = sol?.value ?? null;
 	if (logS != null && logS < -3.5) {
 		const tag = sol?.method === 'model' ? `model logS ${logS}${sol.uncertainty != null ? ` ±${sol.uncertainty}` : ''}` : `heuristic logS ${logS.toFixed(1)} (reduced ESOL)`;
-		const dom = sol?.inDomain === false ? ' — out of applicability domain, indicative only' : '';
+		const dom = sol?.inDomain === false ? ', out of applicability domain, indicative only' : '';
 		out.push({ kind: 'solubility', label: DEFICIENCY_LABEL.solubility, severity: clamp((-3.5 - logS) / 3), reason: `${tag}${dom}.` });
 	}
 
 	if (route === 'oral') {
-		// Permeability — high polar surface area limits passive permeation.
+		// Permeability, high polar surface area limits passive permeation.
 		if (a.tpsa != null && a.tpsa > 130) out.push({ kind: 'permeability', label: DEFICIENCY_LABEL.permeability, severity: clamp((a.tpsa - 130) / 80 + 0.3, 0.3, 0.9), reason: `TPSA ${a.tpsa.toFixed(0)} Å² limits passive GI permeation.` });
-		// First-pass metabolism — oxygen-rich aromatic actives are glucuronidation-prone.
-		if (polyphenol) out.push({ kind: 'metabolism', label: DEFICIENCY_LABEL.metabolism, severity: 0.6, reason: `Oxygen-rich (${o} O) phenolic scaffold — prone to intestinal glucuronidation/first-pass loss.` });
+		// First-pass metabolism, oxygen-rich aromatic actives are glucuronidation-prone.
+		if (polyphenol) out.push({ kind: 'metabolism', label: DEFICIENCY_LABEL.metabolism, severity: 0.6, reason: `Oxygen-rich (${o} O) phenolic scaffold, prone to intestinal glucuronidation/first-pass loss.` });
 	} else {
-		// Topical — photostability is the critical concern for conjugated polyphenols.
-		if (polyphenol) out.push({ kind: 'photostability', label: DEFICIENCY_LABEL.photostability, severity: 0.7, reason: `Conjugated, oxygen-rich (${o} O) chromophore — degrades under light/UV, the exact exposure a topical faces.` });
+		// Topical, photostability is the critical concern for conjugated polyphenols.
+		if (polyphenol) out.push({ kind: 'photostability', label: DEFICIENCY_LABEL.photostability, severity: 0.7, reason: `Conjugated, oxygen-rich (${o} O) chromophore, degrades under light/UV, the exact exposure a topical faces.` });
 	}
 
-	// Chemical stability — polyphenols oxidise; flag for both routes.
+	// Chemical stability, polyphenols oxidise; flag for both routes.
 	if (polyphenol) out.push({ kind: 'stability', label: DEFICIENCY_LABEL.stability, severity: 0.5, reason: `Polyphenolic active liable to oxidative degradation; needs an antioxidant / pH-controlled vehicle.` });
 
 	return out;
@@ -227,17 +227,17 @@ function complement(goal: Goal, actives: ActiveLike[]): Complementarity {
 
 	// True complementarity requires a SECONDARY active to engage at least one goal
 	// target the lead does not already cover. Two actives hitting the same target are
-	// redundant polypharmacology, not complementary — don't advertise them as such.
+	// redundant polypharmacology, not complementary, don't advertise them as such.
 	const leadCovers = new Set(perActive[0]?.covers ?? []);
 	const complementary = perActive.slice(1).some((a) => a.covers.some((g) => !leadCovers.has(g)));
 
 	let note: string;
 	if (perActive.length <= 1) {
-		note = `A single measured active engages ${distinct}/${total} goal target${distinct === 1 ? '' : 's'} — limited polypharmacology from binding data alone.`;
+		note = `A single measured active engages ${distinct}/${total} goal target${distinct === 1 ? '' : 's'}, limited polypharmacology from binding data alone.`;
 	} else if (complementary) {
-		note = `${perActive.length} actives jointly engage ${distinct}/${total} goal targets, and a secondary active reaches a target the lead does not — genuine multi-active complementarity that a single-molecule drug lacks.`;
+		note = `${perActive.length} actives jointly engage ${distinct}/${total} goal targets, and a secondary active reaches a target the lead does not, genuine multi-active complementarity that a single-molecule drug lacks.`;
 	} else {
-		note = `${perActive.length} measured actives engage the same ${distinct}/${total} goal target${distinct === 1 ? '' : 's'} — overlapping (redundant) coverage, not complementary polypharmacology.`;
+		note = `${perActive.length} measured actives engage the same ${distinct}/${total} goal target${distinct === 1 ? '' : 's'}, overlapping (redundant) coverage, not complementary polypharmacology.`;
 	}
 	return { score, distinctTargets: distinct, totalTargets: total, actives: perActive, complementary, note };
 }
@@ -246,13 +246,13 @@ function rationale(route: 'topical' | 'oral', lead: string, picks: ExcipientPick
 	const top = picks[0]?.name ?? 'a functional carrier';
 	const bandPhrase = band === 'high' ? 'a high' : band === 'moderate' ? 'a moderate' : 'a low';
 	// Only claim an antioxidant / pH-control contribution when such an excipient was
-	// actually selected — never hard-code it into the prose.
+	// actually selected, never hard-code it into the prose.
 	const hasStabiliser = picks.some((p) => p.id === 'tocopherol' || p.id === 'ph-buffer');
 	const stabClause = hasStabiliser ? ', with an antioxidant / pH-control system holding it stable,' : '';
 	if (route === 'topical') {
-		return `${lead} is delivered via ${top.toLowerCase()} so it survives light and reaches the epidermis${stabClause} giving ${bandPhrase} directional priority over the raw extract on a skin-deposition + photostability basis — a qualitative heuristic ranking, not a measured fold-change. ${comp.note}`;
+		return `${lead} is delivered via ${top.toLowerCase()} so it survives light and reaches the epidermis${stabClause} giving ${bandPhrase} directional priority over the raw extract on a skin-deposition + photostability basis, a qualitative heuristic ranking, not a measured fold-change. ${comp.note}`;
 	}
-	return `${lead} is paired with ${top.toLowerCase()} to raise absorption and blunt first-pass loss${stabClause} giving ${bandPhrase} directional priority on an oral-AUC basis over the raw extract — a qualitative heuristic ranking, not a measured value. ${comp.note}`;
+	return `${lead} is paired with ${top.toLowerCase()} to raise absorption and blunt first-pass loss${stabClause} giving ${bandPhrase} directional priority on an oral-AUC basis over the raw extract, a qualitative heuristic ranking, not a measured value. ${comp.note}`;
 }
 
 function excipientDeficiency(k: DiagKind): 'solubility' | 'permeability' | 'metabolism' | 'stability' {

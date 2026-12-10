@@ -1,4 +1,4 @@
-// Functional-excipient knowledge base — the formulation engine's logic layer.
+// Functional-excipient knowledge base, the formulation engine's logic layer.
 //
 // There is no live API for "excipient X improves active Y", so this is a
 // curated, mechanism-based knowledge base drawn from pharmaceutics literature
@@ -31,7 +31,7 @@ export const EXCIPIENTS: Excipient[] = [
 		mechanism: 'Forms a lipid-compatible complex with polyphenols, raising dissolution and membrane partitioning.',
 		potency: 0.9,
 		regulatory: 'GRAS (lecithin)',
-		precedent: 'Meriva® — curcumin phytosome (~29× bioavailability)'
+		precedent: 'Meriva®, curcumin phytosome (~29× bioavailability)'
 	},
 	{
 		id: 'hpbcd',
@@ -138,7 +138,7 @@ export const EXCIPIENTS: Excipient[] = [
 		name: 'Liposomal encapsulation',
 		class: 'Nanocarrier',
 		addresses: ['stability', 'solubility', 'permeability'],
-		mechanism: 'Encloses the active in a phospholipid bilayer — physical protection plus improved uptake.',
+		mechanism: 'Encloses the active in a phospholipid bilayer, physical protection plus improved uptake.',
 		potency: 0.8,
 		regulatory: 'GRAS lipids',
 		precedent: 'Liposomal curcumin / vitamin C'

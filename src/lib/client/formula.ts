@@ -1,6 +1,6 @@
 // Multi-active formula logic (Phase 2, deepened).
 // Combines several actives into one formula and measures how complementary
-// their target coverage is — the network-pharmacology basis of synergy.
+// their target coverage is, the network-pharmacology basis of synergy.
 import type { Diagnosis } from './formulate';
 
 export type ActiveTarget = { gene: string; accession: string; score: number; prefName: string };

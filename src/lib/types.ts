@@ -37,7 +37,7 @@ export type TargetOut = {
 };
 
 // Computed (pre-computed, reproducible) structure-based docking evidence attached
-// to a protein target. PREDICTED affinity in kcal/mol — never a measured Kd/IC50,
+// to a protein target. PREDICTED affinity in kcal/mol, never a measured Kd/IC50,
 // and never a live per-request result.
 export type DockingLigand = { name: string | null; affinity: number; modes: number[] };
 export type DockingEvidence = {

@@ -11,7 +11,7 @@
 	const d = $derived(compound.desc);
 	const cls = $derived(compound.qedClass ?? '');
 	const fmt = (n: number | null | undefined, dp = 1) =>
-		n === null || n === undefined ? '—' : n.toFixed(dp);
+		n === null || n === undefined ? '–' : n.toFixed(dp);
 </script>
 
 <article
@@ -53,12 +53,12 @@
 				<div><dt>MW</dt><dd class="tnum">{fmt(compound.mw)}</dd></div>
 				<div><dt>cLogP</dt><dd class="tnum">{fmt(d?.alogp ?? compound.xlogp)}</dd></div>
 				<div><dt>TPSA</dt><dd class="tnum">{fmt(d?.psa ?? compound.tpsa)}</dd></div>
-				<div><dt>HBD / HBA</dt><dd class="tnum">{d ? `${d.hbd} / ${d.hba}` : '—'}</dd></div>
-				<div><dt>Rot. bonds</dt><dd class="tnum">{d ? d.rotb : '—'}</dd></div>
+				<div><dt>HBD / HBA</dt><dd class="tnum">{d ? `${d.hbd} / ${d.hba}` : '–'}</dd></div>
+				<div><dt>Rot. bonds</dt><dd class="tnum">{d ? d.rotb : '–'}</dd></div>
 				<div>
 					<dt>Lipinski</dt>
 					<dd class="tnum" class:flag={!!d && d.lipinskiViolations > 0}>
-						{d ? (d.lipinskiViolations === 0 ? 'pass' : `${d.lipinskiViolations} viol.`) : '—'}
+						{d ? (d.lipinskiViolations === 0 ? 'pass' : `${d.lipinskiViolations} viol.`) : '–'}
 					</dd>
 				</div>
 			</dl>

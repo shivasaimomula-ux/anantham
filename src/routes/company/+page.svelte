@@ -1,5 +1,5 @@
 <script lang="ts">
-	// Real, verifiable registration facts — from the DPIIT Certificate of Recognition.
+	// Real, verifiable registration facts, from the DPIIT Certificate of Recognition.
 	// Do not alter these without the source document.
 	const entity = {
 		legal: 'HERBENZO Ayurvedic and Herbal Private Limited',
@@ -24,17 +24,17 @@
 	];
 
 	const charter = [
-		{ h: 'Discovery', p: 'Applies the modern drug-discovery toolkit — literature and evidence mining, cheminformatics and target modeling — to map natural bio-actives to protein targets, disease biology and formulations.' },
-		{ h: 'Formulation', p: 'Route-aware design of evidence-backed formulations for human health — nutraceutical, cosmeceutical and Indian traditional medicine lanes.' },
-		{ h: 'Production & manufacturing', p: 'A vertically-integrated charter spanning plant- and animal-derived natural products for human consumption — from validated formulation to finished product.' }
+		{ h: 'Discovery', p: 'Applies the modern drug-discovery toolkit, literature and evidence mining, cheminformatics and target modeling, to map natural bio-actives to protein targets, disease biology and formulations.' },
+		{ h: 'Formulation', p: 'Route-aware design of evidence-backed formulations for human health, nutraceutical, cosmeceutical and Indian traditional medicine lanes.' },
+		{ h: 'Production & manufacturing', p: 'A vertically-integrated charter spanning plant- and animal-derived natural products for human consumption, from validated formulation to finished product.' }
 	];
 </script>
 
 <svelte:head>
-	<title>Company — HERBENZO</title>
+	<title>Company, HERBENZO</title>
 	<meta
 		name="description"
-		content="HERBENZO Ayurvedic and Herbal Private Limited is a DPIIT-recognised startup (DIPP242006, AI & NLP sector) bringing the modern drug-discovery toolkit — evidence mining, cheminformatics and target modeling — to natural-product discovery, formulation and production."
+		content="HERBENZO Ayurvedic and Herbal Private Limited is a DPIIT-recognised startup (DIPP242006, AI & NLP sector) bringing the modern drug-discovery toolkit, evidence mining, cheminformatics and target modeling, to natural-product discovery, formulation and production."
 	/>
 </svelte:head>
 
@@ -57,7 +57,7 @@
 		<div class="shead">
 			<span class="eyebrow">Charter</span>
 			<h2 class="display">A broad spectrum, one discovery backbone</h2>
-			<p class="muted sub">The company's scope spans discovery through manufacturing of natural products for human consumption — unified by one discovery platform at its core.</p>
+			<p class="muted sub">The company's scope spans discovery through manufacturing of natural products for human consumption, unified by one discovery platform at its core.</p>
 		</div>
 		<div class="cgrid">
 			{#each charter as c, i}
@@ -74,7 +74,7 @@
 <section class="platform">
 	<div class="wrap">
 		<span class="eyebrow">The platform</span>
-		<h2 class="display">Ananthsanjeevani — the discovery engine</h2>
+		<h2 class="display">Ananthsanjeevani, the discovery engine</h2>
 		<p class="muted pmax">
 			Our platform computes, with full provenance, the path from natural sources to
 			molecules, protein targets, disease associations and testable formulations, producing
@@ -118,7 +118,7 @@
 				</div>
 			</article>
 		</div>
-		<a class="hiring" href="/careers">We're hiring — see careers →</a>
+		<a class="hiring" href="/careers">We're hiring, see careers →</a>
 	</div>
 </section>
 

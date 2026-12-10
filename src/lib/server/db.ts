@@ -1,7 +1,7 @@
-// Postgres client — the durable "memory" layer. Gated on DATABASE_URL: when it is
+// Postgres client, the durable "memory" layer. Gated on DATABASE_URL: when it is
 // not set (e.g. the current Vercel deploy), db() returns null and every caller
 // falls back to the live fan-out, so v1 keeps working unchanged. Once a DATABASE_URL
-// is configured and the plants are ingested, reads come from here — instant and
+// is configured and the plants are ingested, reads come from here, instant and
 // immune to upstream (ChEMBL/EBI) outages.
 //
 // Reads process.env directly (not $env/dynamic/private) so the same module works

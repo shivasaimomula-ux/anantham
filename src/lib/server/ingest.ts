@@ -20,7 +20,7 @@ export async function ingestPlant(slug: string): Promise<IngestResult> {
 		await writeProfile(base, finalTg);
 		const persistedTargets = finalTg?.targets.length ?? 0;
 		const r: IngestResult = { slug, ok: true, compounds: base.compounds.length, targets: persistedTargets, ms: Date.now() - t0 };
-		await logRun(slug, 'ok', `${r.compounds} compounds, ${persistedTargets} targets${tg?.partial ? ' (targets partial — base only, not persisted)' : ''}`, persistedTargets);
+		await logRun(slug, 'ok', `${r.compounds} compounds, ${persistedTargets} targets${tg?.partial ? ' (targets partial, base only, not persisted)' : ''}`, persistedTargets);
 		return r;
 	} catch (e) {
 		const msg = e instanceof Error ? e.message : String(e);
@@ -32,7 +32,7 @@ export async function ingestPlant(slug: string): Promise<IngestResult> {
 export async function ingestAll(): Promise<IngestResult[]> {
 	const out: IngestResult[] = [];
 	for (const p of PLANTS) {
-		out.push(await ingestPlant(p.slug)); // sequential — polite to upstreams
+		out.push(await ingestPlant(p.slug)); // sequential, polite to upstreams
 	}
 	return out;
 }

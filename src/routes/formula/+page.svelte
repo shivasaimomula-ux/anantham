@@ -31,7 +31,7 @@
 			.map((s) => allActives.find((x) => x.slug === s))
 			.filter((x): x is FormulaActive => !!x);
 		ready = true;
-		// developability needs RDKit — load it non-blocking; panels fill in when ready
+		// developability needs RDKit, load it non-blocking; panels fill in when ready
 		loadRDKit()
 			.then((m) => (rdkit = m))
 			.catch(() => {});
@@ -102,7 +102,7 @@
 	});
 </script>
 
-<svelte:head><title>Formula Designer — HERBENZO</title></svelte:head>
+<svelte:head><title>Formula Designer, HERBENZO</title></svelte:head>
 
 <section class="hero">
 	<div class="wrap">
@@ -151,8 +151,8 @@
 				</div>
 				<p class="synnote muted">
 					{comp.score >= 0.65
-						? 'The actives engage largely distinct targets — broad, complementary coverage rather than piling onto the same site.'
-						: 'The actives overlap heavily on the same targets — more redundant than synergistic; consider a more diverse active.'}
+						? 'The actives engage largely distinct targets, broad, complementary coverage rather than piling onto the same site.'
+						: 'The actives overlap heavily on the same targets, more redundant than synergistic; consider a more diverse active.'}
 				</p>
 				<div class="tgtlist">
 					{#each combined.slice(0, 14) as t}
@@ -229,7 +229,7 @@
 	<!-- excipient options -->
 	{#if recs.length}
 		<section class="wrap excsec">
-			<span class="eyebrow">Shared excipient system — one strategy for the whole formula</span>
+			<span class="eyebrow">Shared excipient system, one strategy for the whole formula</span>
 			<div class="exgrid">
 				{#each recs as rec}
 					<div class="exgroup">
@@ -246,7 +246,7 @@
 					</div>
 				{/each}
 			</div>
-			<p class="disc mono">Model estimates for prioritisation — complementarity and exposure are heuristics over open-data targets, pathways and literature. Not claims of clinical synergy or efficacy.</p>
+			<p class="disc mono">Model estimates for prioritisation, complementarity and exposure are heuristics over open-data targets, pathways and literature. Not claims of clinical synergy or efficacy.</p>
 		</section>
 	{/if}
 {:else}

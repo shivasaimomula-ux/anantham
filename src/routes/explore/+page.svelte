@@ -192,7 +192,7 @@
 	};
 </script>
 
-<svelte:head><title>Explore — HERBENZO</title></svelte:head>
+<svelte:head><title>Explore, HERBENZO</title></svelte:head>
 
 <!-- Hero -->
 <section class="hero">
@@ -200,7 +200,7 @@
 		<div class="eyebrow">Worked example</div>
 		<h1 class="display">From plant to <em>lead compound</em></h1>
 		<p class="lede muted">
-			Select a medicinal plant and trace its journey — traditional knowledge, bioactive compounds,
+			Select a medicinal plant and trace its journey, traditional knowledge, bioactive compounds,
 			and the protein targets they engage. Every number is computed across the platform's
 			integrated data layer. Convergence across independent traditions is a pharmacological signal.
 		</p>
@@ -223,7 +223,7 @@
 			<input
 				class="searchin mono"
 				type="search"
-				placeholder="search {botanicalScale} species — e.g. Azadirachta indica"
+				placeholder="search {botanicalScale} species, e.g. Azadirachta indica"
 				bind:value={searchQ}
 				oninput={onSearchInput}
 				onfocus={() => searchHits.length && (searchOpen = true)}
@@ -312,7 +312,7 @@
 				</div>
 			{:else}
 				<p class="muted notrad">
-					On-demand species resolved live from the Botanical Index — no curated traditional-use
+					On-demand species resolved live from the Botanical Index, no curated traditional-use
 					records yet. The compounds and targets below are computed exactly as for the
 					catalogued plants.
 				</p>
@@ -381,7 +381,7 @@
 									{#if t.docking?.best}
 										<div
 											class="dockchip mono"
-											title="Pre-computed AutoDock Vina docking of the plant actives into this target's pocket — predicted affinity, not a measured Kd. Native control {t.docking.control?.name}: {t.docking.control?.affinity} kcal/mol.{t.docking.caveat ? ' ⚠ ' + t.docking.caveat : ''}"
+											title="Pre-computed AutoDock Vina docking of the plant actives into this target's pocket, predicted affinity, not a measured Kd. Native control {t.docking.control?.name}: {t.docking.control?.affinity} kcal/mol.{t.docking.caveat ? ' ⚠ ' + t.docking.caveat : ''}"
 										>
 											⬡ Vina {t.docking.best.affinity}<span class="docku"> kcal/mol</span>
 											<span class="docktag">{t.docking.caveat ? 'computed ⚠' : 'computed'}</span>
@@ -401,7 +401,7 @@
 					{#if targetsData.targets.some((t) => t.docking?.best)}
 						<p class="legnote docknote mono">
 							⬡ Computed binding = AutoDock Vina docking of the plant actives into the target pocket,
-							pre-computed and reproducible (fixed seed) — a <em>predicted</em> affinity, not a measured
+							pre-computed and reproducible (fixed seed), a <em>predicted</em> affinity, not a measured
 							constant and not resolved live.
 						</p>
 					{/if}
@@ -414,7 +414,7 @@
 			</div>
 		{:else}
 			<p class="muted">
-				Target data couldn't be resolved right now — the bioactivity service is responding slowly. The
+				Target data couldn't be resolved right now, the bioactivity service is responding slowly. The
 				compounds above are live; reload to retry the target network.
 			</p>
 		{/if}
@@ -428,14 +428,14 @@
 			<span class="roman display">IV</span>
 			<div>
 				<h2 class="display">Network Pharmacology</h2>
-				<p class="cap">The pathways this plant's targets collectively engage — synergy, not a single hit</p>
+				<p class="cap">The pathways this plant's targets collectively engage, synergy, not a single hit</p>
 			</div>
 		</div>
 
 		{#if pathways && pathways.pathways.length}
 			<p class="synergy rise">
 				<b class="tnum">{pathways.targets}</b> targets converge on
-				<b class="tnum">{pathways.pathwayCount}</b> enriched pathways — the signature of a
+				<b class="tnum">{pathways.pathwayCount}</b> enriched pathways, the signature of a
 				multi-target, polypharmacological mixture.
 			</p>
 			<div class="pways">
@@ -466,7 +466,7 @@
 <section class="cta">
 	<div class="wrap">
 		<p class="display">
-			This is phase one — discovery. Phase two turns these actives into optimized
+			This is phase one, discovery. Phase two turns these actives into optimized
 			<em>formulations</em>: correlating each API with functional excipients to outperform
 			existing preparations.
 		</p>
@@ -772,7 +772,7 @@
 		color: var(--bone);
 	}
 	.trad li::before {
-		content: '—';
+		content: '–';
 		position: absolute;
 		left: 0;
 		color: var(--c);

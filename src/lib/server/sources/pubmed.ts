@@ -26,7 +26,7 @@ export function litCount(term: string): Promise<LitResult> {
 	});
 }
 
-/** Co-occurrence count: plant AND compound — a crude plant↔compound literature link. */
+/** Co-occurrence count: plant AND compound, a crude plant↔compound literature link. */
 export function coMentionCount(a: string, b: string): Promise<number> {
 	const term = `"${a}" AND "${b}"`;
 	return cached(`pm:co:${term.toLowerCase()}`, 24 * 3600_000, async () => {

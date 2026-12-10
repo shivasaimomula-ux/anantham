@@ -1,6 +1,6 @@
-// openFDA drug-label API — live regulatory precedent for an excipient:
+// openFDA drug-label API, live regulatory precedent for an excipient:
 // how many FDA-approved drug products list it as an inactive ingredient.
-// (This is openFDA SPL labeling, which overlaps with — but is not identical to —
+// (This is openFDA SPL labeling, which overlaps with, but is not identical to —
 // the formal Inactive Ingredient Database max-potency limits.)
 import { getJSON } from '../http';
 import { cached } from '../cache';

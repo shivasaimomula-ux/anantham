@@ -1,9 +1,9 @@
-// Plant catalogue — the cached "LOTUS layer".
+// Plant catalogue, the cached "LOTUS layer".
 //
 // Plant -> compound occurrences are seeded here from LOTUS (naturalproducts.net,
 // CC0) plus well-established phytochemistry. Everything downstream of a compound
 // (physchem properties, protein targets, disease links, literature, structures)
-// is fetched LIVE from open APIs at request time — nothing below the compound
+// is fetched LIVE from open APIs at request time, nothing below the compound
 // name is hard-coded.
 //
 // Traditional-use entries are curated ethnobotanical summaries (not from the live
@@ -19,7 +19,7 @@ export type CatalogCompound = {
 	name: string;
 	/** Optional PubChem CID hint; when absent the name is resolved live. */
 	cid?: number;
-	/** Semi-synthetic derivative (e.g. artesunate) — NOT a natural plant occurrence. */
+	/** Semi-synthetic derivative (e.g. artesunate), NOT a natural plant occurrence. */
 	derivative?: boolean;
 };
 
@@ -61,17 +61,17 @@ export const PLANTS: Plant[] = [
 		scientific: 'Curcuma aromatica',
 		family: 'Zingiberaceae',
 		taxon: { rank: 'species', ncbi: 136220 },
-		blurb: 'Aromatic "wild" turmeric valued as a non-staining, skin-brightening rhizome — curcuminoids layered over a rich sesquiterpene essential oil; the classic de-tan botanical of South-Asian skincare.',
+		blurb: 'Aromatic "wild" turmeric valued as a non-staining, skin-brightening rhizome, curcuminoids layered over a rich sesquiterpene essential oil; the classic de-tan botanical of South-Asian skincare.',
 		traditions: [
 			{
 				system: 'Ayurveda',
 				uses: ['varnya (complexion)', 'skin brightening', 'blemishes & dark marks', 'ubtan skin pastes'],
-				note: 'Vana Haridra / Aranya Haridra — the cosmetic turmeric'
+				note: 'Vana Haridra / Aranya Haridra, the cosmetic turmeric'
 			},
 			{
 				system: 'Siddha',
 				uses: ['de-tanning face packs', 'facial radiance', 'even skin tone', 'bridal "Kasturi Manjal"'],
-				note: 'Non-staining — unlike culinary C. longa'
+				note: 'Non-staining, unlike culinary C. longa'
 			},
 			{
 				system: 'Western',
@@ -100,7 +100,7 @@ export const PLANTS: Plant[] = [
 			{
 				system: 'TCM',
 				uses: ['calming shen', 'fatigue', 'insomnia'],
-				note: 'Modern integrative use — not classical TCM'
+				note: 'Modern integrative use, not classical TCM'
 			},
 			{ system: 'Western', uses: ['stress reduction', 'cognitive function', 'athletic performance', 'sleep support'] }
 		],
@@ -152,17 +152,17 @@ export const PLANTS: Plant[] = [
 		scientific: 'Picrorhiza kurroa',
 		family: 'Plantaginaceae',
 		taxon: { rank: 'species', ncbi: 195120 },
-		blurb: 'A high-altitude Himalayan bitter whose iridoid glycosides — picroside I, picroside II and kutkoside, together standardised as "kutkin" / "picroliv" — are among the most-studied botanical hepatoprotectants. The classical Ayurvedic liver herb Kutki (Katuki).',
+		blurb: 'A high-altitude Himalayan bitter whose iridoid glycosides, picroside I, picroside II and kutkoside, together standardised as "kutkin" / "picroliv", are among the most-studied botanical hepatoprotectants. The classical Ayurvedic liver herb Kutki (Katuki).',
 		traditions: [
 			{
 				system: 'Ayurveda',
 				uses: ['yakrit (liver) support', 'kamala (jaundice)', 'tikta bitter tonic', 'deepana-pachana (digestive fire)', 'jvara (fever)'],
-				note: 'Kutki / Katuki — the classical hepatic & bitter tonic; Tikta rasa'
+				note: 'Kutki / Katuki, the classical hepatic & bitter tonic; Tikta rasa'
 			},
 			{
 				system: 'Unani',
 				uses: ['liver & spleen disorders', 'bitter hepatic tonic', 'fever'],
-				note: 'Kutki — mufarrih and hepatic use'
+				note: 'Kutki, mufarrih and hepatic use'
 			},
 			{
 				system: 'Western',
@@ -190,7 +190,7 @@ export const PLANTS: Plant[] = [
 			{
 				system: 'TCM',
 				uses: ['clearing heat', 'qi regulation'],
-				note: 'Modern integrative use — limited classical TCM record'
+				note: 'Modern integrative use, limited classical TCM record'
 			},
 			{ system: 'Western', uses: ['stress & adaptogen', 'immune support', 'antimicrobial', 'blood-sugar support'] }
 		],

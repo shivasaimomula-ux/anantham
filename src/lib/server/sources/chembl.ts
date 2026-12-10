@@ -1,11 +1,11 @@
-// ChEMBL — CC BY-SA 3.0. Compound → protein-target links.
+// ChEMBL, CC BY-SA 3.0. Compound → protein-target links.
 // Targets come from (a) curated mechanisms of action and (b) measured
 // bioactivities; a 0–1 confidence is derived from pChEMBL potency.
 import { getJSON } from '../http';
 import { cached } from '../cache';
 
 const BASE = 'https://www.ebi.ac.uk/chembl/api/data';
-// ChEMBL/EBI can be slow and flaky — fail a single call fast (the orchestrator's
+// ChEMBL/EBI can be slow and flaky, fail a single call fast (the orchestrator's
 // time budget returns partial results rather than letting one call hang).
 const CHEMBL_OPTS = { timeoutMs: 13000, retries: 1 } as const;
 
@@ -37,10 +37,10 @@ async function resolveChemblId(inchikey: string | null, name: string): Promise<s
 			);
 			if (r.molecules?.[0]) return r.molecules[0].molecule_chembl_id;
 		} catch {
-			/* InChIKey lookup failed — try the name search next */
+			/* InChIKey lookup failed, try the name search next */
 		}
 	}
-	// NOTE: a fetch error here is NOT caught — it propagates so callers (which run
+	// NOTE: a fetch error here is NOT caught, it propagates so callers (which run
 	// under cached()) never store a failure as "not in ChEMBL". A successful but
 	// empty response returns null and IS cacheable (genuine absence).
 	const r = await getJSON<{ molecules?: { molecule_chembl_id: string }[] }>(
@@ -95,7 +95,7 @@ export function targetIdForAccession(acc: string): Promise<string | null> {
 
 export type DirectedHit = { acc: string; chemblTarget: string; pchembl: number; valueNm: number | null; type: string; n: number; lowConfidence: boolean };
 
-// Convert a ChEMBL standard_value to nanomolar using its declared units — never
+// Convert a ChEMBL standard_value to nanomolar using its declared units, never
 // assume nM (ChEMBL mixes nM, µM, M, %, ug.mL-1, …).
 function toNanomolar(value: number | null, units: string | undefined): number | null {
 	if (value == null || !Number.isFinite(value)) return null;
@@ -112,7 +112,7 @@ function toNanomolar(value: number | null, units: string | undefined): number | 
 		case 'pM':
 			return value / 1e3;
 		default:
-			return null; // non-molar units (%, ug.mL-1, ratios) — don't fabricate an nM
+			return null; // non-molar units (%, ug.mL-1, ratios), don't fabricate an nM
 	}
 }
 
@@ -137,7 +137,7 @@ export function directedActivity(inchikey: string | null, name: string, accessio
 			);
 			acts = r.activities ?? [];
 		} catch (e) {
-			// A fetch FAILURE must not be cached as "no activity" — rethrow so the
+			// A fetch FAILURE must not be cached as "no activity", rethrow so the
 			// empty result is never stored (it self-heals on retry). A genuine empty
 			// `acts` (ChEMBL reachable, no records) is cacheable below.
 			throw e;
@@ -182,7 +182,7 @@ export function getTargets(inchikey: string | null, name: string, topN = 4): Pro
 
 			const byTarget = new Map<string, ChemblTarget>();
 
-			// Fetch curated mechanisms and measured bioactivities IN PARALLEL — they
+			// Fetch curated mechanisms and measured bioactivities IN PARALLEL, they
 			// are independent, and ChEMBL latency dominates the whole pipeline.
 			const [mRes, aRes] = await Promise.allSettled([
 				getJSON<{ mechanisms?: { target_chembl_id?: string; mechanism_of_action?: string }[] }>(

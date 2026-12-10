@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { DATASET_METRICS, fmtMetric } from '#lib/data/metrics';
 
-	// Validation ladder — honest TRL framing. in-silico is live today; the wet-lab
+	// Validation ladder, honest TRL framing. in-silico is live today; the wet-lab
 	// tiers are the R&D programme the platform is built to feed.
 	const ladder = [
 		{
@@ -14,36 +14,36 @@
 			tier: 'In vitro',
 			state: 'Next',
 			trl: 'TRL 4',
-			body: 'Target-binding and cell assays that test the mechanisms the platform predicts — the first wet-lab confirmation that a computed plant→target link is real.'
+			body: 'Target-binding and cell assays that test the mechanisms the platform predicts, the first wet-lab confirmation that a computed plant→target link is real.'
 		},
 		{
 			tier: 'In vivo / clinical',
 			state: 'Planned',
 			trl: 'TRL 2–3 → up',
-			body: 'Pharmacology and, for product claims, human studies in the regulated nutraceutical / cosmeceutical / Indian traditional medicine lanes — not drug trials.'
+			body: 'Pharmacology and, for product claims, human studies in the regulated nutraceutical / cosmeceutical / Indian traditional medicine lanes, not drug trials.'
 		}
 	];
 
 	const methods = [
 		{
 			h: 'Convergence as a data signal',
-			p: 'A plant used for the same indication across independent traditions (Ayurveda, TCM, Western herbalism) is treated as a pre-registered, human-scale prior — a hypothesis to resolve mechanistically, not folklore to repeat.'
+			p: 'A plant used for the same indication across independent traditions (Ayurveda, TCM, Western herbalism) is treated as a pre-registered, human-scale prior, a hypothesis to resolve mechanistically, not folklore to repeat.'
 		},
 		{
 			h: 'Live computation, no stored answers',
-			p: 'Every dossier is recomputed against current open databases at query time. Nothing is cached as a result and presented as fact — a reproducibility guarantee most informatics tools cannot make.'
+			p: 'Every dossier is recomputed against current open databases at query time. Nothing is cached as a result and presented as fact, a reproducibility guarantee most informatics tools cannot make.'
 		},
 		{
 			h: 'Provenance & an honesty engine',
-			p: 'Each value is tagged by source class — measured, hypothesis, catalogue or heuristic — and a clean-room mode strips curated priors so a prediction can be validated on retrieval alone. The platform refuses to invent a number it cannot source.'
+			p: 'Each value is tagged by source class, measured, hypothesis, catalogue or heuristic, and a clean-room mode strips curated priors so a prediction can be validated on retrieval alone. The platform refuses to invent a number it cannot source.'
 		},
 		{
 			h: 'Goal-first target reasoning',
-			p: 'Discovery is directed by a therapeutic goal — a curated protein-target bundle and mechanism of action — so the pipeline reasons toward a hypothesis and shows its work, rather than returning an undirected list.'
+			p: 'Discovery is directed by a therapeutic goal, a curated protein-target bundle and mechanism of action, so the pipeline reasons toward a hypothesis and shows its work, rather than returning an undirected list.'
 		}
 	];
 
-	// AI/ML research roadmap — the compute-hungry programme that credits would fund.
+	// AI/ML research roadmap, the compute-hungry programme that credits would fund.
 	const ml = [
 		{ h: 'Learned ADMET & PK models', p: 'Trained predictors for absorption, metabolism, permeability and exposure, replacing today’s heuristic estimates.' },
 		{ h: 'Target-discovery models', p: 'Integrating single-cell and genomic foundation models (e.g. Gemma/C2S-class, TxGemma) to propose and rank novel plant→target hypotheses.' },
@@ -53,7 +53,7 @@
 </script>
 
 <svelte:head>
-	<title>Research — HERBENZO</title>
+	<title>Research, HERBENZO</title>
 	<meta
 		name="description"
 		content="HERBENZO brings modern drug-discovery methods to natural products: a reproducible, provenance-first pipeline from traditional-medicine priors to validated molecular mechanisms and formulations."
@@ -68,8 +68,8 @@
 		</h1>
 		<p class="lede muted">
 			HERBENZO is a research programme, not a catalogue. We treat centuries of
-			traditional-medicine convergence as a scientific prior and resolve it — reproducibly,
-			and with full provenance — into molecules, protein targets, disease biology and testable
+			traditional-medicine convergence as a scientific prior and resolve it, reproducibly,
+			and with full provenance, into molecules, protein targets, disease biology and testable
 			formulations. The platform is the instrument; validated mechanisms are the output.
 		</p>
 		<div class="tags mono">
@@ -83,17 +83,17 @@
 		<div class="tcard accent">
 			<div class="k mono">Research thesis</div>
 			<p>
-				The defensible layer in natural-product medicine is not another brand — it is the
+				The defensible layer in natural-product medicine is not another brand, it is the
 				<b class="hl">reproducible evidence-and-provenance engine</b> beneath all of them. We build it.
 			</p>
 		</div>
 		<div class="tcard">
 			<div class="k mono">Maturity</div>
-			<p><b class="hl">Platform TRL 4–5</b> — validated in a relevant environment, live and producing dossiers. Products TRL 2–3. Pre-revenue, R&amp;D stage.</p>
+			<p><b class="hl">Platform TRL 4–5</b>, validated in a relevant environment, live and producing dossiers. Products TRL 2–3. Pre-revenue, R&amp;D stage.</p>
 		</div>
 		<div class="tcard">
 			<div class="k mono">Domain</div>
-			<p>Computational drug &amp; formulation discovery across the <b class="hl">nutraceutical, cosmeceutical and Indian traditional medicine</b> lanes — structure/function science, not drug claims.</p>
+			<p>Computational drug &amp; formulation discovery across the <b class="hl">nutraceutical, cosmeceutical and Indian traditional medicine</b> lanes, structure/function science, not drug claims.</p>
 		</div>
 	</div>
 </section>
@@ -120,7 +120,7 @@
 		<div class="shead">
 			<span class="eyebrow">Validation framework</span>
 			<h2 class="display">From computed hypothesis to wet-lab evidence</h2>
-			<p class="muted sub">Each tier confirms the last. We state our maturity honestly — the credibility is in the method, not in overclaiming.</p>
+			<p class="muted sub">Each tier confirms the last. We state our maturity honestly, the credibility is in the method, not in overclaiming.</p>
 		</div>
 		<div class="lgrid">
 			{#each ladder as l}
@@ -142,7 +142,7 @@
 		<div class="shead">
 			<span class="eyebrow">Models &amp; compute roadmap</span>
 			<h2 class="display">Where the research is compute-bound</h2>
-			<p class="muted sub">The programme below is where HERBENZO scales from live informatics to learned models — the work that needs cloud and accelerated compute.</p>
+			<p class="muted sub">The programme below is where HERBENZO scales from live informatics to learned models, the work that needs cloud and accelerated compute.</p>
 		</div>
 		<div class="mlgrid">
 			{#each ml as m}
@@ -183,7 +183,7 @@
 			<p class="muted">
 				Peer-facing write-ups of our method and validated product dossiers.
 			</p>
-			<div class="ph mono">⟶ To be published. Add real preprints / technical notes / dossier summaries here — do not list work that does not exist.</div>
+			<div class="ph mono">⟶ To be published. Add real preprints / technical notes / dossier summaries here, do not list work that does not exist.</div>
 		</div>
 		<div class="pcol">
 			<span class="eyebrow">Team &amp; affiliations</span>

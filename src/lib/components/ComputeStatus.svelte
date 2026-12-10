@@ -21,12 +21,12 @@
 			const r = await fetch('/api/compute-status');
 			if (r.ok) s = await r.json();
 		} catch {
-			/* leave s null — we simply show nothing we can't verify */
+			/* leave s null, we simply show nothing we can't verify */
 		}
 		done = true;
 	});
 
-	// Three honest states. "Heuristic mode" is not a failure — it's the app running on
+	// Three honest states. "Heuristic mode" is not a failure, it's the app running on
 	// its labeled local estimates. Only a configured-but-unreachable service is amber.
 	const view = $derived.by(() => {
 		if (!s) return null;
@@ -34,7 +34,7 @@
 			return {
 				tone: 'idle',
 				label: 'Heuristic mode',
-				title: 'No compute service configured — predictions use the app’s labeled local heuristics (estimate:ESOL).',
+				title: 'No compute service configured, predictions use the app’s labeled local heuristics (estimate:ESOL).',
 				detail: 'Predictions use the app’s labeled local heuristics (estimate:ESOL on exact RDKit descriptors). Connect the ml-service compute host to source them from the service.'
 			};
 		if (s.ok)
@@ -47,7 +47,7 @@
 		return {
 			tone: 'warn',
 			label: 'Compute service unreachable',
-			title: 'ADMET_SERVICE_URL is set but /health did not respond (it may be cold-starting) — the app is falling back to its labeled heuristics.',
+			title: 'ADMET_SERVICE_URL is set but /health did not respond (it may be cold-starting), the app is falling back to its labeled heuristics.',
 			detail: 'ADMET_SERVICE_URL is set but /health did not respond (it may be cold-starting). The app is falling back to its labeled heuristics in the meantime.'
 		};
 	});

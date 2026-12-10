@@ -9,13 +9,13 @@
 	const nodes: N[] = [
 		{ id: 'S1', x: 60, y: 230, r: 20, label: 'Turmeric', hot: true, lane: 'source' },
 		{ id: 'C1', x: 205, y: 96, r: 15, label: 'Curcumin', hot: true, lane: 'cpd' },
-		{ id: 'C2', x: 205, y: 230, r: 11, lane: 'cpd' },
-		{ id: 'C3', x: 205, y: 360, r: 11, lane: 'cpd' },
+		{ id: 'C2', x: 205, y: 230, r: 11, label: 'Demethoxycurcumin', lane: 'cpd' },
+		{ id: 'C3', x: 205, y: 360, r: 11, label: 'Bisdemethoxycurcumin', lane: 'cpd' },
 		{ id: 'T1', x: 350, y: 96, r: 15, label: 'APP', hot: true, lane: 'tgt' },
-		{ id: 'T2', x: 350, y: 236, r: 11, lane: 'tgt' },
-		{ id: 'T3', x: 350, y: 360, r: 11, lane: 'tgt' },
+		{ id: 'T2', x: 350, y: 236, r: 11, label: 'MAO-B', lane: 'tgt' },
+		{ id: 'T3', x: 350, y: 360, r: 11, label: 'AKR1B1', lane: 'tgt' },
 		{ id: 'D1', x: 476, y: 96, r: 16, label: "Alzheimer's", hot: true, lane: 'dis' },
-		{ id: 'D2', x: 476, y: 300, r: 12, lane: 'dis' }
+		{ id: 'D2', x: 476, y: 300, r: 12, label: 'Inflammation', lane: 'dis' }
 	];
 
 	const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
@@ -180,11 +180,12 @@
 
 	.nlabel {
 		font-family: var(--font-mono);
-		font-size: 12px;
+		font-size: 10.5px;
 		fill: var(--bone-dim);
-		letter-spacing: 0.02em;
+		letter-spacing: 0.01em;
 	}
 	.nlabel.hot {
+		font-size: 12px;
 		fill: var(--bone);
 		font-weight: 500;
 	}

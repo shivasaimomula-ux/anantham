@@ -1,4 +1,4 @@
-// STRING functional enrichment — network pharmacology for a target-gene set.
+// STRING functional enrichment, network pharmacology for a target-gene set.
 // Returns the pathways/processes a plant's targets collectively light up.
 import { getJSON } from '../http';
 import { cached } from '../cache';

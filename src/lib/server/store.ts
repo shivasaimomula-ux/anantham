@@ -2,7 +2,7 @@
 //
 // Writes come from the ingest layer (live fan-out, run offline). Reads reconstruct
 // the exact PlantBase / PlantTargets payload shapes from normalized rows, with zero
-// third-party calls — so the serving path is instant and outage-proof. Every row
+// third-party calls, so the serving path is instant and outage-proof. Every row
 // carries provenance (source + fetched_at).
 import { db } from './db';
 import type { PlantBase, PlantTargets, CompoundOut, TargetOut, CompoundTargetRef, Edge } from './orchestrate';

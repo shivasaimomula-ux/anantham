@@ -1,6 +1,6 @@
 // Resolve a slug to a Plant descriptor. Seeded catalogue first (curated traditions
 // + known actives); otherwise treat the slug as a scientific name and build the
-// descriptor LIVE from LOTUS (Wikidata) — this is what scales the platform from 6
+// descriptor LIVE from LOTUS (Wikidata), this is what scales the platform from 6
 // plants to anything in LOTUS.
 import { getPlant, type Plant } from '#lib/data/plants';
 import { cached, getRequestContext } from './cache';
@@ -33,7 +33,7 @@ export function resolvePlant(slug: string): Promise<Plant | null> {
 
 	return cached(`resolve:${slug}`, 24 * 3600_000, async () => {
 		// In sandbox we may borrow ONLY the scientific name from the catalogue (a
-		// taxonomic identity fact), never its curated compound list — everything below
+		// taxonomic identity fact), never its curated compound list, everything below
 		// the species name is resolved live.
 		const scientific = getPlant(slug)?.scientific ?? slugToScientific(slug);
 		if (!scientific.includes(' ')) return null; // need a binomial
@@ -44,9 +44,9 @@ export function resolvePlant(slug: string): Promise<Plant | null> {
 			slug,
 			common: taxon.common ?? scientific,
 			scientific,
-			family: taxon.family ?? '—',
+			family: taxon.family ?? '–',
 			taxon: { rank: 'species', wikidata: taxon.wikidata ?? undefined, ncbi: taxon.ncbi ?? undefined },
-			blurb: `Profiled live from LOTUS occurrence data and open chemical databases — ${occ.length} retrieved phytochemical${occ.length === 1 ? '' : 's'} (LOTUS), ranked by reference support. An uncurated retrieval, not a hand-verified constituent list.`,
+			blurb: `Profiled live from LOTUS occurrence data and open chemical databases, ${occ.length} retrieved phytochemical${occ.length === 1 ? '' : 's'} (LOTUS), ranked by reference support. An uncurated retrieval, not a hand-verified constituent list.`,
 			traditions: [], // no curated ethnobotany for on-demand species (Phase 3)
 			compounds: occ.map((o) => ({ name: o.name, cid: o.cid }))
 		} satisfies Plant;

@@ -25,14 +25,14 @@
 	}
 
 	const pipeline = [
-		{ n: 'I', t: 'Source', d: 'Natural source (plant-derived today) — traditional knowledge across Ayurveda, TCM & Western herbalism', src: 'Botanical Index' },
+		{ n: 'I', t: 'Source', d: 'Natural source (plant-derived today), traditional knowledge across Ayurveda, TCM & Western herbalism', src: 'Botanical Index' },
 		{ n: 'II', t: 'Compounds', d: 'Bioactive actives with live drug-likeness & structure', src: 'Chemical Registry' },
 		{ n: 'III', t: 'Targets', d: 'Protein targets with measured binding evidence', src: 'Bioactivity Index · Protein Reference' },
 		{ n: 'IV', t: 'Disease', d: 'Target–disease associations with evidence scores', src: 'Disease Association Index' }
 	];
 </script>
 
-<svelte:head><title>HERBENZO — AI-Native Natural-Product Discovery</title></svelte:head>
+<svelte:head><title>HERBENZO, AI-Native Natural-Product Discovery</title></svelte:head>
 
 <section class="hero">
 	<div class="herobg" aria-hidden="true"></div>
@@ -43,8 +43,8 @@
 				Natural evidence,<br />resolved by AI into<br /><em>validated molecular leads</em>
 			</h1>
 			<p class="lede muted">
-				HERBENZO reads the scientific record and maps natural bio-actives —
-				plant-derived today, broader by design — to their molecules, protein targets, disease biology
+				HERBENZO reads the scientific record and maps natural bio-actives,
+				plant-derived today, broader by design, to their molecules, protein targets, disease biology
 				and formulations. Every claim is traced to its source.
 			</p>
 			<div class="herocta">
@@ -105,12 +105,12 @@
 			<h2 class="display">Traditional use is pre-validated biology</h2>
 			<p class="muted">
 				A plant used for the same condition across Ayurveda, Traditional Chinese Medicine and Western
-				herbalism is a convergence signal — independent human-scale experiments pointing at real
+				herbalism is a convergence signal, independent human-scale experiments pointing at real
 				pharmacology. HERBENZO turns that signal into structured, queryable evidence: the exact
 				compounds, their drug-likeness, the proteins they bind, and the diseases those proteins drive.
 			</p>
 			<p class="muted">
-				<b class="hl">Phase two</b> builds on this foundation — pairing each active (API) with
+				<b class="hl">Phase two</b> builds on this foundation, pairing each active (API) with
 				functional excipients to design formulations predicted to outperform the traditional
 				preparations they came from.
 			</p>

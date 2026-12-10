@@ -8,7 +8,7 @@
 //
 // This is a pragmatic denylist. The principled upgrade (documented in the ML
 // blueprint) is to classify every compound with NPClassifier / ClassyFire and keep
-// only true secondary-metabolite pathways — wire that in via NP_CLASSIFIER_URL.
+// only true secondary-metabolite pathways, wire that in via NP_CLASSIFIER_URL.
 
 // Greek letters spelled out so "β-sitosterol" and "beta-sitosterol" normalise alike.
 const GREEK: Record<string, string> = { 'α': 'alpha', 'β': 'beta', 'γ': 'gamma', 'δ': 'delta', 'ω': 'omega' };
@@ -59,7 +59,7 @@ const PRIMARY_NAMES = new Set(
 		'phenylethyl alcohol', 'squalene', 'phytol', 'tocopherol', 'alpha-tocopherol', 'water',
 		'glycerophosphoethanolamine', 'allantoin',
 		// ubiquitous photosynthetic pigments / carotenoids (leaf background, not a
-		// species signature — lycopene is deliberately NOT here, it IS characteristic)
+		// species signature, lycopene is deliberately NOT here, it IS characteristic)
 		'carotene', 'beta-carotene', 'alpha-carotene', 'lutein', 'zeaxanthin',
 		'violaxanthin', 'neoxanthin', 'chlorophyll', 'chlorophyll a', 'chlorophyll b',
 		'pheophytin', 'beta-carotene',

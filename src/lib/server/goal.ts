@@ -1,6 +1,6 @@
 // Goal-first design engine. Given a goal (target bundle) and a species, it measures
 // which of the plant's actives engage the goal's targets (directed ChEMBL query),
-// ranks them, and — crucially — emits an explicit REASONING CHAIN that states, for
+// ranks them, and, crucially, emits an explicit REASONING CHAIN that states, for
 // the lead active, why each database is consulted and how they connect to produce
 // the result. This is the defensible "show your work" artifact.
 import { resolvePlant } from './resolve';
@@ -13,12 +13,12 @@ import { designFormulation, type FormulationPlan } from './formulate';
 import { getGoal, type Goal } from '#lib/data/goals';
 import { getPlant } from '#lib/data/plants';
 
-// Provenance class for a field in the dossier — the whole point of the clean-room
+// Provenance class for a field in the dossier, the whole point of the clean-room
 // work: a reader (or a reviewer) must always be able to tell what the pipeline
 // INDEPENDENTLY DERIVED from what a human SEEDED or what was served from cache.
 export type SourceClass =
 	| 'derived-live' // computed this request from an open database
-	| 'seeded-hypothesis' // human-defined a priori (the goal's targets + MOA) — NOT evidence
+	| 'seeded-hypothesis' // human-defined a priori (the goal's targets + MOA), NOT evidence
 	| 'seeded-catalogue' // human-curated identity (flagship compound list / traditions)
 	| 'curated-kb' // the excipient knowledge base
 	| 'heuristic'; // a model estimate, not a measurement
@@ -136,7 +136,7 @@ export async function designForGoal(goalId: string, slug: string): Promise<Dossi
 	const rows = scored.filter((x): x is NonNullable<typeof x> => !!x);
 	if (!rows.length) return null;
 
-	// Literature corroboration (lead term) for each compound — one combined count.
+	// Literature corroboration (lead term) for each compound, one combined count.
 	const litLead = goal.litTerms[0];
 	const actives: ActiveScore[] = await Promise.all(
 		rows.map(async (r) => {
@@ -215,7 +215,7 @@ export async function designForGoal(goalId: string, slug: string): Promise<Dossi
 		formulation,
 		literature: litCounts,
 		caveats: goal.caveats,
-		notes: plant.traditions.length === 0 ? ['On-demand species — no curated traditional-use records; the chain below is fully computed from open databases.'] : [],
+		notes: plant.traditions.length === 0 ? ['On-demand species, no curated traditional-use records; the chain below is fully computed from open databases.'] : [],
 		provenance
 	};
 }
@@ -231,15 +231,15 @@ function buildReasoning(goal: Goal, plant: Awaited<ReturnType<typeof resolvePlan
 		question: `Does ${p.common} (${p.scientific}) actually contain ${lead.name}?`,
 		connects: fromLotus ? 'taxon name → compound, via a live Wikidata "found in taxon" (P703) LOTUS query' : 'curated catalogue entry (LOTUS occurrence + established phytochemistry), not a live query',
 		finding: `${lead.name} is recorded as a constituent of ${p.scientific}.`,
-		whyItMatters: 'Establishes the candidate is genuinely present in the plant — the claim starts from a documented occurrence, not an assumption.'
+		whyItMatters: 'Establishes the candidate is genuinely present in the plant, the claim starts from a documented occurrence, not an assumption.'
 	});
 
 	steps.push({
 		database: 'PubChem',
 		question: `What is ${lead.name}'s structure, and is it suited to a ${goal.route} product?`,
-		connects: 'compound name → CID → InChIKey — the structure key that unlocks every downstream database',
+		connects: 'compound name → CID → InChIKey, the structure key that unlocks every downstream database',
 		finding: `CID ${lead.cid}${lead.mw ? `, MW ${lead.mw}` : ''}${lead.xlogp != null ? `, logP ${lead.xlogp}` : ''}${lead.tpsa != null ? `, TPSA ${lead.tpsa}` : ''}.`,
-		whyItMatters: `${goal.route === 'topical' ? 'logP ~2–3.5 and MW < 500 is the skin-permeation sweet spot' : 'MW < 500 and logP < 5 (Lipinski) supports oral absorption'} — route-fit scored ${lead.routeFit}.`,
+		whyItMatters: `${goal.route === 'topical' ? 'logP ~2–3.5 and MW < 500 is the skin-permeation sweet spot' : 'MW < 500 and logP < 5 (Lipinski) supports oral absorption'}, route-fit scored ${lead.routeFit}.`,
 		evidence: { label: 'route fit', value: String(lead.routeFit) }
 	});
 
@@ -249,8 +249,8 @@ function buildReasoning(goal: Goal, plant: Awaited<ReturnType<typeof resolvePlan
 			database: 'ChEMBL',
 			question: `Does ${lead.name} measurably engage the goal target ${boundHit.gene}?`,
 			connects: `InChIKey → ChEMBL molecule; UniProt ${boundHit.acc} → ChEMBL target ${boundHit.chemblTarget}; joined on measured bioactivities`,
-			finding: `${boundHit.type ?? 'IC50'} ${boundHit.valueNm != null ? `${fmtNm(boundHit.valueNm)} ` : ''}(pChEMBL ${boundHit.pchembl}) against ${boundHit.gene}, from ${boundHit.records} measurement${boundHit.records === 1 ? '' : 's'}.${boundHit.lowConfidence ? ' ⚠ single cell-free record — weak evidence, confirm in-house.' : ''}`,
-			whyItMatters: `${boundHit.gene} is ${t?.role ?? 'a goal target'} — a measured interaction here is the core, directly-cited mechanistic evidence for the ${goal.label} claim${boundHit.lowConfidence ? ', but a lone record is a hypothesis to test, not proof' : ''}.`,
+			finding: `${boundHit.type ?? 'IC50'} ${boundHit.valueNm != null ? `${fmtNm(boundHit.valueNm)} ` : ''}(pChEMBL ${boundHit.pchembl}) against ${boundHit.gene}, from ${boundHit.records} measurement${boundHit.records === 1 ? '' : 's'}.${boundHit.lowConfidence ? ' ⚠ single cell-free record, weak evidence, confirm in-house.' : ''}`,
+			whyItMatters: `${boundHit.gene} is ${t?.role ?? 'a goal target'}, a measured interaction here is the core, directly-cited mechanistic evidence for the ${goal.label} claim${boundHit.lowConfidence ? ', but a lone record is a hypothesis to test, not proof' : ''}.`,
 			evidence: { label: `${boundHit.gene} pChEMBL`, value: String(boundHit.pchembl) }
 		});
 	} else {
@@ -259,7 +259,7 @@ function buildReasoning(goal: Goal, plant: Awaited<ReturnType<typeof resolvePlan
 			question: `Does ${lead.name} have measured binding to the goal's enzyme targets?`,
 			connects: 'InChIKey → ChEMBL molecule; UniProt accession → ChEMBL target',
 			finding: 'No direct binding assay found for this compound against the goal targets.',
-			whyItMatters: 'The mechanism then rests on regulatory/literature evidence (below) rather than a measured IC50 — stated honestly, not overclaimed.'
+			whyItMatters: 'The mechanism then rests on regulatory/literature evidence (below) rather than a measured IC50, stated honestly, not overclaimed.'
 		});
 	}
 
@@ -269,17 +269,17 @@ function buildReasoning(goal: Goal, plant: Awaited<ReturnType<typeof resolvePlan
 			database: 'UniProt',
 			question: `What exactly is ${tgt.gene}, and what is its role in the mechanism?`,
 			connects: 'the same UniProt accession names the protein consistently across ChEMBL and Open Targets',
-			finding: `${tgt.name ?? tgt.gene} (${tgt.acc})${tgt.functionNote ? ` — ${tgt.functionNote}` : ''}.`,
-			whyItMatters: `Confirms we are acting on ${tgt.role.toLowerCase()} — the biological step the goal depends on.`
+			finding: `${tgt.name ?? tgt.gene} (${tgt.acc})${tgt.functionNote ? `, ${tgt.functionNote}` : ''}.`,
+			whyItMatters: `Confirms we are acting on ${tgt.role.toLowerCase()}, the biological step the goal depends on.`
 		});
 	}
 
 	steps.push({
 		database: 'PubMed',
 		question: `Is the ${lead.name} × ${goal.litTerms[0]} link independently documented?`,
-		connects: 'free-text co-occurrence — evidence generated outside our computed chain',
+		connects: 'free-text co-occurrence, evidence generated outside our computed chain',
 		finding: `${lead.literature.toLocaleString()} papers co-mention "${lead.name}" and "${goal.litTerms[0]}".`,
-		whyItMatters: 'Independent literature corroborates the mechanism — the claim is precedented, not speculative.',
+		whyItMatters: 'Independent literature corroborates the mechanism, the claim is precedented, not speculative.',
 		evidence: { label: 'papers', value: lead.literature.toLocaleString() }
 	});
 
@@ -297,7 +297,7 @@ function buildReasoning(goal: Goal, plant: Awaited<ReturnType<typeof resolvePlan
 function leadLine(name: string, hits: TargetHit[], rf: number, lit: number, goal: Goal): string {
 	const bound = hits.filter((h) => h.pchembl != null).sort((a, b) => (b.pchembl ?? 0) - (a.pchembl ?? 0))[0];
 	if (bound) return `Measured ${bound.gene} ${bound.type ?? 'inhibitor'} (pChEMBL ${bound.pchembl}); route-fit ${round(rf)}; ${lit.toLocaleString()} papers.`;
-	return `No direct binding to goal targets; route-fit ${round(rf)}; ${lit.toLocaleString()} papers — supporting, not lead.`;
+	return `No direct binding to goal targets; route-fit ${round(rf)}; ${lit.toLocaleString()} papers, supporting, not lead.`;
 }
 
 function routeFit(route: 'topical' | 'oral', mw: number | null, xlogp: number | null, tpsa: number | null): number {

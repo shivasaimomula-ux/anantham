@@ -1,4 +1,4 @@
-// Open Targets Platform — CC0. Target → disease associations with evidence scores.
+// Open Targets Platform, CC0. Target → disease associations with evidence scores.
 import { postJSON } from '../http';
 import { cached } from '../cache';
 

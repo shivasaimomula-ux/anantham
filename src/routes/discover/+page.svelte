@@ -66,14 +66,14 @@
 	};
 </script>
 
-<svelte:head><title>Discover — HERBENZO</title></svelte:head>
+<svelte:head><title>Discover, HERBENZO</title></svelte:head>
 
 <section class="hero">
 	<div class="wrap">
 		<div class="eyebrow">Reverse &amp; convergence search</div>
 		<h1 class="display">Start from the <em>target</em>, not the plant</h1>
 		<p class="lede muted">
-			Ask it backwards: which herbs engage a protein, address a disease, or contain a compound — and
+			Ask it backwards: which herbs engage a protein, address a disease, or contain a compound, and
 			where independent traditions <em>converge</em> on the same indication. Built live across the
 			catalogue.
 		</p>
@@ -151,7 +151,7 @@
 		<span class="n fd">◆</span>
 		<div>
 			<h2 class="display">Cross-tradition convergence</h2>
-			<p class="cap">Indications documented by independent systems — convergence as a pharmacological signal</p>
+			<p class="cap">Indications documented by independent systems, convergence as a pharmacological signal</p>
 		</div>
 	</div>
 	{#if idx}

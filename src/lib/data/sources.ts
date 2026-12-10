@@ -2,7 +2,7 @@
 //
 // The platform presents a single, unified proprietary surface. These maps convert the
 // internal / third-party source names into the names stakeholders see. This is a DISPLAY
-// layer only — backend data-fetching is unchanged and nothing here deletes a source.
+// layer only, backend data-fetching is unchanged and nothing here deletes a source.
 
 export const SOURCE_LABELS: Record<string, string> = {
 	LOTUS: 'Botanical Index',

@@ -81,7 +81,7 @@ export function buildIndex(): Promise<ReverseIndex> {
 		const profiles = settled
 			.filter((s) => s.status === 'fulfilled' && !!s.value)
 			.map((s) => (s as PromiseFulfilledResult<NonNullable<Awaited<ReturnType<typeof getPlantProfile>>>>).value);
-		// Never cache an all-empty index (upstream busy) — let it self-heal.
+		// Never cache an all-empty index (upstream busy), let it self-heal.
 		if (profiles.length === 0) throw new Error('no plant profiles resolved (upstream busy)');
 
 		const byGene: Record<string, HerbHit[]> = {};

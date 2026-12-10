@@ -120,18 +120,18 @@
 		PubMed: 'var(--jade)',
 		'→ Conclusion': 'var(--bone)'
 	};
-	const fmtPc = (p: number | null) => (p == null ? '—' : p.toFixed(2));
+	const fmtPc = (p: number | null) => (p == null ? '–' : p.toFixed(2));
 </script>
 
-<svelte:head><title>Design — HERBENZO</title></svelte:head>
+<svelte:head><title>Design, HERBENZO</title></svelte:head>
 
 <section class="hero">
 	<div class="wrap">
 		<div class="eyebrow">Goal-first design</div>
 		<h1 class="display">From product intent to a <em>defensible dossier</em></h1>
 		<p class="lede muted">
-			Pick a product goal and a plant. The engine runs a <b>target-directed</b> query — measuring the
-			plant's actives against the goal's protein targets — then shows the full reasoning chain across
+			Pick a product goal and a plant. The engine runs a <b>target-directed</b> query, measuring the
+			plant's actives against the goal's protein targets, then shows the full reasoning chain across
 			the platform's data layer, so you can defend exactly why the result holds.
 		</p>
 	</div>
@@ -186,7 +186,7 @@
 			</button>
 			<label class="sbx mono" class:on={sandbox} title="Strip human-seeded compound lists and cache; derive everything live from the Botanical Index. The goal stays as a labelled hypothesis.">
 				<input type="checkbox" bind:checked={sandbox} />
-				Sandbox (clean-room) — no seeding, no cache
+				Sandbox (clean-room), no seeding, no cache
 			</label>
 		</div>
 	</div>
@@ -196,7 +196,7 @@
 {#if status === 'loading'}
 	<div class="wrap"><div class="loading mono"><span class="dot"></span> resolving actives · measuring directed binding · corroborating against the literature…</div></div>
 {:else if status === 'error'}
-	<div class="wrap"><div class="errbox">Couldn't generate — the plant may have no resolvable actives, or an upstream was slow. Try again.</div></div>
+	<div class="wrap"><div class="errbox">Couldn't generate, the plant may have no resolvable actives, or an upstream was slow. Try again.</div></div>
 {:else if status === 'ready' && dossier}
 	<div class="wrap dossier">
 		<!-- header -->
@@ -218,7 +218,7 @@
 		{#if dossier.provenance}
 			<div class="provbar {dossier.provenance.mode}">
 				<div class="pbhead mono">
-					<span class="pbmode">{dossier.provenance.mode === 'sandbox' ? '🧪 Sandbox — clean-room' : '🎬 Example'}</span>
+					<span class="pbmode">{dossier.provenance.mode === 'sandbox' ? '🧪 Sandbox, clean-room' : '🎬 Example'}</span>
 					<span class="pbdot">·</span>compounds: <b>{dossier.provenance.compoundSource === 'lotus-live' ? 'live Botanical Index' : 'curated library'}</b>
 					<span class="pbdot">·</span>{dossier.provenance.freshness === 'live-fresh' ? 'fresh (cache off)' : 'may be cached'}
 				</div>
@@ -243,7 +243,7 @@
 
 		<!-- REASONING CHAIN -->
 		<section class="sec">
-			<h3 class="shead display"><span class="sn">01</span> Reasoning chain — how the evidence connects</h3>
+			<h3 class="shead display"><span class="sn">01</span> Reasoning chain, how the evidence connects</h3>
 			<p class="scap">Each step names the data layer, the join that links it to the chain, the finding, and why it advances the claim.</p>
 			<div class="chain">
 				{#each dossier.reasoning as s, i}
@@ -263,7 +263,7 @@
 
 		<!-- RANKED ACTIVES -->
 		<section class="sec">
-			<h3 class="shead display"><span class="sn">02</span> Ranked actives — directed against the goal's targets</h3>
+			<h3 class="shead display"><span class="sn">02</span> Ranked actives, directed against the goal's targets</h3>
 			<div class="atable">
 				<div class="arow ahead mono">
 					<span>Active</span><span>Target hits (measured)</span><span>Route-fit</span><span>Papers</span><span>Score</span>
@@ -273,7 +273,7 @@
 						<span class="an">{a.name}</span>
 						<span class="ah mono">
 							{#each a.hits.filter((h: any) => h.pchembl != null) as h}
-								<span class="tg" class:lc={h.lowConfidence}>{h.gene} <i>potency {fmtPc(h.pchembl)}</i>{#if h.lowConfidence}<em class="lcm" title="single cell-free record — weak evidence">⚠</em>{/if}</span>
+								<span class="tg" class:lc={h.lowConfidence}>{h.gene} <i>potency {fmtPc(h.pchembl)}</i>{#if h.lowConfidence}<em class="lcm" title="single cell-free record, weak evidence">⚠</em>{/if}</span>
 							{/each}
 							{#if !a.hits.some((h: any) => h.pchembl != null)}<span class="none">no measured binding</span>{/if}
 						</span>
@@ -287,8 +287,8 @@
 
 		<!-- TARGET BUNDLE -->
 		<section class="sec">
-			<h3 class="shead display"><span class="sn">03</span> Target bundle — the goal's mechanism <span class="hypbadge mono">a-priori hypothesis · human-defined</span></h3>
-			<p class="scap">These targets and the mechanism below are the <b>question we set out to test</b>, defined in the goal — not something the pipeline discovered. The measured binding above (section 02) is the independent evidence against them.</p>
+			<h3 class="shead display"><span class="sn">03</span> Target bundle, the goal's mechanism <span class="hypbadge mono">a-priori hypothesis · human-defined</span></h3>
+			<p class="scap">These targets and the mechanism below are the <b>question we set out to test</b>, defined in the goal, not something the pipeline discovered. The measured binding above (section 02) is the independent evidence against them.</p>
 			<div class="tgrid">
 				{#each dossier.targets as t}
 					<div class="tcard">
@@ -301,7 +301,7 @@
 			</div>
 			<div class="moa">
 				{#each dossier.goal.moa as m, i}
-					<div class="ml"><span class="mln mono">{i + 1}</span><div><b>{m.step}</b> — {m.mechanism} <span class="via mono">{m.via.join(' · ')}</span></div></div>
+					<div class="ml"><span class="mln mono">{i + 1}</span><div><b>{m.step}</b>, {m.mechanism} <span class="via mono">{m.via.join(' · ')}</span></div></div>
 				{/each}
 			</div>
 		</section>
@@ -310,7 +310,7 @@
 		<section class="sec">
 			<h3 class="shead display"><span class="sn">04</span> Formulation engine ({dossier.formulation.route})</h3>
 			{#if dossier.formulation.targetActive}
-				<p class="ftarget mono">Designed around <b>{dossier.formulation.targetActive}</b> — {dossier.formulation.targetBasis}</p>
+				<p class="ftarget mono">Designed around <b>{dossier.formulation.targetActive}</b>, {dossier.formulation.targetBasis}</p>
 			{/if}
 			<p class="scap">Solubility: {dossier.formulation.admetMethod === 'model' ? 'learned ADMET model' : 'transparent heuristic (reduced ESOL)'} · exposure index is a directional heuristic, not a measured fold-change.</p>
 			<div class="fhead">
@@ -339,7 +339,7 @@
 						<div class="defr mono">{d.reason}</div>
 					</div>
 				{/each}
-				{#if !dossier.formulation.deficiencies.length}<p class="muted">Lead active is already well-behaved — limited formulation upside.</p>{/if}
+				{#if !dossier.formulation.deficiencies.length}<p class="muted">Lead active is already well-behaved, limited formulation upside.</p>{/if}
 			</div>
 
 			<div class="fh mono fdh">Matched excipients · live regulatory + literature precedent</div>
@@ -380,8 +380,8 @@
 				<button class="btn-solid" onclick={saveDossier} disabled={saveState === 'saving'}>
 					{saveState === 'saving' ? 'Saving…' : saveState === 'saved' ? 'Saved ✓' : 'Save this formulation'}
 				</button>
-				{#if saveState === 'nostore'}<span class="savenote mono">No store configured (set DATABASE_URL) — dossiers still generate live, but can't be saved.</span>{/if}
-				{#if saveState === 'error'}<span class="savenote mono err">Save failed — try again.</span>{/if}
+				{#if saveState === 'nostore'}<span class="savenote mono">No store configured (set DATABASE_URL), dossiers still generate live, but can't be saved.</span>{/if}
+				{#if saveState === 'error'}<span class="savenote mono err">Save failed, try again.</span>{/if}
 			</div>
 			{#if saved.length}
 				<div class="cmp">
@@ -389,7 +389,7 @@
 					{#each saved as s}
 						<div class="cmprow">
 							<span class="cmpsp">{s.species_label}</span>
-							<span>{s.lead ?? '—'}</span>
+							<span>{s.lead ?? '–'}</span>
 							<span class="mono">{s.route}</span>
 							<span class="mono cmpx">~{s.exposure_index}×</span>
 							<span class="mono">{Math.round((s.complementarity ?? 0) * 100)}%</span>
@@ -397,7 +397,7 @@
 						</div>
 					{/each}
 				</div>
-				<p class="scap">Saved formulations for this goal + plant — compare exposure and complementarity across versions.</p>
+				<p class="scap">Saved formulations for this goal + plant, compare exposure and complementarity across versions.</p>
 			{/if}
 		</section>
 	</div>

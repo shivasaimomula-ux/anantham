@@ -5,7 +5,7 @@
     "kind": "pre-computed",
     "live": false,
     "measured": false,
-    "note": "Structure-based docking is a minutes-per-ligand computation, not a live per-request call. These are real AutoDock Vina runs committed as reproducible worked examples (fixed seed) and exported here as reference evidence \u2014 predicted affinities, never measured binding constants."
+    "note": "Structure-based docking is a minutes-per-ligand computation, not a live per-request call. These are real AutoDock Vina runs committed as reproducible worked examples (fixed seed) and exported here as reference evidence, predicted affinities, never measured binding constants."
   },
   "targets": {
     "P15121": {
@@ -80,7 +80,7 @@
       ],
       "caveat": null,
       "generatedAt": "2026-12-09T07:59:02.293444+00:00",
-      "label": "predicted docking affinity (kcal/mol) \u2014 NOT a measured Kd/IC50",
+      "label": "predicted docking affinity (kcal/mol), NOT a measured Kd/IC50",
       "source": "examples/akr1b1/akr1b1-docking.json"
     },
     "P00918": {
@@ -153,9 +153,9 @@
           ]
         }
       ],
-      "caveat": "Zinc metalloenzyme \u2014 AutoDock Vina does not model catalytic-Zn\u00b2\u207a coordination, so it underscores the sulfonamide control (acetazolamide) and the ranking here is indicative only, not a reliable ordering.",
+      "caveat": "Zinc metalloenzyme, AutoDock Vina does not model catalytic-Zn\u00b2\u207a coordination, so it underscores the sulfonamide control (acetazolamide) and the ranking here is indicative only, not a reliable ordering.",
       "generatedAt": "2026-12-09T07:56:39.464860+00:00",
-      "label": "predicted docking affinity (kcal/mol) \u2014 NOT a measured Kd/IC50",
+      "label": "predicted docking affinity (kcal/mol), NOT a measured Kd/IC50",
       "source": "examples/ca2/ca2-docking.json"
     },
     "P35354": {
@@ -230,7 +230,7 @@
       ],
       "caveat": null,
       "generatedAt": "2026-12-09T07:13:37.854423+00:00",
-      "label": "predicted docking affinity (kcal/mol) \u2014 NOT a measured Kd/IC50",
+      "label": "predicted docking affinity (kcal/mol), NOT a measured Kd/IC50",
       "source": "examples/cox2/cox2-docking.json"
     },
     "P05177": {
@@ -285,9 +285,9 @@
           ]
         }
       ],
-      "caveat": "Heme-containing enzyme \u2014 AutoDock Vina does not model heme-iron coordination, so this is binding-pocket docking only (a metabolism/interaction signal) and indicative, not a reliable affinity ordering.",
+      "caveat": "Heme-containing enzyme, AutoDock Vina does not model heme-iron coordination, so this is binding-pocket docking only (a metabolism/interaction signal) and indicative, not a reliable affinity ordering.",
       "generatedAt": "2026-12-09T08:16:43.568774+00:00",
-      "label": "predicted docking affinity (kcal/mol) \u2014 NOT a measured Kd/IC50",
+      "label": "predicted docking affinity (kcal/mol), NOT a measured Kd/IC50",
       "source": "examples/cyp1a2/cyp1a2-docking.json"
     },
     "P20813": {
@@ -324,9 +324,9 @@
           ]
         }
       ],
-      "caveat": "Heme-containing enzyme \u2014 AutoDock Vina does not model heme-iron coordination, so this is binding-pocket docking only (a metabolism/interaction signal) and indicative, not a reliable affinity ordering.",
+      "caveat": "Heme-containing enzyme, AutoDock Vina does not model heme-iron coordination, so this is binding-pocket docking only (a metabolism/interaction signal) and indicative, not a reliable affinity ordering.",
       "generatedAt": "2026-12-09T08:17:28.790783+00:00",
-      "label": "predicted docking affinity (kcal/mol) \u2014 NOT a measured Kd/IC50",
+      "label": "predicted docking affinity (kcal/mol), NOT a measured Kd/IC50",
       "source": "examples/cyp2b6/cyp2b6-docking.json"
     },
     "P27338": {
@@ -401,7 +401,7 @@
       ],
       "caveat": null,
       "generatedAt": "2026-12-09T07:58:09.099407+00:00",
-      "label": "predicted docking affinity (kcal/mol) \u2014 NOT a measured Kd/IC50",
+      "label": "predicted docking affinity (kcal/mol), NOT a measured Kd/IC50",
       "source": "examples/maob/maob-docking.json"
     },
     "P51955": {
@@ -476,7 +476,7 @@
       ],
       "caveat": null,
       "generatedAt": "2026-12-09T07:01:04.229280+00:00",
-      "label": "predicted docking affinity (kcal/mol) \u2014 NOT a measured Kd/IC50",
+      "label": "predicted docking affinity (kcal/mol), NOT a measured Kd/IC50",
       "source": "examples/nek2/nek2-docking.json"
     },
     "P51449": {
@@ -533,7 +533,7 @@
       ],
       "caveat": null,
       "generatedAt": "2026-12-09T08:16:13.878682+00:00",
-      "label": "predicted docking affinity (kcal/mol) \u2014 NOT a measured Kd/IC50",
+      "label": "predicted docking affinity (kcal/mol), NOT a measured Kd/IC50",
       "source": "examples/rorc/rorc-docking.json"
     }
   }

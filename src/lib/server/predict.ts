@@ -1,7 +1,7 @@
 // ML-ready prediction boundary.
 //
 // Physicochemical / ADMET predictions go through here instead of being hard-coded.
-// When ADMET_SERVICE_URL is configured (a Python model microservice — see
+// When ADMET_SERVICE_URL is configured (a Python model microservice, see
 // ml-service/), predictions come from a trained model WITH calibrated uncertainty.
 // Otherwise this returns the legacy heuristic, explicitly labeled method:'heuristic'
 // so the UI never presents an estimate as if it were a measured or learned value.
@@ -31,7 +31,7 @@ export async function predictSolubility(smiles: string | null, xlogp: number | n
 				// The service labels its own method in the version string. Only a trained
 				// model (`model:…`) may be surfaced as method:'model' with an interval; an
 				// `estimate:`/`heuristic` version stays method:'heuristic' no matter that it
-				// came over the wire — the service being connected does not upgrade an
+				// came over the wire, the service being connected does not upgrade an
 				// estimate into a learned prediction.
 				const isModel = /^model:/i.test(version);
 				return {
@@ -48,7 +48,7 @@ export async function predictSolubility(smiles: string | null, xlogp: number | n
 		}
 	}
 	if (xlogp == null || mw == null) return null;
-	// Reduced ESOL (Delaney) — a transparent heuristic, NOT a trained model.
+	// Reduced ESOL (Delaney), a transparent heuristic, NOT a trained model.
 	const logS = 0.16 - 0.63 * xlogp - 0.0062 * mw;
 	return {
 		property: 'logS',

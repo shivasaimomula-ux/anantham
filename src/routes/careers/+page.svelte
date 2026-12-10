@@ -2,30 +2,30 @@
 	const CAREERS_EMAIL = 'careers@herbenzo.com';
 
 	const values = [
-		{ h: 'Research-led', p: 'We are a DPIIT-recognised R&D company. The work is genuine — computational biology, cheminformatics and machine learning — not marketing dressed as science.' },
+		{ h: 'Research-led', p: 'We are a DPIIT-recognised R&D company. The work is genuine, computational biology, cheminformatics and machine learning, not marketing dressed as science.' },
 		{ h: 'Provenance over hype', p: 'Every claim is traceable and labelled hypothesis vs. measured. We would rather say "we don’t know yet" than invent a number. That honesty is the product.' },
-		{ h: 'Broad impact', p: 'Natural bio-actives for human health, from discovery through formulation to production — a wide spectrum with one discovery backbone.' }
+		{ h: 'Broad impact', p: 'Natural bio-actives for human health, from discovery through formulation to production, a wide spectrum with one discovery backbone.' }
 	];
 
-	// Disciplines we grow in — honest areas of interest, not fabricated open reqs.
+	// Disciplines we grow in, honest areas of interest, not fabricated open reqs.
 	// Add specific openings as they are confirmed.
 	const areas = [
 		{ t: 'AI / ML & NLP', d: 'Literature-corpus mining, evidence extraction, learned ADMET/PK and target-discovery models.' },
 		{ t: 'Computational biology & cheminformatics', d: 'Target reasoning, structure handling, molecular property prediction, pipeline science.' },
-		{ t: 'Platform & full-stack engineering', d: 'The discovery platform — data integration, APIs, performance and reliability.' },
+		{ t: 'Platform & full-stack engineering', d: 'The discovery platform, data integration, APIs, performance and reliability.' },
 		{ t: 'Formulation & natural-product science', d: 'Route-aware formulation design and the wet-lab validation programme.' },
-		{ t: 'Clinical & traditional-medicine expertise', d: 'Medical doctors (MD / MBBS), Pharm.D / clinical pharmacists and Ayurveda physicians (BAMS) — grounding evidence review, safety and formulation in clinical and classical practice.' }
+		{ t: 'Clinical & traditional-medicine expertise', d: 'Medical doctors (MD / MBBS), Pharm.D / clinical pharmacists and Ayurveda physicians (BAMS), grounding evidence review, safety and formulation in clinical and classical practice.' }
 	];
 
 	const mailto = (role: string) =>
-		`mailto:${CAREERS_EMAIL}?subject=${encodeURIComponent('Application — ' + role)}`;
+		`mailto:${CAREERS_EMAIL}?subject=${encodeURIComponent('Application, ' + role)}`;
 </script>
 
 <svelte:head>
-	<title>Careers — HERBENZO</title>
+	<title>Careers, HERBENZO</title>
 	<meta
 		name="description"
-		content="Join HERBENZO — a DPIIT-recognised startup (AI & NLP sector) bringing modern drug-discovery methods to natural-product discovery, formulation and production. Open applications: careers@herbenzo.com."
+		content="Join HERBENZO, a DPIIT-recognised startup (AI & NLP sector) bringing modern drug-discovery methods to natural-product discovery, formulation and production. Open applications: careers@herbenzo.com."
 	/>
 </svelte:head>
 
@@ -34,13 +34,13 @@
 		<div class="eyebrow">Careers</div>
 		<h1 class="display">Build the evidence layer for<br /><em>natural-product science</em></h1>
 		<p class="lede muted">
-			We are an early, research-led team bringing modern drug-discovery methods to natural products —
+			We are an early, research-led team bringing modern drug-discovery methods to natural products,
 			turning open scientific evidence into validated bio-actives, targets and formulations. If you
 			want hard scientific problems, real ownership and a high bar for honesty, we would like to hear
 			from you.
 		</p>
 		<div class="hcta">
-			<a href={mailto('General')} class="btn btn-solid">Apply — {CAREERS_EMAIL} →</a>
+			<a href={mailto('General')} class="btn btn-solid">Apply, {CAREERS_EMAIL} →</a>
 			<a href="/company" class="btn btn-ghost">About the company</a>
 		</div>
 	</div>
@@ -86,11 +86,11 @@
 	<div class="wrap">
 		<h2 class="display">Don't see your exact role?</h2>
 		<p class="muted">
-			We're small and growing — if you're excellent and the mission fits, reach out anyway. Internships
+			We're small and growing, if you're excellent and the mission fits, reach out anyway. Internships
 			and research collaborations welcome too.
 		</p>
 		<div class="octa">
-			<a href={mailto('General — open application')} class="btn btn-solid">Email {CAREERS_EMAIL} →</a>
+			<a href={mailto('General, open application')} class="btn btn-solid">Email {CAREERS_EMAIL} →</a>
 		</div>
 		<p class="note mono">Include a short note on what you'd work on and a link to your work (GitHub, papers, portfolio).</p>
 	</div>

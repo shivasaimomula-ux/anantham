@@ -9,7 +9,7 @@
 		{
 			n: '02',
 			t: 'Characterise each active',
-			d: 'Every compound is resolved in the Chemical Registry for identity, formula and physicochemistry. An in-browser cheminformatics engine computes QED drug-likeness, Lipinski rules, TPSA and 116 structural alerts, and draws the 2D structure — nothing is a stored value.',
+			d: 'Every compound is resolved in the Chemical Registry for identity, formula and physicochemistry. An in-browser cheminformatics engine computes QED drug-likeness, Lipinski rules, TPSA and 116 structural alerts, and draws the 2D structure, nothing is a stored value.',
 			tag: 'Chemical Registry'
 		},
 		{
@@ -21,7 +21,7 @@
 		{
 			n: '04',
 			t: 'Link to disease',
-			d: 'Each target is queried against the Disease Association Index for its strongest disease associations and evidence scores — the bridge from molecule to indication.',
+			d: 'Each target is queried against the Disease Association Index for its strongest disease associations and evidence scores, the bridge from molecule to indication.',
 			tag: 'Disease Association Index'
 		},
 		{
@@ -33,7 +33,7 @@
 	];
 </script>
 
-<svelte:head><title>How It Works — HERBENZO</title></svelte:head>
+<svelte:head><title>How It Works, HERBENZO</title></svelte:head>
 
 <section class="hero">
 	<div class="wrap">
@@ -42,7 +42,7 @@
 		<p class="lede muted">
 			HERBENZO is a live orchestration layer over a deep, integrated data layer. A single plant query
 			fans out across the platform's indices, merges the results, and returns one evidence-linked
-			profile. Nothing is a hand-entered figure — each number is computed at query time.
+			profile. Nothing is a hand-entered figure, each number is computed at query time.
 		</p>
 	</div>
 </section>
@@ -188,7 +188,7 @@
 		color: var(--good);
 	}
 	.warn li::before {
-		content: '—';
+		content: '–';
 		position: absolute;
 		left: 0;
 		color: var(--warn);

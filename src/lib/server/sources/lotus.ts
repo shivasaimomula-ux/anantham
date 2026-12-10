@@ -1,4 +1,4 @@
-// LOTUS (naturalproducts.net) via Wikidata — plant → compound occurrences, CC0.
+// LOTUS (naturalproducts.net) via Wikidata, plant → compound occurrences, CC0.
 // This is what lets ANY species be profiled, not just the seeded catalogue.
 // Wikidata hosts the LOTUS dataset: P703 "found in taxon", P235 InChIKey,
 // P662 PubChem CID, P225 taxon name, P1843 common name, P171 parent taxon.
@@ -54,7 +54,7 @@ export function lotusOccurrences(scientific: string, limit = 10): Promise<LotusC
 		}
 
 		// Deduplicate on the InChIKey connectivity block (merges salts/stereoisomers/
-		// charge variants — the reason "phenol" appeared twice for neem) and drop
+		// charge variants, the reason "phenol" appeared twice for neem) and drop
 		// ubiquitous primary metabolites so secondary metabolites surface.
 		const seen = new Set<string>();
 		const out: LotusCompound[] = [];

@@ -6,14 +6,14 @@ type Entry<T> = { value: T; expires: number };
 const store = new Map<string, Entry<unknown>>();
 const inflight = new Map<string, Promise<unknown>>();
 
-// Cache namespace — bump this whenever a cached payload's SHAPE changes, so old
+// Cache namespace, bump this whenever a cached payload's SHAPE changes, so old
 // entries can never be served against new code (the staleness class of bug).
 const CACHE_VERSION = 'v3';
 
 // ── Request-scoped context ────────────────────────────────────────────────────
 // Carries per-request flags WITHOUT threading them through every function signature.
-//   sandbox  — clean-room mode: ignore human-seeded catalogue entries; resolve live.
-//   noCache  — never read OR write the cache (force a fresh derivation this request).
+//   sandbox , clean-room mode: ignore human-seeded catalogue entries; resolve live.
+//   noCache , never read OR write the cache (force a fresh derivation this request).
 // Both are consulted implicitly by cached() and resolvePlant(), so a single wrap at
 // the request boundary flips the whole pipeline into clean-room behaviour.
 export type RequestContext = { sandbox?: boolean; noCache?: boolean };
@@ -27,7 +27,7 @@ export function getRequestContext(): RequestContext | undefined {
 }
 
 export async function cached<T>(rawKey: string, ttlMs: number, fn: () => Promise<T>): Promise<T> {
-	// Clean-room: no read, no write, no in-flight sharing — every value is derived
+	// Clean-room: no read, no write, no in-flight sharing, every value is derived
 	// fresh this request so a cached prior can never masquerade as a live finding.
 	if (als.getStore()?.noCache) return fn();
 

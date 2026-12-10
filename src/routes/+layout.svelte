@@ -18,10 +18,10 @@
 </script>
 
 <svelte:head>
-	<title>HERBENZO — AI-Native Natural-Product Discovery</title>
+	<title>HERBENZO, AI-Native Natural-Product Discovery</title>
 	<meta
 		name="description"
-		content="HERBENZO is a DPIIT-recognised R&D company (AI & NLP sector) bringing modern drug-discovery methods to natural products — resolving natural bio-actives into molecules, protein targets, disease biology and formulations, computed on open scientific data with full provenance."
+		content="HERBENZO is a DPIIT-recognised R&D company (AI & NLP sector) bringing modern drug-discovery methods to natural products, resolving natural bio-actives into molecules, protein targets, disease biology and formulations, computed on open scientific data with full provenance."
 	/>
 	<link rel="icon" type="image/png" href="/herbenzo-mark.png" />
 </svelte:head>
@@ -59,7 +59,7 @@
 						<span class="b2 display">HERBENZO</span>
 					</div>
 					<p class="muted footblurb">
-						Bringing modern drug discovery to natural products — resolving natural bio-actives
+						Bringing modern drug discovery to natural products, resolving natural bio-actives
 						into molecules, protein targets and formulations, computed on open scientific data with
 						full provenance.
 					</p>

@@ -101,7 +101,7 @@
 	const expPct = (rel: number) => (Math.log10(Math.max(1, rel)) / Math.log10(30)) * 100;
 </script>
 
-<svelte:head><title>Formulate — HERBENZO</title></svelte:head>
+<svelte:head><title>Formulate, HERBENZO</title></svelte:head>
 
 <section class="hero">
 	<div class="wrap">
@@ -109,7 +109,7 @@
 		<h1 class="display">Engineer the <em>formulation</em>, not just the molecule</h1>
 		<p class="lede muted">
 			Pick an active, see exactly why the plain compound underperforms, then pair it with functional
-			excipients — each matched to a deficiency and grounded in live FDA usage and literature — to
+			excipients, each matched to a deficiency and grounded in live FDA usage and literature, to
 			design a preparation predicted to beat the raw herb.
 		</p>
 	</div>
@@ -163,7 +163,7 @@
 						{/each}
 					</div>
 				{:else}
-					<p class="dnote good">This active is already BCS I — well-behaved. Formulation offers limited upside; pick another active to see the engine work.</p>
+					<p class="dnote good">This active is already BCS I, well-behaved. Formulation offers limited upside; pick another active to see the engine work.</p>
 				{/if}
 			</div>
 
@@ -255,11 +255,11 @@
 			{/if}
 
 			{#if score.extras.length}
-				<p class="extra mono">⚠ {score.extras.map((e) => e.name).join(', ')} — not addressing a diagnosed deficiency.</p>
+				<p class="extra mono">⚠ {score.extras.map((e) => e.name).join(', ')}, not addressing a diagnosed deficiency.</p>
 			{/if}
 
 			<p class="disc mono">
-				Model estimate for prioritisation — relative exposure is a bounded heuristic from
+				Model estimate for prioritisation, relative exposure is a bounded heuristic from
 				deficiency coverage, anchored to literature precedents. Not a claim of clinical efficacy or
 				bioequivalence.
 			</p>
