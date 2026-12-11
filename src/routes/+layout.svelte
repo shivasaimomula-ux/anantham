@@ -40,9 +40,6 @@
 				{/each}
 			</nav>
 
-			<div class="navright">
-								<a href="/explore" class="btn btn-ghost desk">Launch tool</a>
-			</div>
 		</div>
 	</header>
 

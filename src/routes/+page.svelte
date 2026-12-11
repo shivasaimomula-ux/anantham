@@ -49,7 +49,7 @@
 				and every claim is traced to its source.
 			</p>
 			<div class="herocta">
-				<a href="/explore" class="btn btn-solid">Launch the explorer →</a>
+				<a href="/explore" class="btn btn-solid">Explore the platform →</a>
 				<a href="/how-it-works" class="btn btn-ghost">How it works</a>
 			</div>
 			<div class="recog mono">
