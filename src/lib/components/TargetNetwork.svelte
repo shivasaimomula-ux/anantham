@@ -163,7 +163,6 @@
 		<span><i class="n targ"></i> protein target</span>
 		<span><i class="e mech"></i> mechanism</span>
 		<span><i class="e bio"></i> bioactivity</span>
-		<span class="hint mono">drag · scroll to zoom · click a target →</span>
 	</div>
 </div>
 
