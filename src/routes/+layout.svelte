@@ -59,7 +59,7 @@
 						<span class="b2 display">HERBENZO</span>
 					</div>
 					<p class="muted footblurb">
-						Bringing modern drug discovery to natural products, resolving natural bio-actives
+						Applying drug-discovery methods to natural products, resolving natural bio-actives
 						into molecules, protein targets and formulations, computed on open scientific data with
 						full provenance.
 					</p>

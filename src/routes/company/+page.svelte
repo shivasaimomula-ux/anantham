@@ -41,7 +41,7 @@
 <section class="chero">
 	<div class="wrap">
 		<div class="eyebrow">Company</div>
-		<h1 class="display">Bringing modern drug discovery<br /><em>to natural products</em></h1>
+		<h1 class="display">Applying drug-discovery methods<br /><em>to natural products</em></h1>
 		<p class="lede muted">
 			HERBENZO is building a science-driven natural-product innovation company. We connect
 			India's traditional medicinal-plant knowledge with modern computational biology, AI and

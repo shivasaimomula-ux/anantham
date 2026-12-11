@@ -38,14 +38,15 @@
 	<div class="herobg" aria-hidden="true"></div>
 	<div class="wrap herogrid">
 		<div class="herocopy">
-			<div class="eyebrow">Bringing modern drug discovery to natural products</div>
+			<div class="eyebrow">Applying drug-discovery methods to natural-product R&amp;D</div>
 			<h1 class="display">
 				Natural evidence,<br />resolved by AI into<br /><em>validated molecular leads</em>
 			</h1>
 			<p class="lede muted">
 				HERBENZO reads the scientific record and maps natural bio-actives,
 				plant-derived today, broader by design, to their molecules, protein targets, disease biology
-				and formulations. Every claim is traced to its source.
+				and formulations. It is structure/function science for natural products, not drug claims,
+				and every claim is traced to its source.
 			</p>
 			<div class="herocta">
 				<a href="/explore" class="btn btn-solid">Launch the explorer →</a>

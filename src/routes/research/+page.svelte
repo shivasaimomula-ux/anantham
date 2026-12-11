@@ -64,7 +64,7 @@
 	<div class="wrap">
 		<div class="eyebrow">Research &amp; science</div>
 		<h1 class="display">
-			An R&amp;D programme bringing<br /><em>modern drug discovery to natural products</em>
+			An R&amp;D programme applying<br /><em>drug-discovery methods to natural products</em>
 		</h1>
 		<p class="lede muted">
 			HERBENZO is a research programme, not a catalogue. We treat centuries of
