@@ -53,7 +53,19 @@
 	});
 </script>
 
-{#if done && view}
+{#if variant === 'panel' && !view}
+	<div class="cspanel cs-idle" aria-live="polite">
+		<div class="csrow">
+			<span class="csdot"></span>
+			<span class="cslabel display">{done ? 'Status unavailable right now' : 'Checking the compute service…'}</span>
+		</div>
+		<p class="csdetail muted">
+			{done
+				? 'The live check did not answer. The app falls back to its labeled local heuristics when the service is not reachable.'
+				: 'This check runs in your browser when the page loads.'}
+		</p>
+	</div>
+{:else if done && view}
 	{#if variant === 'panel'}
 		<div class="cspanel cs-{view.tone}">
 			<div class="csrow">

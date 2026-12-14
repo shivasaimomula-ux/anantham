@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '#lib/components/Seo.svelte';
 	import { DATASET_METRICS, fmtMetric } from '#lib/data/metrics';
 
 	// Validation ladder, honest TRL framing. in-silico is live today; the wet-lab
@@ -52,13 +53,7 @@
 	];
 </script>
 
-<svelte:head>
-	<title>Research, HERBENZO</title>
-	<meta
-		name="description"
-		content="HERBENZO brings modern drug-discovery methods to natural products: a reproducible, provenance-first pipeline from traditional-medicine priors to validated molecular mechanisms and formulations."
-	/>
-</svelte:head>
+<Seo />
 
 <section class="rhero">
 	<div class="wrap">

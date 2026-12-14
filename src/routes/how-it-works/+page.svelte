@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '#lib/components/Seo.svelte';
 	const stages = [
 		{
 			n: '01',
@@ -33,7 +34,7 @@
 	];
 </script>
 
-<svelte:head><title>How It Works, HERBENZO</title></svelte:head>
+<Seo />
 
 <section class="hero">
 	<div class="wrap">

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '#lib/components/Seo.svelte';
 	const CAREERS_EMAIL = 'careers@herbenzo.com';
 
 	const values = [
@@ -21,13 +22,7 @@
 		`mailto:${CAREERS_EMAIL}?subject=${encodeURIComponent('Application, ' + role)}`;
 </script>
 
-<svelte:head>
-	<title>Careers, HERBENZO</title>
-	<meta
-		name="description"
-		content="Join HERBENZO, a DPIIT-recognised startup (AI & NLP sector) bringing modern drug-discovery methods to natural-product discovery, formulation and production. Open applications: careers@herbenzo.com."
-	/>
-</svelte:head>
+<Seo />
 
 <section class="chero">
 	<div class="wrap">

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '#lib/components/Seo.svelte';
 	import { onMount } from 'svelte';
 	import { PLANT_INDEX } from '#lib/data/plants';
 	import { DATASET_METRICS, fmtMetric } from '#lib/data/metrics';
@@ -192,7 +193,7 @@
 	};
 </script>
 
-<svelte:head><title>Explore, HERBENZO</title></svelte:head>
+<Seo />
 
 <!-- Hero -->
 <section class="hero">
@@ -466,7 +467,7 @@
 <section class="cta">
 	<div class="wrap">
 		<p class="display">
-			This is phase one, discovery. Phase two turns these actives into optimized
+			That is discovery. The formulation engine takes these actives further, into optimized
 			<em>formulations</em>: correlating each API with functional excipients to outperform
 			existing preparations.
 		</p>

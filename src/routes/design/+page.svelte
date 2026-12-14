@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '#lib/components/Seo.svelte';
 	import { onMount } from 'svelte';
 	import { PLANT_INDEX } from '#lib/data/plants';
 	import { sourceLabel, abstractText } from '#lib/data/sources';
@@ -123,7 +124,7 @@
 	const fmtPc = (p: number | null) => (p == null ? '–' : p.toFixed(2));
 </script>
 
-<svelte:head><title>Design, HERBENZO</title></svelte:head>
+<Seo />
 
 <section class="hero">
 	<div class="wrap">
