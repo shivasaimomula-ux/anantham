@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '#lib/components/Seo.svelte';
 	// Real, verifiable registration facts, from the DPIIT Certificate of Recognition.
 	// Do not alter these without the source document.
 	const entity = {
@@ -30,13 +31,7 @@
 	];
 </script>
 
-<svelte:head>
-	<title>Company, HERBENZO</title>
-	<meta
-		name="description"
-		content="HERBENZO Ayurvedic and Herbal Private Limited is a DPIIT-recognised startup (DIPP242006, AI & NLP sector) bringing the modern drug-discovery toolkit, evidence mining, cheminformatics and target modeling, to natural-product discovery, formulation and production."
-	/>
-</svelte:head>
+<Seo />
 
 <section class="chero">
 	<div class="wrap">

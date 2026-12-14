@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '#lib/components/Seo.svelte';
 	import { onMount } from 'svelte';
 	import { loadRDKit, analyze } from '#lib/client/chem';
 	import { developability } from '#lib/client/admet';
@@ -102,11 +103,11 @@
 	});
 </script>
 
-<svelte:head><title>Formula Designer, HERBENZO</title></svelte:head>
+<Seo />
 
 <section class="hero">
 	<div class="wrap">
-		<div class="eyebrow">Phase 2 · Multi-active formula</div>
+		<div class="eyebrow">Multi-active formula</div>
 		<h1 class="display">Design the <em>formula</em>, the way herbs actually work</h1>
 		<p class="lede muted">
 			Traditional medicine is never one molecule. Combine actives, see whether their targets are

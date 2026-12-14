@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '#lib/components/Seo.svelte';
 	// NLP-forward technology page, maps to the DPIIT-recognised AI Industry / NLP sector.
 	// Honest split: what is live today vs. what is on the roadmap.
 	const nlp = [
@@ -35,13 +36,7 @@
 	import ComputeStatus from '#lib/components/ComputeStatus.svelte';
 </script>
 
-<svelte:head>
-	<title>Technology, HERBENZO</title>
-	<meta
-		name="description"
-		content="HERBENZO's technology: an AI/NLP system that reads the scientific record, extracts structured evidence, and computes the path from natural bio-actives to targets, disease biology and formulations, live, reproducibly, with provenance."
-	/>
-</svelte:head>
+<Seo />
 
 <section class="thero">
 	<div class="wrap">
@@ -65,7 +60,7 @@
 		<div class="shead">
 			<span class="eyebrow">Natural-language processing</span>
 			<h2 class="display">Reading the scientific record</h2>
-			<p class="muted sub">Our DPIIT-recognised sector, the engine turns unstructured scientific text and open records into a scored, traceable evidence graph.</p>
+			<p class="muted sub">This is the work behind our DPIIT recognition in the AI &amp; NLP sector: the engine turns unstructured scientific text and open records into a scored, traceable evidence graph.</p>
 		</div>
 		<div class="ngrid">
 			{#each nlp as n}

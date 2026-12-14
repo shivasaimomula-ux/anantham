@@ -4,7 +4,7 @@
    on a soft off-white. Geometric display type (Space Grotesk).
    Token NAMES are kept stable across components; only values change.
    ============================================================ */
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+/* Fonts are loaded from app.html (preconnect + non-blocking stylesheet). */
 
 :root {
 	/* surfaces (light) */
@@ -220,24 +220,135 @@ button {
 	}
 }
 
-/* scroll reveal — set by a Svelte action; degrades to visible if JS/observer absent */
-.reveal {
-	opacity: 0;
-	transform: translateY(18px);
-	transition:
-		opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
-		transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
-	will-change: opacity, transform;
+/* ---------- Motion system ----------
+   One easing and a few durations used everywhere, so movement feels designed,
+   not sprinkled. Everything collapses to instant under prefers-reduced-motion
+   (see the global rule near the top of this file). */
+:root {
+	--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+	--ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+	--dur-1: 180ms;
+	--dur-2: 420ms;
+	--dur-3: 800ms;
 }
-.reveal.in {
+
+/* scroll reveal: only hides content once JS is confirmed running (html.js) */
+.js .reveal {
+	opacity: 0;
+	transform: translateY(22px);
+	transition:
+		opacity var(--dur-3) var(--ease-out),
+		transform var(--dur-3) var(--ease-out),
+		translate var(--dur-2) var(--ease-out),
+		box-shadow var(--dur-2) var(--ease-out);
+}
+.js .reveal.in {
 	opacity: 1;
 	transform: none;
 }
 @media (prefers-reduced-motion: reduce) {
-	.reveal {
+	.js .reveal {
 		opacity: 1;
 		transform: none;
 	}
+}
+
+/* hero entrance: the first section of every page settles in, line by line */
+.js main > section:first-of-type .wrap > *,
+.js main > section:first-of-type .herocopy > * {
+	animation: rise var(--dur-3) var(--ease-out) both;
+}
+.js main > section:first-of-type .wrap > :nth-child(2),
+.js main > section:first-of-type .herocopy > :nth-child(2) {
+	animation-delay: 80ms;
+}
+.js main > section:first-of-type .wrap > :nth-child(3),
+.js main > section:first-of-type .herocopy > :nth-child(3) {
+	animation-delay: 160ms;
+}
+.js main > section:first-of-type .wrap > :nth-child(4),
+.js main > section:first-of-type .herocopy > :nth-child(4) {
+	animation-delay: 240ms;
+}
+.js main > section:first-of-type .wrap > :nth-child(n + 5),
+.js main > section:first-of-type .herocopy > :nth-child(n + 5) {
+	animation-delay: 320ms;
+}
+@keyframes rise-lg {
+	from {
+		opacity: 0;
+		transform: translateY(26px);
+		filter: blur(6px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+		filter: none;
+	}
+}
+.js main > section:first-of-type h1 {
+	animation-name: rise-lg;
+}
+
+/* page-to-page transitions (View Transitions API, progressive enhancement) */
+@view-transition {
+	navigation: auto;
+}
+::view-transition-old(root) {
+	animation: vt-out 220ms var(--ease-in-out) both;
+}
+::view-transition-new(root) {
+	animation: vt-in 420ms var(--ease-out) both;
+}
+@keyframes vt-out {
+	to {
+		opacity: 0;
+		transform: translateY(-6px);
+	}
+}
+@keyframes vt-in {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	::view-transition-old(root),
+	::view-transition-new(root) {
+		animation: none;
+	}
+}
+
+/* cards lift slightly on hover (pointer devices only). Uses `translate` so it
+   composes with the reveal `transform` instead of fighting it. */
+@media (hover: hover) {
+	:where(.step, .srccard, .pcard, .tcard, .scard, .vcard, .acard, .ncard, .whycard) {
+		transition:
+			translate var(--dur-2) var(--ease-out),
+			box-shadow var(--dur-2) var(--ease-out),
+			border-color var(--dur-2) var(--ease-out);
+	}
+	:where(.step, .srccard, .pcard, .tcard, .scard, .vcard, .acard, .ncard, .whycard):hover {
+		translate: 0 -3px;
+		box-shadow: var(--shadow-md);
+	}
+}
+
+/* skip link for keyboard users */
+.skip {
+	position: absolute;
+	left: 1rem;
+	top: -3rem;
+	z-index: 100;
+	background: var(--bone);
+	color: var(--ink);
+	padding: 0.5rem 0.9rem;
+	border-radius: 999px;
+	font-size: 0.8rem;
+	transition: top var(--dur-1) var(--ease-out);
+}
+.skip:focus {
+	top: 0.8rem;
 }
 
 .btn {
@@ -259,7 +370,13 @@ button {
 		box-shadow 0.18s;
 }
 .btn:active {
-	transform: translateY(1px);
+	transform: translateY(1px) scale(0.98);
+}
+@media (hover: hover) {
+	.btn-solid:hover {
+		box-shadow: 0 10px 26px -10px rgba(31, 145, 80, 0.75);
+		transform: translateY(-1px);
+	}
 }
 .btn-solid {
 	background: var(--jade);

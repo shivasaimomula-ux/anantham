@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '#lib/components/Seo.svelte';
 	import { onMount } from 'svelte';
 	import { PLANT_INDEX } from '#lib/data/plants';
 	import { loadRDKit, analyze, classify } from '#lib/client/chem';
@@ -101,11 +102,11 @@
 	const expPct = (rel: number) => (Math.log10(Math.max(1, rel)) / Math.log10(30)) * 100;
 </script>
 
-<svelte:head><title>Formulate, HERBENZO</title></svelte:head>
+<Seo />
 
 <section class="hero">
 	<div class="wrap">
-		<div class="eyebrow">Phase 2 · Formulation engine</div>
+		<div class="eyebrow">Formulation engine</div>
 		<h1 class="display">Engineer the <em>formulation</em>, not just the molecule</h1>
 		<p class="lede muted">
 			Pick an active, see exactly why the plain compound underperforms, then pair it with functional

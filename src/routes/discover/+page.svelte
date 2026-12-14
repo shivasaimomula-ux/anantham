@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '#lib/components/Seo.svelte';
 	import { onMount } from 'svelte';
 
 	type Suggestion = { key: string; label: string; n: number };
@@ -66,7 +67,7 @@
 	};
 </script>
 
-<svelte:head><title>Discover, HERBENZO</title></svelte:head>
+<Seo />
 
 <section class="hero">
 	<div class="wrap">

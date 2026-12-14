@@ -1,28 +1,8 @@
 <script lang="ts">
+	import Seo from '#lib/components/Seo.svelte';
 	import { DATASET_METRICS, fmtMetric } from '#lib/data/metrics';
 	import DiscoveryGraph from '#lib/components/DiscoveryGraph.svelte';
-
-	// Reveal-on-scroll action. No-op (stays visible) if IntersectionObserver is unavailable.
-	function reveal(node: HTMLElement, delay = 0) {
-		if (typeof IntersectionObserver === 'undefined') {
-			node.classList.add('in');
-			return;
-		}
-		node.style.transitionDelay = `${delay}ms`;
-		const io = new IntersectionObserver(
-			(entries) => {
-				for (const e of entries) {
-					if (e.isIntersecting) {
-						node.classList.add('in');
-						io.unobserve(node);
-					}
-				}
-			},
-			{ threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
-		);
-		io.observe(node);
-		return { destroy: () => io.disconnect() };
-	}
+	import { reveal } from '#lib/actions/reveal';
 
 	const pipeline = [
 		{ n: 'I', t: 'Source', d: 'Natural source (plant-derived today), traditional knowledge across Ayurveda, TCM & Western herbalism', src: 'Botanical Index' },
@@ -32,7 +12,7 @@
 	];
 </script>
 
-<svelte:head><title>HERBENZO, AI-Native Natural-Product Discovery</title></svelte:head>
+<Seo />
 
 <section class="hero">
 	<div class="herobg" aria-hidden="true"></div>
@@ -72,6 +52,7 @@
 	</div>
 
 	<div class="wrap herostrip mono">
+		<span class="hs hslabel">Building toward</span>
 		{#each DATASET_METRICS as m}
 			<span class="hs"><b>{fmtMetric(m.planned)}</b> {m.label.toLowerCase()}</span>
 		{/each}
@@ -110,7 +91,7 @@
 				compounds, their drug-likeness, the proteins they bind, and the diseases those proteins drive.
 			</p>
 			<p class="muted">
-				<b class="hl">Phase two</b> builds on this foundation, pairing each active (API) with
+				<b class="hl">The formulation engine</b> runs alongside, pairing each active (API) with
 				functional excipients to design formulations predicted to outperform the traditional
 				preparations they came from.
 			</p>
@@ -131,7 +112,7 @@
 <section class="data">
 	<div class="wrap">
 		<div class="pipehead">
-			<span class="eyebrow">Dataset scale</span>
+			<span class="eyebrow">Planned data coverage</span>
 			<h2 class="display">A deep, integrated data layer behind every answer</h2>
 		</div>
 		<div class="srcgrid metricgrid">
@@ -261,6 +242,13 @@
 		border-top: 1px solid var(--line);
 		font-size: 0.74rem;
 		color: var(--bone-dim);
+	}
+	.hslabel {
+		color: var(--brass);
+		text-transform: uppercase;
+		letter-spacing: 0.16em;
+		font-size: 0.64rem;
+		align-self: center;
 	}
 	.herostrip b {
 		color: var(--jade);
